@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Model & Bal.\ acc.\ (\%) & ROC-AUC \\
+\midrule
+Logistic regression, 29 features & 94.49 $\pm$ 0.47 & 0.9877 \\
+Logistic regression, 48 (+ substitution) & 94.41 $\pm$ 0.49 & 0.9877 \\
+RBF-SVM, 29 features & 94.40 $\pm$ 0.47 & 0.9843 \\
+RBF-SVM, 48 (+ substitution) & 94.47 $\pm$ 0.40 & 0.9854 \\
+SP-SVM C $|$ A+P & 94.62 $\pm$ 0.55 & 0.9880 \\
+SP-SVM C $|$ A+P+S & 94.61 $\pm$ 0.47 & 0.9878 \\
+SP-SVM C $|$ A+P $|$ S & 94.61 $\pm$ 0.50 & 0.9879 \\
+SP-SVM C, A, P, S & 94.23 $\pm$ 0.53 & 0.9862 \\
+SP-SVM C $|$ A+P+S, $\gamma\times0.25$ & 94.54 $\pm$ 0.48 & 0.9876 \\
+\quad $\gamma\times0.5$ & 94.57 $\pm$ 0.48 & 0.9877 \\
+\quad $\gamma\times1$ & 94.61 $\pm$ 0.47 & 0.9878 \\
+\quad $\gamma\times2$ & 94.61 $\pm$ 0.46 & 0.9878 \\
+\quad $\gamma\times4$ & 94.60 $\pm$ 0.49 & 0.9878 \\
+\quad $\gamma$ by nested CV & 94.61 $\pm$ 0.46 & 0.9878 \\
+\bottomrule
+\end{tabular}

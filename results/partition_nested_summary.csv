@@ -1,0 +1,2 @@
+variant,balanced_accuracy_mean,balanced_accuracy_std,macro_f1_mean,macro_f1_std,mcc_mean,mcc_std,roc_auc_mean,roc_auc_std,coord_correlation_mean,coord_correlation_std,diff_balanced_accuracy_vs_ref,p_holm_balanced_accuracy_vs_ref,diff_roc_auc_vs_ref,p_holm_roc_auc_vs_ref,reference
+nested_partition_logistic_final,0.945021,0.0038,0.944557,0.003869,0.889349,0.007674,0.985714,0.002761,0.888185,0.016282,0.004333,0.000122,0.00215,6.1e-05,SP-SVM logistic final

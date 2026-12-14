@@ -1,0 +1,47 @@
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Main subsample} & \multicolumn{2}{c}{Disjoint replicate} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Rule & Stages found (main, most frequent) & Stab. & Bal.\ acc. & $\Delta$ ($p$) & Bal.\ acc. & $\Delta$ ($p$) \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Hand-made and reference (as in Table~\ref{tab:grouping})}} \\
+\quad C\,$|$\,A+P (main) & A12 P8\,$|$\,C9 & fixed & 94.62 & reference & 94.42 & reference \\
+\quad C\,$|$\,A\,$|$\,P & A12\,$|$\,C9\,$|$\,P8 & fixed & 94.32 & \textbf{-0.30} (0.011) & 93.95 & \textbf{-0.47} (0.002) \\
+\quad logistic regression & -- & -- & 94.49 & -0.13 (0.383) & 94.29 & -0.13 (1.000) \\
+\quad correlation or missingness, 3 groups & A12\,$|$\,C2 P8\,$|$\,C7 (12/15) & 0.96 & 94.41 & -0.20 (0.353) & 94.11 & \textbf{-0.31} (0.014) \\
+\multicolumn{7}{@{}l}{\emph{Free mode, $\beta=2$}} \\
+\quad 2 groups & A12 P1\,$|$\,C9 P7 (14/15) & 0.98 & 94.39 & -0.23 (0.074) & 94.14 & -0.28 (0.056) \\
+\quad 3 groups & A12 P1\,$|$\,C9 P1\,$|$\,P6 (6/15) & 0.79 & 94.37 & -0.24 (0.073) & 94.18 & -0.24 (0.163) \\
+\quad at most 10 per group & A10\,$|$\,A2 P7\,$|$\,C9 P1 & 0.87 & 94.49 & -0.12 (0.284) & 94.49 & +0.06 (1.000) \\
+\quad at most 15 per group & C1 A12 P1\,$|$\,C8 P7 (14/15) & 0.96 & 94.41 & -0.20 (0.073) & 94.13 & -0.29 (0.084) \\
+\multicolumn{7}{@{}l}{\emph{Free mode, $\beta=4$}} \\
+\quad 2 groups & A12 P1\,$|$\,C9 P7 & 1.00 & 94.39 & -0.23 (0.074) & 94.14 & -0.28 (0.056) \\
+\quad 3 groups & A12\,$|$\,C9\,$|$\,P8 (13/15) & 0.96 & 94.44 & -0.18 (0.153) & 94.11 & \textbf{-0.31} (0.019) \\
+\quad at most 10 per group & A10\,$|$\,A2 P8\,$|$\,C9 (13/15) & 0.97 & 94.50 & -0.12 (0.284) & 94.44 & +0.01 (1.000) \\
+\quad at most 15 per group & C1 A12 P1\,$|$\,C8 P7 & 1.00 & 94.41 & -0.21 (0.073) & 94.13 & -0.29 (0.084) \\
+\multicolumn{7}{@{}l}{\emph{Within families, separation objective (Sabri et al.), $\beta=2$}} \\
+\quad C\,$|$\,A+P, 2 subgroups each & A12\,$|$\,C3\,$|$\,C6\,$|$\,P8 (4/15) & 0.74 & 94.41 & -0.20 (0.121) & 94.43 & +0.01 (1.000) \\
+\quad C\,$|$\,A+P, silhouette & A12 P2\,$|$\,C1\,$|$\,C1\,$|$\,C2\,$|$\,C5\,$|$\,P6 (3/15) & 0.80 & 94.52 & -0.10 (0.284) & 94.36 & -0.06 (1.000) \\
+\quad C\,$|$\,A\,$|$\,P, 2 subgroups each & A4\,$|$\,A8\,$|$\,C3\,$|$\,C6\,$|$\,P1\,$|$\,P7 (2/15) & 0.73 & 94.14 & \textbf{-0.48} (0.002) & 93.90 & \textbf{-0.52} (0.002) \\
+\quad C\,$|$\,A\,$|$\,P, silhouette & A1\,$|$\,A11\,$|$\,C1\,$|$\,C1\,$|$\,C2\,$|$\,C5\,$|$\,P8 (2/15) & 0.71 & 94.26 & \textbf{-0.35} (0.007) & 93.91 & \textbf{-0.51} (0.002) \\
+\quad C\,$|$\,A+P, 2 each, mean prototypes & A12 P1\,$|$\,C1\,$|$\,C8\,$|$\,P7 (4/15) & 0.72 & 94.48 & -0.14 (0.177) & 94.33 & -0.09 (0.481) \\
+\multicolumn{7}{@{}l}{\emph{Within families, separation objective (Sabri et al.), $\beta=4$}} \\
+\quad C\,$|$\,A+P, 2 subgroups each & A12 P1\,$|$\,C1\,$|$\,C8\,$|$\,P7 (12/15) & 0.93 & 94.46 & -0.16 (0.075) & 94.20 & -0.23 (0.163) \\
+\quad C\,$|$\,A+P, silhouette & A12 P1\,$|$\,C1\,$|$\,C1\,$|$\,C2\,$|$\,C5\,$|$\,P7 (7/15) & 0.90 & 94.49 & -0.13 (0.177) & 94.16 & \textbf{-0.26} (0.023) \\
+\quad C\,$|$\,A\,$|$\,P, 2 subgroups each & A4\,$|$\,A8\,$|$\,C2\,$|$\,C7\,$|$\,P1\,$|$\,P7 (3/15) & 0.71 & 94.19 & \textbf{-0.43} (0.002) & 93.91 & \textbf{-0.51} (0.003) \\
+\quad C\,$|$\,A\,$|$\,P, silhouette & A1\,$|$\,A11\,$|$\,C1\,$|$\,C1\,$|$\,C2\,$|$\,C5\,$|$\,P8 (3/15) & 0.72 & 94.30 & -0.32 (0.121) & 93.89 & \textbf{-0.53} (0.002) \\
+\multicolumn{7}{@{}l}{\emph{Within families, compact objective, $\beta=2$}} \\
+\quad C\,$|$\,A+P, 2 subgroups each & A12\,$|$\,C3\,$|$\,C6\,$|$\,P8 (12/15) & 0.91 & 94.40 & \textbf{-0.22} (0.022) & 94.12 & \textbf{-0.31} (0.010) \\
+\quad C\,$|$\,A+P, silhouette & A12 P1\,$|$\,C1\,$|$\,C2\,$|$\,C3\,$|$\,C3\,$|$\,P7 (14/15) & 1.00 & 94.42 & -0.20 (0.073) & 94.25 & -0.17 (0.211) \\
+\quad C\,$|$\,A\,$|$\,P, 2 subgroups each & A4\,$|$\,A8\,$|$\,C3\,$|$\,C6\,$|$\,P3\,$|$\,P5 (8/15) & 0.81 & 94.13 & \textbf{-0.49} (0.007) & 93.66 & \textbf{-0.76} (0.002) \\
+\quad C\,$|$\,A\,$|$\,P, silhouette & A4\,$|$\,A8\,$|$\,C1\,$|$\,C2\,$|$\,C3\,$|$\,C3\,$|$\,P8 (12/15) & 0.95 & 94.25 & \textbf{-0.37} (0.022) & 93.91 & \textbf{-0.52} (0.002) \\
+\multicolumn{7}{@{}l}{\emph{Within families, compact objective, $\beta=4$}} \\
+\quad C\,$|$\,A+P, 2 subgroups each & A12\,$|$\,C3\,$|$\,C6\,$|$\,P8 (14/15) & 0.95 & 94.41 & -0.20 (0.073) & 94.14 & \textbf{-0.29} (0.037) \\
+\quad C\,$|$\,A+P, silhouette & A12 P1\,$|$\,C1\,$|$\,C2\,$|$\,C3\,$|$\,C3\,$|$\,P7 (14/15) & 1.00 & 94.42 & -0.20 (0.073) & 94.25 & -0.18 (0.211) \\
+\quad C\,$|$\,A\,$|$\,P, 2 subgroups each & A4\,$|$\,A8\,$|$\,C3\,$|$\,C6\,$|$\,P3\,$|$\,P5 (11/15) & 0.85 & 94.10 & \textbf{-0.52} (0.002) & 93.66 & \textbf{-0.76} (0.002) \\
+\quad C\,$|$\,A\,$|$\,P, silhouette & A4\,$|$\,A8\,$|$\,C1\,$|$\,C2\,$|$\,C3\,$|$\,C3\,$|$\,P8 (10/15) & 0.95 & 94.22 & \textbf{-0.39} (0.017) & 93.91 & \textbf{-0.52} (0.002) \\
+\multicolumn{7}{@{}l}{\emph{Every family split into random halves (5 draws per fold, averaged)}} \\
+\quad C\,$|$\,A+P & random & -- & 94.57 & -0.05 (0.229) & 94.40 & -0.02 (0.277) \\
+\quad C\,$|$\,A\,$|$\,P & random & -- & 94.07 & \textbf{-0.55} ($<$0.001) & 93.76 & \textbf{-0.66} ($<$0.001) \\
+\bottomrule
+\end{tabular}

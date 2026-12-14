@@ -1,0 +1,2 @@
+variant,repeat,fold,n_train,n_test,pos_rate_train,balanced_accuracy,macro_f1,mcc,roc_auc,fit_s,oof_fit_s,oof_roc_auc,ba_diff_to_final_v2_full,auc_diff_to_final_v2_full,git_commit,python,sklearn,numpy,pandas
+logistic_regression,2,2,157934,41077,0.29699747995998327,0.938318193406068,0.9387406050586431,0.8774845661408625,0.9868136585249463,0.8144385000050534,3.2793729999975767,0.9869217903896731,0.0,-1.1102230246251565e-16,e83eea6+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3

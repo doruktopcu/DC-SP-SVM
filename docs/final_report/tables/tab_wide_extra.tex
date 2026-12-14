@@ -1,0 +1,33 @@
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Bal.\ acc.\ (\%) & ROC-AUC & Difference (Holm $p$) \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(a) Number of automatic groups, 300 features (difference to logistic regression, balanced accuracy)}} \\
+\quad 1 stage (all features) & 92.90 & 0.9782 & +0.03 (1.000) \\
+\quad 2 automatic groups & 93.05 & 0.9789 & +0.18 (0.963) \\
+\quad 3 automatic groups & 92.79 & 0.9774 & -0.07 (1.000) \\
+\quad 5 automatic groups & 92.73 & 0.9764 & -0.14 (0.353) \\
+\quad 8 automatic groups & 92.95 & 0.9770 & +0.08 (1.000) \\
+\quad similarity cut (18--23 stages) & 92.85 & 0.9768 & -0.02 (1.000) \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{(b) The 300 features plus the 8 protein predictors (308; difference to the same method without them)}} \\
+\quad Logistic regression & 94.68 & 0.9867 & \textbf{+1.81} ($<$0.001) \\
+\quad One-shot 2D SVM proj.\ + logistic & 94.75 & 0.9868 & \textbf{+1.83} ($<$0.001) \\
+\quad RBF-SVM & 94.31 & 0.9841 & \textbf{+1.97} ($<$0.001) \\
+\quad SP-SVM, 1 stage & 94.74 & 0.9869 & \textbf{+1.83} ($<$0.001) \\
+\quad SP-SVM, 5 automatic groups & 94.76 & 0.9863 & \textbf{+2.03} ($<$0.001) \\
+\quad SP-SVM, 5 domain groups & 94.86 & 0.9864 & \textbf{+2.03} ($<$0.001) \\
+\quad SP-SVM, hybrid (C, A + 3 automatic) & 94.67 & 0.9860 & \textbf{+1.81} ($<$0.001) \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{(c) Second subsample (disjoint 10k \#1), 300 features (difference to logistic regression)}} \\
+\quad Logistic regression & 92.45 & 0.9739 & reference \\
+\quad RBF-SVM & 92.60 & 0.9750 & +0.16 (1.000) \\
+\quad One-shot 2D SVM proj.\ + logistic & 92.47 & 0.9749 & +0.03 (1.000) \\
+\quad SP-SVM, 1 stage & 92.40 & 0.9743 & -0.05 (1.000) \\
+\quad SP-SVM, 5 domain groups & 92.30 & 0.9738 & -0.15 (1.000) \\
+\quad SP-SVM, 2 automatic groups & 92.56 & 0.9757 & +0.11 (1.000) \\
+\quad SP-SVM, 5 automatic groups & 92.28 & 0.9733 & -0.17 (0.446) \\
+\quad SP-SVM, hybrid (C, A + 3 automatic) & 92.26 & 0.9737 & -0.19 (0.812) \\
+\quad \emph{SP-SVM main, 29 features with predictors} & 94.42 & 0.9865 & \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,8 @@
+step,n_after,removed
+ClinVar export (23.10.2026),209792,0
+R1 annotated by OpenCRAVAT (152 not annotated),209640,152
+R2 one row per input line (28 repeats removed),209612,28
+R3 labelled P/LP or B/LB (19 'risk allele' only),209593,19
+R4 at least 1 star (33 zero-star),209560,33
+R5 missense on the primary transcript (with gene),199011,10549
+R6 parseable amino-acid change,199011,0

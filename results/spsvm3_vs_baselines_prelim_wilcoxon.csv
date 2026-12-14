@@ -1,0 +1,7 @@
+baseline,metric,n_pairs,mean_diff_spsvm_minus_baseline,sd_diff,p_wilcoxon,p_holm
+rbf_svm,balanced_accuracy,15,-0.003664,0.003654,0.004286,0.012857
+linear_svm,balanced_accuracy,15,6e-05,0.003384,0.777565,1.0
+logistic_regression,balanced_accuracy,15,-9.6e-05,0.003047,0.97496,1.0
+rbf_svm,roc_auc,15,-0.023849,0.002646,6.1e-05,0.000183
+linear_svm,roc_auc,15,-0.026256,0.002476,6.1e-05,0.000183
+logistic_regression,roc_auc,15,-0.026252,0.002434,6.1e-05,0.000183

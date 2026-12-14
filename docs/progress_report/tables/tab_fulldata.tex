@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{all 208,827 labelled variants} & \multicolumn{3}{c}{10k balanced subsample} & \\
+Method & Bal.\ acc.\ (\%) & MCC & ROC-AUC & Bal.\ acc.\ (\%) & MCC & ROC-AUC & Fit (s) \\
+\midrule
+Logistic regression & 93.77 $\pm$ 0.52 & 0.877 & 0.986 & 94.14 & 0.882 & 0.985 & 1.4 \\
+Linear SVM & 93.73 $\pm$ 0.53 & 0.877 & 0.986 & 94.13 & 0.882 & 0.985 & 2.0 \\
+Gaussian naive Bayes & 89.60 $\pm$ 0.59 & 0.748 & 0.954 & 89.44 & 0.790 & 0.953 & 0.5 \\
+Logistic regression, balanced class weights & 94.45 $\pm$ 0.44 & 0.869 & 0.986 & --- & --- & --- & 1.5 \\
+Linear SVM, balanced class weights & 94.45 $\pm$ 0.44 & 0.869 & 0.986 & --- & --- & --- & 1.7 \\
+\bottomrule
+\end{tabular}

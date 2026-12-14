@@ -1,0 +1,26 @@
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Balanced accuracy (\%)} & \multicolumn{3}{c}{ROC-AUC} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & 100 & 200 & 300 & 100 & 200 & 300 \\
+\midrule
+Logistic regression & 92.65 & 92.64 & 92.87 & 0.9767 & 0.9776 & 0.9780 \\
+Linear SVM & 92.64 & 92.67 & 92.89 & 0.9769 & 0.9776 & 0.9780 \\
+RBF-SVM & 92.07$^{-}$ & 92.27$^{-}$ & 92.34$^{-}$ & 0.9722$^{-}$ & 0.9737$^{-}$ & 0.9742$^{-}$ \\
+PCA-2 + logistic & 89.73$^{-}$ & 89.36$^{-}$ & 88.51$^{-}$ & 0.9646$^{-}$ & 0.9615$^{-}$ & 0.9542$^{-}$ \\
+PLS-2 + logistic & 90.31$^{-}$ & 90.44$^{-}$ & 90.34$^{-}$ & 0.9674$^{-}$ & 0.9676$^{-}$ & 0.9680$^{-}$ \\
+One-shot 2D SVM proj.\ + logistic & 92.69 & 92.75 & 92.92 & 0.9769 & 0.9776 & 0.9782 \\
+\addlinespace[2pt]
+SP-SVM, 1 stage & 92.68 & 92.61 & 92.90 & 0.9769 & 0.9771 & 0.9782 \\
+SP-SVM, 5 domain groups & 92.57 & 92.68 & 92.83 & 0.9766 & 0.9770 & 0.9772 \\
+SP-SVM, 2 automatic groups & 92.60 & 92.65 & 93.05 & 0.9769 & 0.9779 & 0.9789$^{+}$ \\
+SP-SVM, 5 automatic groups & 92.50 & 92.60 & 92.73 & 0.9760$^{-}$ & 0.9764$^{-}$ & 0.9764$^{-}$ \\
+SP-SVM, automatic, similarity cut & 92.33 & 92.64 & 92.85 & 0.9756$^{-}$ & 0.9758$^{-}$ & 0.9768$^{-}$ \\
+SP-SVM, hybrid (C, A + 3 automatic) & 92.55 & 92.66 & 92.86 & 0.9766 & 0.9771 & 0.9776 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Reference: the 29 features of the final benchmark, with the eight protein predictors (same folds)}} \\
+SP-SVM main, C $|$ A+P & \multicolumn{3}{c}{94.62} & \multicolumn{3}{c}{0.9880} \\
+Logistic regression & \multicolumn{3}{c}{94.49} & \multicolumn{3}{c}{0.9877} \\
+RBF-SVM & \multicolumn{3}{c}{94.40} & \multicolumn{3}{c}{0.9843} \\
+\bottomrule
+\end{tabular}

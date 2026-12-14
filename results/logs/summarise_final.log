@@ -1,0 +1,112 @@
+folds identical to run_standard.py (RBF-SVM rows equal on all 15 folds)
+== 10k_seed0
+ mode                     variant  balanced_accuracy_mean  balanced_accuracy_std  roc_auc_mean  diff_balanced_accuracy  p_holm_balanced_accuracy  diff_roc_auc  p_holm_roc_auc
+ core     d1_3stage_linear_stages                  0.9426                 0.0048        0.9858                 -0.0005                    1.0000       -0.0003          0.0282
+ core       d1_main_linear_stages                  0.9443                 0.0048        0.9874                 -0.0018                    0.0089       -0.0006          0.0021
+ core       d2_3stage_no_crossfit                  0.9426                 0.0058        0.9853                 -0.0006                    1.0000       -0.0008          0.0021
+ core         d2_main_no_crossfit                  0.9468                 0.0052        0.9873                  0.0007                    0.9490       -0.0006          0.0174
+ core                d4_main_orth                  0.9457                 0.0054        0.9873                 -0.0005                    1.0000       -0.0006          0.0021
+ core            d4_main_residual                  0.9452                 0.0051        0.9866                 -0.0009                    1.0000       -0.0014          0.0021
+ core      d5_3stage_no_indicator                  0.9334                 0.0066        0.9818                 -0.0097                    0.0021       -0.0043          0.0021
+ core        d5_3stage_skip_group                  0.9328                 0.0058        0.9808                 -0.0103                    0.0021       -0.0053          0.0021
+ core d5_3stage_skip_no_indicator                  0.9267                 0.0059        0.9782                 -0.0165                    0.0021       -0.0079          0.0021
+ core        d5_main_no_indicator                  0.9398                 0.0044        0.9837                 -0.0064                    0.0120       -0.0043          0.0021
+ core          d5_main_skip_group                  0.9459                 0.0056        0.9880                 -0.0002                    1.0000        0.0000          1.0000
+ core                   d6_1stage                  0.9459                 0.0047        0.9878                 -0.0003                    1.0000       -0.0001          1.0000
+ core              d6_2stage_CA_P                  0.9442                 0.0057        0.9864                 -0.0020                    0.8481       -0.0016          0.0021
+ core                d6_3stage_d3                  0.9434                 0.0057        0.9861                  0.0002                    1.0000        0.0000          0.8325
+ core            d6_6stage_halves                  0.9404                 0.0056        0.9856                 -0.0057                    0.0021       -0.0023          0.0021
+ core                  d6_main_d3                  0.9462                 0.0053        0.9880                  0.0000                    1.0000       -0.0000          1.0000
+ core                  d6_main_d4                  0.9461                 0.0047        0.9880                 -0.0001                    1.0000       -0.0000          1.0000
+ core                 gaussian_nb                  0.8988                 0.0098        0.9568                 -0.0473                    0.0013       -0.0312          0.0013
+ core                    lda1_rbf                  0.9397                 0.0059        0.9683                 -0.0065                    0.0016       -0.0197          0.0013
+ core                  linear_svm                  0.9452                 0.0046        0.9877                 -0.0009                    0.2875       -0.0002          0.3186
+ core         logistic_regression                  0.9449                 0.0047        0.9877                 -0.0013                    0.2875       -0.0002          0.3186
+ core                oneshot2_rbf                  0.9451                 0.0049        0.9689                 -0.0011                    0.2875       -0.0191          0.0013
+ core                oneshot3_rbf                  0.9448                 0.0052        0.9693                 -0.0013                    0.0753       -0.0186          0.0013
+ core                    pca2_rbf                  0.9219                 0.0044        0.9557                 -0.0243                    0.0013       -0.0322          0.0013
+ core                    pca3_rbf                  0.9233                 0.0049        0.9663                 -0.0229                    0.0013       -0.0217          0.0013
+ core                    pls2_rbf                  0.9349                 0.0059        0.9684                 -0.0113                    0.0013       -0.0196          0.0013
+ core                    pls3_rbf                  0.9405                 0.0055        0.9759                 -0.0057                    0.0022       -0.0121          0.0013
+ core                     rbf_svm                  0.9440                 0.0047        0.9843                 -0.0021                    0.0168       -0.0036          0.0013
+ core                   sp_3stage                  0.9432                 0.0052        0.9861                 -0.0030                    0.0120       -0.0019          0.0021
+ core                     sp_main                  0.9462                 0.0055        0.9880                     NaN                       NaN           NaN             NaN
+ core           sp_main_rbf_final                  0.9473                 0.0051        0.9648                  0.0012                    0.3769       -0.0232          0.0021
+ core                  svm_rfe_10                  0.9430                 0.0036        0.9734                 -0.0031                    0.2827       -0.0146          0.0013
+ core                   svm_rfe_2                  0.9138                 0.0053        0.9547                 -0.0324                    0.0013       -0.0333          0.0013
+ core                   svm_rfe_3                  0.9257                 0.0047        0.9587                 -0.0205                    0.0013       -0.0293          0.0013
+extra                 lda1_logreg                  0.9392                 0.0062        0.9857                 -0.0070                    0.0013       -0.0022          0.0013
+extra             oneshot2_logreg                  0.9449                 0.0049        0.9877                 -0.0012                    0.2875       -0.0002          0.3186
+extra             oneshot3_logreg                  0.9448                 0.0050        0.9877                 -0.0013                    0.2827       -0.0002          0.3186
+extra                 pca2_logreg                  0.9234                 0.0046        0.9779                 -0.0227                    0.0013       -0.0101          0.0013
+extra                 pls2_logreg                  0.9333                 0.0060        0.9814                 -0.0129                    0.0013       -0.0066          0.0013
+ leak                   d6_1stage                  0.9473                 0.0058        0.9884                     NaN                       NaN           NaN             NaN
+ leak                  linear_svm                  0.9466                 0.0060        0.9880                     NaN                       NaN           NaN             NaN
+ leak         logistic_regression                  0.9461                 0.0065        0.9880                     NaN                       NaN           NaN             NaN
+ leak                     rbf_svm                  0.9479                 0.0054        0.9856                     NaN                       NaN           NaN             NaN
+ leak                   sp_3stage                  0.9445                 0.0055        0.9866                     NaN                       NaN           NaN             NaN
+ leak                     sp_main                  0.9472                 0.0058        0.9883                     NaN                       NaN           NaN             NaN
+order       d3_main_reversed_AP_C                  0.9453                 0.0054        0.9879                 -0.0008                    1.0000       -0.0001          1.0000
+order                d3_order_ACP                  0.9414                 0.0058        0.9858                 -0.0018                    0.2666       -0.0003          0.0137
+order                d3_order_APC                  0.9444                 0.0064        0.9873                  0.0012                    1.0000        0.0012          0.0021
+order                d3_order_CAP                  0.9432                 0.0052        0.9861                  0.0000                    1.0000        0.0000          1.0000
+order                d3_order_CPA                  0.9443                 0.0055        0.9872                  0.0011                    1.0000        0.0011          0.0021
+order                d3_order_PAC                  0.9444                 0.0050        0.9872                  0.0012                    1.0000        0.0011          0.0021
+order                d3_order_PCA                  0.9444                 0.0052        0.9870                  0.0012                    1.0000        0.0009          0.0021
+order             d3_order_greedy                  0.9444                 0.0050        0.9872                  0.0012                    1.0000        0.0011          0.0021
+order             d3_order_random                  0.9441                 0.0056        0.9867                  0.0009                    1.0000        0.0006          0.0994
+  std              2_stages_C_APS                  0.9461                 0.0047        0.9878                 -0.0000                    1.0000       -0.0002          0.1230
+  std             3_stages_C_AP_S                  0.9461                 0.0050        0.9879                 -0.0000                    1.0000       -0.0000          1.0000
+  std            4_stages_C_A_P_S                  0.9423                 0.0053        0.9862                 -0.0039                    0.0021       -0.0018          0.0021
+  std         gamma_nested_choice                  0.9461                 0.0046        0.9878                 -0.0001                    1.0000       -0.0002          0.1370
+  std     nested_partition_choice                  0.9458                 0.0055        0.9880                 -0.0004                    1.0000        0.0000          1.0000
+tuned            linear_svm_tuned                  0.9452                 0.0046        0.9877                 -0.0009                    0.2875       -0.0002          0.3186
+tuned   logistic_regression_tuned                  0.9448                 0.0043        0.9877                 -0.0013                    0.2875       -0.0003          0.2875
+tuned               rbf_svm_tuned                  0.9441                 0.0054        0.9856                 -0.0020                    0.0537       -0.0024          0.0013
+tuned       sp_main_tuned_C_gamma                  0.9457                 0.0055        0.9880                 -0.0004                    1.0000        0.0000          1.0000
+                 method  brier_mean  brier_std  log_loss_mean  log_loss_std  ece_mean  ece_std  roc_auc_mean  roc_auc_std  balanced_accuracy_mean  balanced_accuracy_std  diff_brier_vs_sp_main  p_holm_brier
+       linear_svm_platt      0.0409     0.0033         0.1412        0.0103    0.0149   0.0052        0.9877       0.0018                  0.9454                 0.0046                 0.0007        0.0151
+    logistic_regression      0.0410     0.0034         0.1413        0.0113    0.0141   0.0053        0.9877       0.0018                  0.9449                 0.0047                 0.0009        0.0085
+          rbf_svm_platt      0.0423     0.0034         0.1527        0.0114    0.0181   0.0048        0.9850       0.0021                  0.9441                 0.0048                 0.0022        0.0003
+              sp_3stage      0.0433     0.0040         0.1502        0.0128    0.0147   0.0052        0.9861       0.0021                  0.9432                 0.0052                 0.0031        0.0003
+                sp_main      0.0402     0.0036         0.1394        0.0119    0.0135   0.0051        0.9880       0.0019                  0.9462                 0.0055                    NaN           NaN
+sp_main_rbf_final_platt      0.0443     0.0044         0.1774        0.0147    0.0163   0.0054        0.9656       0.0054                  0.9472                 0.0050                 0.0041        0.0003
+== 10k_seed21_disjoint
+  mode             variant  balanced_accuracy_mean  balanced_accuracy_std  roc_auc_mean  diff_balanced_accuracy  p_holm_balanced_accuracy  diff_roc_auc  p_holm_roc_auc
+robust           d6_1stage                  0.9432                 0.0050        0.9865                 -0.0010                    0.3303       -0.0001          0.5245
+robust          linear_svm                  0.9435                 0.0053        0.9863                 -0.0008                    0.6056       -0.0003          0.1205
+robust logistic_regression                  0.9429                 0.0049        0.9861                 -0.0013                    0.3210       -0.0004          0.0603
+robust             rbf_svm                  0.9431                 0.0033        0.9842                 -0.0011                    0.6056       -0.0023          0.0002
+robust           sp_3stage                  0.9395                 0.0049        0.9845                 -0.0047                    0.0001       -0.0020          0.0001
+robust             sp_main                  0.9442                 0.0044        0.9865                     NaN                       NaN           NaN             NaN
+== 10k_seed22_disjoint
+  mode             variant  balanced_accuracy_mean  balanced_accuracy_std  roc_auc_mean  diff_balanced_accuracy  p_holm_balanced_accuracy  diff_roc_auc  p_holm_roc_auc
+robust           d6_1stage                  0.9476                 0.0081        0.9861                 -0.0014                    0.0159       -0.0002          0.0479
+robust          linear_svm                  0.9475                 0.0077        0.9860                 -0.0015                    0.0128       -0.0003          0.0067
+robust logistic_regression                  0.9472                 0.0080        0.9859                 -0.0018                    0.0128       -0.0004          0.0067
+robust             rbf_svm                  0.9477                 0.0089        0.9817                 -0.0013                    0.1354       -0.0046          0.0002
+robust           sp_3stage                  0.9432                 0.0087        0.9848                 -0.0058                    0.0001       -0.0015          0.0001
+robust             sp_main                  0.9490                 0.0076        0.9863                     NaN                       NaN           NaN             NaN
+== 10k_seed23_disjoint
+  mode             variant  balanced_accuracy_mean  balanced_accuracy_std  roc_auc_mean  diff_balanced_accuracy  p_holm_balanced_accuracy  diff_roc_auc  p_holm_roc_auc
+robust           d6_1stage                  0.9455                 0.0057        0.9862                 -0.0012                    0.0181       -0.0003          0.0043
+robust          linear_svm                  0.9446                 0.0056        0.9860                 -0.0020                    0.0013       -0.0004          0.0004
+robust logistic_regression                  0.9442                 0.0063        0.9860                 -0.0024                    0.0031       -0.0005          0.0004
+robust             rbf_svm                  0.9458                 0.0048        0.9832                 -0.0008                    0.3305       -0.0032          0.0002
+robust           sp_3stage                  0.9409                 0.0058        0.9850                 -0.0057                    0.0001       -0.0014          0.0001
+robust             sp_main                  0.9466                 0.0053        0.9865                     NaN                       NaN           NaN             NaN
+== 30k_seed0
+  mode             variant  balanced_accuracy_mean  balanced_accuracy_std  roc_auc_mean  diff_balanced_accuracy  p_holm_balanced_accuracy  diff_roc_auc  p_holm_roc_auc
+robust           d6_1stage                  0.9471                 0.0042        0.9877                  0.0002                    0.3028       -0.0000          0.9780
+robust          linear_svm                  0.9452                 0.0041        0.9872                 -0.0018                    0.0002       -0.0005          0.0002
+robust logistic_regression                  0.9453                 0.0042        0.9872                 -0.0017                    0.0006       -0.0005          0.0002
+robust             rbf_svm                  0.9470                 0.0036        0.9834                 -0.0000                    0.9780       -0.0043          0.0002
+robust           sp_3stage                  0.9414                 0.0045        0.9857                 -0.0056                    0.0001       -0.0020          0.0001
+robust             sp_main                  0.9470                 0.0038        0.9877                     NaN                       NaN           NaN             NaN
+== v2
+mode                      variant  balanced_accuracy_mean  balanced_accuracy_std  roc_auc_mean
+full                  gaussian_nb                  0.9018                 0.0099        0.9582
+full                   linear_svm                  0.9385                 0.0069        0.9869
+full          linear_svm_balanced                  0.9461                 0.0066        0.9870
+full          logistic_regression                  0.9391                 0.0071        0.9870
+full logistic_regression_balanced                  0.9460                 0.0066        0.9870

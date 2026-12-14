@@ -1,0 +1,11 @@
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Data & Two-stage design & RBF-SVM & 3 stages & 2 stages & $\Delta$ vs RBF-SVM & $\Delta$ vs 3 stages \\
+\midrule
+Main 10k subsample (seed 0) & nested choice & 94.50 & 94.07 & 94.50 & $+0.00$ (n.s.) & $+0.43$ ($<0.001$) \\
+Fresh 10k draw 1 (seed 11) & nested choice & 94.67 & 94.42 & 94.71 & $+0.04$ (n.s.) & $+0.29$ (0.005) \\
+Fresh 10k draw 2 (seed 12) & nested choice & 94.38 & 93.75 & 94.32 & $-0.06$ (n.s.) & $+0.57$ ($<0.001$) \\
+Fresh 10k draw 3 (seed 13) & nested choice & 94.37 & 93.90 & 94.38 & $+0.01$ (n.s.) & $+0.47$ ($<0.001$) \\
+30k subsample & fixed (C $|$ A+P) & 94.70 & 94.25 & 94.89 & $+0.19$ (n.s.) & $+0.64$ ($<0.001$) \\
+\bottomrule
+\end{tabular}

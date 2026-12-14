@@ -1,0 +1,22 @@
+group,class,n,frac_whole_group_missing
+conservation,Benign / likely benign,147301,0.0139
+conservation,Pathogenic / likely pathogenic,62320,0.0003
+conservation,all labelled,209621,0.0098
+allele_frequency,Benign / likely benign,147301,0.0568
+allele_frequency,Pathogenic / likely pathogenic,62320,0.5895
+allele_frequency,all labelled,209621,0.2152
+protein_predictors,Benign / likely benign,147301,0.0059
+protein_predictors,Pathogenic / likely pathogenic,62320,0.0021
+protein_predictors,all labelled,209621,0.0048
+protein_predictors_tier_b,Benign / likely benign,147301,0.0
+protein_predictors_tier_b,Pathogenic / likely pathogenic,62320,0.0
+protein_predictors_tier_b,all labelled,209621,0.0
+protein_predictors_removed,Benign / likely benign,147301,0.0139
+protein_predictors_removed,Pathogenic / likely pathogenic,62320,0.0003
+protein_predictors_removed,all labelled,209621,0.0099
+splicing,Benign / likely benign,147301,0.9507
+splicing,Pathogenic / likely pathogenic,62320,0.8862
+splicing,all labelled,209621,0.9315
+domain,Benign / likely benign,147301,0.7424
+domain,Pathogenic / likely pathogenic,62320,0.4755
+domain,all labelled,209621,0.663

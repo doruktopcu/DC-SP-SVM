@@ -1,0 +1,4 @@
+k,variant,folds,n_stages_mean,n_stages_min,n_stages_max,ari_domain_mean,ari_domain_sd,stability_ari_mean,stability_ari_min,first_stage_top_domain,auto_sizes_fold0
+300,sp_auto2,15,2.0,2,2,0.525500113441544,0.002052333641693032,0.9890910065832071,0.9734200989486351,{'substitution': 15},167|133
+300,sp_auto5,15,5.0,5,5,0.7292146464711051,0.014749794658140341,0.895865301183019,0.8202067669989925,"{'protein_annotation': 13, 'conservation': 2}",33|129|28|64|46
+300,sp_hybrid,15,5.0,5,5,0.6576690017240704,0.02120051827611455,0.886610176197309,0.7990443263267643,{'conservation': 15},74|50|29

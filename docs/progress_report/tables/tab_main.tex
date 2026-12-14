@@ -1,0 +1,19 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & Dim. & Balanced acc.\ (\%) & MCC & ROC-AUC \\
+\midrule
+RBF SVM & 29 & 94.50 $\pm$ 0.50 & 0.889 $\pm$ 0.010 & 0.983 $\pm$ 0.003 \\
+Logistic regression & 29 & 94.14 $\pm$ 0.42 & 0.882 $\pm$ 0.008 & 0.985 $\pm$ 0.002 \\
+\textbf{SP-SVM, 3 stages, RBF final} & \textbf{2} & \textbf{94.13 $\pm$ 0.34} & \textbf{0.882 $\pm$ 0.007} & \textbf{0.959 $\pm$ 0.003} \\
+Linear SVM & 29 & 94.13 $\pm$ 0.46 & 0.882 $\pm$ 0.009 & 0.985 $\pm$ 0.002 \\
+One-shot 2D SVM projection + RBF SVM & 2 & 94.12 $\pm$ 0.43 & 0.882 $\pm$ 0.008 & 0.965 $\pm$ 0.004 \\
+\textbf{SP-SVM, 3 stages, logistic final (nested CV)} & \textbf{2} & \textbf{94.07 $\pm$ 0.34} & \textbf{0.881 $\pm$ 0.007} & \textbf{0.984 $\pm$ 0.003} \\
+\textbf{SP-SVM, 3 stages, RBF final, residual 2nd coordinate} & \textbf{2} & \textbf{93.92 $\pm$ 0.38} & \textbf{0.878 $\pm$ 0.008} & \textbf{0.961 $\pm$ 0.003} \\
+PLS-3 + RBF SVM & 3 & 93.58 $\pm$ 0.48 & 0.871 $\pm$ 0.010 & 0.973 $\pm$ 0.004 \\
+LDA-1 + RBF SVM & 1 & 93.55 $\pm$ 0.54 & 0.870 $\pm$ 0.011 & 0.964 $\pm$ 0.004 \\
+PLS-2 + RBF SVM & 2 & 93.16 $\pm$ 0.34 & 0.862 $\pm$ 0.007 & 0.967 $\pm$ 0.004 \\
+PCA-3 + RBF SVM & 3 & 91.53 $\pm$ 0.56 & 0.830 $\pm$ 0.012 & 0.960 $\pm$ 0.006 \\
+PCA-2 + RBF SVM & 2 & 91.43 $\pm$ 0.56 & 0.828 $\pm$ 0.012 & 0.954 $\pm$ 0.007 \\
+Gaussian naive Bayes & 29 & 89.44 $\pm$ 0.70 & 0.790 $\pm$ 0.015 & 0.953 $\pm$ 0.005 \\
+\bottomrule
+\end{tabular}

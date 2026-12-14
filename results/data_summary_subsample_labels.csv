@@ -1,0 +1,15 @@
+Germline classification,0.0,1.0
+Benign,862,0
+Benign/Likely benign,562,0
+Likely benign,3576,0
+Likely pathogenic,0,2662
+"Likely pathogenic, low penetrance",0,4
+Likely pathogenic/Likely risk allele,0,1
+Pathogenic,0,1289
+"Pathogenic, low penetrance",0,2
+Pathogenic/Likely pathogenic,0,1037
+"Pathogenic/Likely pathogenic, low penetrance",0,1
+"Pathogenic/Likely pathogenic/Pathogenic, low penetrance",0,1
+Pathogenic/Likely pathogenic; risk factor,0,1
+Pathogenic/Likely risk allele,0,1
+Pathogenic; drug response,0,1

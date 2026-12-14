@@ -1,0 +1,10 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Final classifier on the same 2D map & Bal.\ acc.\ (\%) & ROC-AUC & $\Delta$AUC & Holm $p$ (AUC) \\
+\midrule
+RBF-SVM, $C=1$ (baseline) & 94.13 & 0.9588 & --- & --- \\
+RBF-SVM, $C$ chosen by inner CV & 94.12 & 0.9632 & $+0.004$ & $<0.001$ \\
+Logistic regression (fixed) & 94.07 & 0.9836 & $+0.025$ & $<0.001$ \\
+Logistic regression (chosen inside each fold, nested CV) & 94.07 & 0.9836 & $+0.025$ & $<0.001$ \\
+\bottomrule
+\end{tabular}

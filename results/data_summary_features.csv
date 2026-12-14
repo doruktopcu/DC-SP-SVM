@@ -1,0 +1,30 @@
+group,column,module,module_version,transform,sub_missing_pos,sub_missing_neg,all_missing_pos,all_missing_neg,median_pos,median_neg
+conservation,gerp__gerp_nr,gerp,3.7.2,none,0.0012,0.018,0.0009,0.0189,5.34,5.16
+conservation,gerp__gerp_rs,gerp,3.7.2,none,0.0012,0.018,0.0009,0.0189,5.17,1.82
+conservation,phastcons__phastcons100_vert,phastcons,3.6.0,none,0.0006,0.0148,0.0007,0.0161,1.0,0.4445
+conservation,phastcons__phastcons470_mamm,phastcons,3.6.0,none,0.0006,0.0148,0.0007,0.0161,1.0,0.5015
+conservation,phastcons__phastcons17way_primate,phastcons,3.6.0,none,0.0006,0.0148,0.0007,0.0161,0.986,0.6615
+conservation,phylop__phylop100_vert,phylop,3.7.0,none,0.067,0.1074,0.0696,0.1047,7.608,0.868
+conservation,phylop__phylop470_mamm,phylop,3.7.0,none,0.067,0.1074,0.0696,0.1047,7.832,1.241
+conservation,phylop__phylop17_primate,phylop,3.7.0,none,0.067,0.1074,0.0696,0.1047,0.658,0.469
+conservation,siphy__logodds,siphy,3.5.5,none,0.0014,0.0224,0.001,0.0223,15.721,8.5886
+allele_frequency,gnomad4__af,gnomad4,4.1.4,log10(x + 1e-6),0.664,0.0984,0.6716,0.089,-5.4585,-4.4177
+allele_frequency,gnomad3__af,gnomad3,1.1.0,log10(x + 1e-6),0.8568,0.2612,0.8619,0.2585,-4.8252,-4.0376
+allele_frequency,gnomad__af,gnomad,2.2.0,log10(x + 1e-6),0.8052,0.175,0.81,0.1713,-4.8884,-4.135
+allele_frequency,allofus250k__gvs_all_af,allofus250k,7.1.1,log10(x + 1e-6),0.7684,0.1792,0.7739,0.1735,-5.1549,-4.2366
+allele_frequency,allofus250k__gvs_max_af,allofus250k,7.1.1,log10(x + 1e-6),0.7684,0.1792,0.7739,0.1735,-4.585,-3.4283
+allele_frequency,regeneron__ALL_AF,regeneron,1.0.0,log10(x + 1e-6),0.69,0.116,0.6954,0.1127,-5.3935,-4.419
+allele_frequency,alfa__total_freq,alfa,1.0.1,log10(x + 1e-6),0.8402,0.3032,0.8437,0.297,-6.0,-4.0435
+allele_frequency,thousandgenomes__af,thousandgenomes,4.1.0,log10(x + 1e-6),0.983,0.627,0.9831,0.6162,-3.6975,-2.7452
+allele_frequency,esp6500__ea_pop_af,esp6500,6500.2.6,log10(x + 1e-6),0.9686,0.6294,0.9691,0.6285,-3.9308,-3.9081
+allele_frequency,esp6500__aa_pop_af,esp6500,6500.2.6,log10(x + 1e-6),0.9686,0.6294,0.9691,0.6285,-6.0,-3.0403
+allele_frequency,uk10k_cohort__uk10k_af,uk10k_cohort,3.5.9,log10(x + 1e-6),0.9862,0.8102,0.9861,0.8062,-3.8754,-2.7992
+allele_frequency,gnomad4__nhomalt,gnomad4,4.1.4,log1p(x),0.664,0.0984,0.6716,0.089,0.0,0.0
+protein_predictors,sift__score,sift,1.3.0,none,0.0166,0.0506,0.0173,0.0472,0.001,0.271
+protein_predictors,provean__score,provean,1.1.0,none,0.0198,0.0464,0.021,0.05,-5.36,-0.68
+protein_predictors,mutation_assessor__score,mutation_assessor,3.1.3,none,0.0792,0.1472,0.0804,0.1572,3.29,0.78
+protein_predictors,lrt__lrt_score,lrt,1.0.0,none,0.0486,0.1728,0.0461,0.1697,0.0,0.0235
+protein_predictors,eve__score,eve,1.0.0,none,0.27,0.7356,0.2654,0.7367,0.7482,0.1939
+protein_predictors,esm1b__score,esm1b,1.1.0,none,0.067,0.0714,0.0625,0.0738,-12.306,-4.217
+protein_predictors,primateai__primateai_score,primateai,1.0.0,none,0.0436,0.0654,0.0438,0.068,0.7853,0.3737
+protein_predictors,alphamissense__am_pathogenicity,alphamissense,1.1.1,none,0.0478,0.0736,0.0474,0.0741,0.9601,0.0853

@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Fit (s) & Predict (s) & Fit time vs.\ linear SVM \\
+\midrule
+Linear SVM (29 feat.) & 0.05 & 0.003 & 1$\times$ \\
+Logistic regression (29 feat.) & 0.07 & 0.003 & 1$\times$ \\
+RBF-SVM (29 feat.) & 0.35 & 0.201 & 7$\times$ \\
+One-shot 2D projection + RBF & 0.30 & 0.082 & 6$\times$ \\
+SP-SVM, RBF final & 7.61 & 0.797 & 149$\times$ \\
+SP-SVM, logistic final & 7.10 & 0.697 & 139$\times$ \\
+SP-SVM, cross-fitting off & 3.71 & 0.683 & 73$\times$ \\
+\bottomrule
+\end{tabular}

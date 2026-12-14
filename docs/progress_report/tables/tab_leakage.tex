@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Balanced accuracy (\%)} & \multicolumn{2}{c}{ROC-AUC} \\
+Method & gene-disjoint & random split & difference & gene-disjoint & random split \\
+\midrule
+Linear SVM & 94.13 & 94.19 & $+0.06$ & 0.9850 & 0.9855 \\
+Logistic regression & 94.14 & 94.23 & $+0.09$ & 0.9850 & 0.9854 \\
+RBF-SVM & 94.50 & 94.71 & $+0.21$ & 0.9826 & 0.9837 \\
+SP-SVM, RBF final & 94.13 & 94.25 & $+0.11$ & 0.9588 & 0.9592 \\
+SP-SVM, logistic final & 94.07 & 94.16 & $+0.09$ & 0.9836 & 0.9841 \\
+\bottomrule
+\end{tabular}

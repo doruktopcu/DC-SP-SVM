@@ -1,0 +1,2 @@
+variant,repeat,n_train,n_test,pos_rate_train,balanced_accuracy,macro_f1,mcc,roc_auc,fit_s,predict_s,n_sv,n_sv_stages,cache_mb,coord_correlation,git_commit,python,sklearn,numpy,pandas,fold,n_part
+sp_main_balanced,0,10000,10000,0.3032,0.9455218105352257,0.9366653481757736,0.8744220207556379,0.9868755393159302,12.266841000004206,5.620566333003808,5578,3981|1597,800,0.8177210373575079,8a8272a+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3,0,10000

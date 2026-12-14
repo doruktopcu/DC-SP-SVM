@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method (compared with SP-SVM, RBF final) & $\Delta$ Bal.\ acc.\ (pts) & Holm $p$ & $\Delta$ ROC-AUC & Holm $p$ \\
+\midrule
+RBF SVM & $+0.37$ & 0.021 & $+0.024$ & $<0.001$ \\
+Logistic regression & $+0.01$ & 1.000 & $+0.026$ & $<0.001$ \\
+Linear SVM & $-0.01$ & 1.000 & $+0.026$ & $<0.001$ \\
+One-shot 2D SVM projection + RBF SVM & $-0.01$ & 1.000 & $+0.006$ & $<0.001$ \\
+SP-SVM, 3 stages (residual 2nd coordinate) & $-0.21$ & 0.041 & $+0.002$ & 0.045 \\
+PLS-3 + RBF SVM & $-0.55$ & $<0.001$ & $+0.015$ & $<0.001$ \\
+LDA-1 + RBF SVM & $-0.58$ & 0.004 & $+0.005$ & $<0.001$ \\
+PLS-2 + RBF SVM & $-0.97$ & $<0.001$ & $+0.008$ & $<0.001$ \\
+PCA-3 + RBF SVM & $-2.60$ & $<0.001$ & $+0.001$ & 0.762 \\
+PCA-2 + RBF SVM & $-2.71$ & $<0.001$ & $-0.004$ & 0.071 \\
+Gaussian naive Bayes & $-4.69$ & $<0.001$ & $-0.005$ & 0.002 \\
+\bottomrule
+\end{tabular}

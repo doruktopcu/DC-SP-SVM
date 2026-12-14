@@ -1,0 +1,2 @@
+variant,repeat,fold,n_train,n_test,pos_rate_train,balanced_accuracy,macro_f1,mcc,roc_auc,fit_s,oof_fit_s,oof_roc_auc,ba_diff_to_final_v2_full,auc_diff_to_final_v2_full,git_commit,python,sklearn,numpy,pandas
+linear_svm,0,2,162677,36334,0.3052920818554559,0.9444696571208435,0.9454171472436468,0.8908459527524445,0.9892750055248002,2.0977319170197006,8.616351250006119,0.9862014316378255,-1.1102230246251565e-16,0.0,e83eea6+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3

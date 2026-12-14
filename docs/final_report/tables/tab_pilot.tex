@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & \multicolumn{2}{c}{WDBC (30 features)} & \multicolumn{2}{c}{Synthetic (150 features)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & pilot & estimator & pilot & estimator \\
+\midrule
+Linear SVM, all features & 96.61 & 96.61 & 68.15 & 68.15 \\
+RBF SVM, all features & 97.00 & 97.00 & 79.28 & 79.28 \\
+PCA-2 + RBF SVM & 91.96 & 91.96 & 61.09 & 61.09 \\
+PLS-2 + RBF SVM & 95.88 & 95.88 & 69.53 & 69.53 \\
+SP-SVM, linear stages, 2D & 96.94 & 96.86 & 68.35 & 60.53 \\
+SP-SVM, kernel stages, 2D & 96.91 & 96.91 & 75.37 & 75.37 \\
+\bottomrule
+\end{tabular}

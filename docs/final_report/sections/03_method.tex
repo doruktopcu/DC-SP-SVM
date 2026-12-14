@@ -1,0 +1,172 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Problem formulation}
+
+Let $\mathbf x_i\in(\mathbb R\cup\{\mathrm{NaN}\})^{p}$ be the feature vector of variant $i$, $y_i\in\{0,1\}$ its label (1 = pathogenic or likely pathogenic) and $g_i$ its gene. The $p=29$ features are split into ordered groups $B_1,\dots,B_T$ (Section~\ref{sec:groups}): conservation (C, 9 features), allele frequency (A, 12) and protein predictors (P, 8). The task is to learn, from labelled variants, a classifier whose decision is a point $\mathbf z\in\mathbb R^{d}$ (here $d=2$) that can be drawn and read stage by stage, and to measure how much accuracy this costs compared with classifiers that see all 29 features at once.
+
+\subsection{Sequential Projection SVM}
+\label{sec:flow}
+
+The central idea is not to put all groups into one model. The first group is turned into a two-number summary of the variant; the next group is added to that summary and again reduced to two numbers; and so on. After the last group a final classifier works on a point of the plane (Figure~\ref{fig:flow}). With $\mathbf z_0$ empty, stage $t$ computes
+\begin{equation}
+\mathbf a_t=\mathcal S_t\big(\big[\,\mathbf z_{t-1},\ \mathcal I_t(\mathbf x_{B_t})\,\big]\big),\qquad
+\mathbf z_t=\big(f_t(\mathbf a_t),\ \mathbf w_t^{\top}\mathbf a_t\big)\in\mathbb R^{2},
+\label{eq:stage}
+\end{equation}
+where $\mathcal I_t$ is the imputer (median imputation plus one missing-value indicator per column with missing values) and $\mathcal S_t$ the standardiser, both fitted on the training data; $f_t$ is the decision function of an RBF-SVM \cite{CortesVapnik1995} trained on $\mathbf a_t$; and $\mathbf w_t$ is the unit weight vector of a linear SVM trained on $\mathbf a_t$. The first coordinate is a \emph{nonlinear score} (how pathogenic the evidence so far looks), the second a \emph{linear direction} that keeps part of what the score does not express. After stage $T$ a final classifier $g$ is trained on $\mathbf z_T$.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.92\textwidth]{report_model_flow.png}
+\caption{SP-SVM, drawn with three stages (the design of the proposal; the main design of this report has two). (a) Training: each stage turns the previous 2D point and the next feature group into a new 2D point; the points passed on are out-of-fold. (b) Prediction for a held-out variant: the refit stage models are applied in turn, then the final classifier.}
+\label{fig:flow}
+\end{figure}
+
+\paragraph{Cross-fitting} The score of a training variant must not come from a model that saw that variant: an SVM's score on its own training points is optimistic, and the next stage would learn to trust it too much \cite{Wolpert1992}. During training the first coordinate passed on is therefore out-of-fold: the training rows are split into five folds \emph{grouped by gene}, an RBF-SVM fitted on four folds scores the fifth, and the five held-out score vectors are concatenated. For prediction, each stage uses an RBF-SVM refit on all training rows. Algorithm~\ref{alg:train} states the training procedure; prediction applies the stored imputers, scalers, refit SVMs and directions in order.
+
+\begin{algorithm}[!htb]
+\caption{Training SP-SVM on one training fold}
+\label{alg:train}
+\begin{algorithmic}[1]
+\Require features $X$, labels $y$, genes $g$, ordered groups $B_1,\dots,B_T$, $C$, $\gamma$, $K=5$
+\State $Z\gets$ empty
+\For{$t=1,\dots,T$}
+  \State fit imputer $\mathcal I_t$ on $X[:,B_t]$; $A\gets[\,Z,\ \mathcal I_t(X[:,B_t])\,]$; fit $\mathcal S_t$ on $A$; $A\gets\mathcal S_t(A)$
+  \State fit RBF-SVM $f_t$ on $(A,y)$ \Comment{used for held-out variants}
+  \For{each of $K$ folds $k$ of the rows, disjoint by gene}
+    \State fit an RBF-SVM on the rows outside $k$; $f^{\mathrm{oof}}[\text{rows of }k]\gets$ its scores on fold $k$
+  \EndFor
+  \State fit a linear SVM on $A$; $\mathbf w_t\gets$ its weights scaled to unit length
+  \State $Z\gets[\,f^{\mathrm{oof}},\ A\mathbf w_t\,]$; store $(\mathcal I_t,\mathcal S_t,f_t,\mathbf w_t)$
+\EndFor
+\State fit the final classifier $g$ on $(Z,y)$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Settings} Stage RBF-SVMs use $C=1$ and scikit-learn's \texttt{"scale"} width $\gamma=1/(n_{\text{features}}\operatorname{Var}(\mathbf a_t))$; linear SVMs use $C=1$. The scaler of a stage is fitted on the whole training fold before the inner folds are made; this uses no labels and no test data.
+
+\paragraph{Final classifier} Two options are compared. The proposal's version is an RBF-SVM on $\mathbf z_T$, Platt-calibrated \cite{Platt1999} for probabilities; here the sigmoid is fitted on the out-of-fold training map $\mathbf z_T$ with a three-fold gene-grouped split. The main version is a logistic regression (L2 penalty, $C=1$) on $\mathbf z_T$, which outputs probabilities directly. The progress report showed, and nested cross-validation confirmed in 15 of 15 folds, that the logistic final classifier ranks variants much better (ROC-AUC 0.984 against 0.959 with the RBF final, earlier subsample).
+
+\paragraph{Main design} The \textbf{main SP-SVM} of this report has two stages, C and then A+P together, RBF stages, cross-fitting, the pilot second coordinate, missing-value indicators, $d=2$ and the logistic final classifier. The partition was chosen before the final benchmark by nested cross-validation on the earlier subsample (C\,$|$\,A+P chosen in 14 of 15 folds among five candidate partitions) and is fixed here; its nested choice on the clean data is reported as well. The three-stage design of the proposal (C, A, P) is kept as the second reference.
+
+\subsection{Design choices}
+\label{sec:variants}
+
+The proposal listed six design choices; Table~\ref{tab:d} shows how each is run. Every variant changes one setting of the main design (or of the three-stage design, where noted) and is scored on the same outer folds as its reference.
+
+\begin{table}[!htb]
+\centering
+\caption{Design choices D1--D6 and how they are run in the final benchmark. ``Main'': two stages C\,$|$\,A+P; ``3 stages'': C, A, P.}
+\label{tab:d}
+\small
+\begin{tabular}{@{}p{0.55cm}p{3.3cm}p{9.3cm}@{}}
+\toprule
+ & Choice & Variants (reference) \\
+\midrule
+D1 & stage kernel & linear-SVM stages with an orthogonal second axis (main; 3 stages). With linear stages the score is itself linear, so the pilot's second coordinate would repeat it; the orthogonal axis is the fair version. \\
+D2 & cross-fitting & off, i.e.\ in-sample stage scores passed on (main; 3 stages) \\
+D3 & group order & all six orders of C, A, P; a random order per fold; a greedy order chosen by inner three-fold CV on ROC-AUC (3 stages); the reversed two-stage order A+P\,$|$\,C (main) \\
+D4 & second coordinate & residual direction (columns of $\mathbf a_t$ regressed on $f_t$ first) and orthogonal direction (main) \\
+D5 & missing groups & no indicators (impute only); skip a stage whose group is entirely missing ($\mathbf z_t=\mathbf z_{t-1}$); both (main; 3 stages) \\
+D6 & dimension, stage size & $d=3,4$ by deflated orthonormal directions (main; 3 stages for $d=3$); the 29 features in 1, 2 (C+A\,$|$\,P), 3 or 6 stages (main) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Missing groups (D5)} With \texttt{missing="skip"}, a variant whose features of group $t$ are all missing keeps its previous point (a variant skipped at the first stage starts at the origin), and the stage is trained only on variants that have the group. This is the brief's alternative to imputation; it is compared with imputation alone and with imputation plus indicators.
+
+\paragraph{More coordinates (D6)} For $d>2$, the directions after the first are fitted one after another on the stage input with the earlier directions projected out (deflation), so that the $d-1$ directions are orthonormal.
+
+\subsection{Automatic groups}
+\label{sec:autogroups}
+
+With three groups the partition can be chosen by hand. With hundreds of features (Section~\ref{sec:wide}) the families are only partly obvious, so the estimator can also find groups itself. The option is part of the estimator, so it runs inside \texttt{fit} on the training fold only and is redone in every outer fold.
+
+\paragraph{Similarity} Two columns $j,k$ are similar when their values move together or when they are missing together:
+\begin{equation}
+s_{jk}=\max\big(|r_{jk}|,\ |\phi_{jk}|\big),
+\label{eq:sim}
+\end{equation}
+where $r_{jk}$ is the rank correlation of the two columns on the variants where both are observed (0 if fewer than 50), and $\phi_{jk}$ the correlation of their missing-value indicators (0 if either is never missing). The missingness term joins the columns of one data source, which are missing for the same variants, even where their values are weakly related. No value is imputed for this step.
+
+\paragraph{Clustering} For a fixed number of groups $T$ the similarity graph is cut by spectral clustering \cite{ShiMalik2000,vonLuxburg2007} (normalised cut, the deterministic \texttt{cluster\_qr} assignment). Without a fixed number, an average-linkage tree on $1-s_{jk}$ is cut at similarity 0.5, so the data decide how many groups there are. In both cases a cluster with fewer than five columns joins the cluster it is most similar to on average. Cutting the tree directly into a few clusters was tried first and does not work on these data: the last merges join rare, almost unrelated flags, so five clusters of the 300 features were one cluster of 249 columns and four small ones. The normalised cut balances the clusters.
+
+\paragraph{Order and hybrid use} The stages are ordered by strength: first the group whose strongest column has the largest rank correlation with the label on the training data. The automatic groups can also be combined with fixed ones: in the \emph{hybrid} design the obvious families (conservation, population frequency) are fixed stages, and the remaining columns are clustered. The resolved stages of every fit are stored, so the groups can be inspected and compared across folds.
+
+\paragraph{Rules of the grouping study} To ask whether the rule matters (Section~\ref{sec:grouping}), four similarities are compared: correlation or missingness (Eq.~\ref{eq:sim}), correlation alone ($|r_{jk}|$), missingness alone ($|\phi_{jk}|$), and a supervised \emph{interaction} similarity. The last one targets what a stage loses: a stage passes only two numbers on, so evidence that two columns carry only together is lost when they sit in different stages, while additive evidence survives in the stage score. A logistic model is fitted on all standardised, median-imputed columns with missing indicators, and for every pair the score statistic of the product term is computed from its residuals, $|\sum_n r_n z_{nj}z_{nk}|/\sqrt{\sum_n w_n z_{nj}^2z_{nk}^2}$ with $r_n=y_n-\hat p_n$ and $w_n=\hat p_n(1-\hat p_n)$, and scaled so that the strongest pair has similarity 1. The user sets either the number of groups or the largest group size; with a size cap there are $\lceil p/s\rceil$ groups, and members of a group that is too large move one at a time to the most similar group with room.
+
+\subsection{Groups by dynamic clustering}
+\label{sec:dcgroups}
+
+Sabri et al.\ \cite{Sabri2024} (DC-KNN) look for hidden subgroups inside every class of the training set before a nearest-neighbour vote. They use dynamic clustering \cite{Diday1971}: a representation step, which gives every cluster a prototype, alternates with an allocation step, which moves every object to its nearest prototype. Their distances are adaptive \cite{DidayGovaert1977}: every cluster has its own weights on the variables, so a cluster can be compact in some variables and spread out in others. The same machinery is used here with the \emph{features} as the objects, so that the clusters are groups of features, that is, stages. Like the rules above, it runs inside \texttt{fit} on the training fold only.
+
+\paragraph{Profile of a feature} Feature $j$ is described by its similarity to every feature, $v_j=(|r_{j1}|,\dots,|r_{jp}|,\ |\phi_{j1}|,\dots,|\phi_{jp}|)\in[0,1]^{2p}$, with $r$ and $\phi$ as in Eq.~\ref{eq:sim}. Eq.~\ref{eq:sim} keeps the larger of the two for each pair; here both are separate variables, so the weights of a group show on which correlations, of values or of missingness and with which features, its members agree.
+
+\paragraph{Free mode} All features are split into $T$ groups, or into groups of at most $s$ features, by minimising
+\begin{equation}
+\sum_{k=1}^{T}\sum_{j\in C_k}\sum_{d} w_{kd}^{\beta}\,(v_{jd}-z_{kd})^2,\qquad \sum_d w_{kd}=1,
+\label{eq:dc}
+\end{equation}
+over the partition $\{C_k\}$, the prototypes $z_k$ (the mean profile of $C_k$) and the weights. For a fixed partition the weights have the closed form $w_{kd}\propto D_{kd}^{-1/(\beta-1)}$ with $D_{kd}=\sum_{j\in C_k}(v_{jd}-z_{kd})^2$ (Sabri et al.'s Eq.~18; also \cite{Huang2005}): a variable on which the members of a group agree gets a large weight. The exponent $\beta>1$ sets how strongly the weights concentrate. Sabri et al.\ do not report the value they used, so two are compared: $\beta=2$ ($w\propto1/D$) and $\beta=4$.
+
+\paragraph{Within families} Sabri et al.'s own objective splits every a priori class $g$ into $c_g$ subgroups that are compact and far from the other classes. With the hand-made families as the a priori groups, it splits every family into hidden subgroups:
+\begin{equation}
+\sum_{g}\sum_{q=1}^{c_g}\sum_{d} w_{gqd}^{\beta}\,\frac{\sum_{j\in C_{gq}}(v_{jd}-z_{gqd})^2}{n_g\,(z_{gqd}-z_{gG,d})^2},
+\label{eq:dcsep}
+\end{equation}
+where $n_g$ is the size of family $g$ and $z_{gG}$ the mean prototype of the subgroups of all other families. The prototypes follow Sabri et al.'s Eq.~12, $z_{gqd}=\sum_j v_{jd}(v_{jd}-z_{gG,d})/\sum_j(v_{jd}-z_{gG,d})$, and the weights and the allocation their Eqs.~18--20. Two details differ from the paper. Their Eq.~9 for $z_{gG}$, as printed, multiplies the mean by the number of subgroups, so the plain mean is used. Their Algorithm~1 moves one object at a time, while here all features of a family move at once. The number of subgroups is either two, or chosen per family by the silhouette of the profiles, as Sabri et al.\ suggest: between two and five, and none (the family stays whole) when the best silhouette is below 0.25, ``no substantial structure'' \cite{KaufmanRousseeuw1990}. A second, \emph{compact} version drops the separation term and runs the free mode inside every family. Section~\ref{sec:dcres} explains why it is needed. The subgroups become stages family by family, in the order of the families.
+
+\paragraph{Details} As in Sabri et al., every run starts from a random partition with uniform weights $1/m$. It stops when the partition no longer changes, and the best of ten random starts is kept. A small constant ($10^{-3}$ times the mean dispersion of the profiles) is added to every $D$. In the free mode, variables that are constant across the features being clustered are dropped. Both steps stop a variable with zero spread from taking all the weight, which Eq.~19 of the paper would give it. The groups are then treated like those of the other rules: the same stage order by strength, the same size cap, and the same merging of small groups (five columns with the wide features).
+
+\subsection{Baselines}
+\label{sec:baselines}
+
+Table~\ref{tab:baselines} lists the baselines. All use the same preprocessing as SP-SVM (median imputation with indicators and standardisation, fitted on the training fold) and default hyperparameters; the three full-dimension SVM and logistic models are also run with nested tuning. The one-shot projection asks whether building the map \emph{sequentially} matters: it finds two (or three) orthogonal linear-SVM directions on all features at once, and an RBF-SVM classifies the coordinates.
+
+\begin{table}[!htb]
+\centering
+\caption{Baselines. ``Dim.'' is the dimension of the representation the classifier sees (29 features plus indicator columns for the full models).}
+\label{tab:baselines}
+\small
+\begin{tabular}{@{}p{5.2cm}cp{7.4cm}@{}}
+\toprule
+Baseline & Dim. & Description \\
+\midrule
+Logistic regression & 29 & L2 penalty, $C=1$; nested: $C\in\{0.01,0.1,1,10\}$ \\
+Linear SVM & 29 & \texttt{LinearSVC}, $C=1$; nested: same grid \\
+RBF-SVM & 29 & $C=1$, $\gamma=$ \texttt{"scale"}; nested: $C\in\{0.3,1,3,10\}\times\gamma\in\{\texttt{scale},0.01,0.06\}$ \\
+Gaussian naive Bayes & 29 & independent Gaussian class conditionals \\
+PCA-2, PCA-3 + RBF-SVM & 2, 3 & unsupervised projection, then RBF-SVM \\
+PLS-2, PLS-3 + RBF-SVM \cite{GeladiKowalski1986} & 2, 3 & supervised linear projection, then RBF-SVM \\
+LDA-1 + RBF-SVM \cite{Fisher1936} & 1 & Fisher's discriminant direction, then RBF-SVM \\
+One-shot 2D, 3D SVM projection + RBF & 2, 3 & orthogonal linear-SVM directions on all features at once, then RBF-SVM \\
+SVM-RFE + RBF-SVM \cite{Guyon2002} & 2, 3, 10 & recursive feature elimination with a linear SVM, then RBF-SVM on the kept features \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation protocol}
+\label{sec:protocol}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.86\textwidth]{final_eval_protocol.png}
+\caption{Evaluation protocol: gene-disjoint outer folds, fixed-setting and nested branches, and paired tests over the 15 outer folds.}
+\label{fig:eval}
+\end{figure}
+
+\paragraph{Gene-disjoint folds} Every number in Section~\ref{sec:results} comes from one protocol (Figure~\ref{fig:eval}). The 10,000 variants of the main subsample are split with \texttt{StratifiedGroupKFold} (5 folds, gene as the group, shuffled), repeated with seeds 0, 1 and 2: 15 outer folds of about 8,000 training and 2,000 test variants. No gene appears on both sides of a fold, so a model cannot profit from knowing a gene's class. Imputation, scaling, every projection and every model are fitted inside the training fold.
+
+\paragraph{Nested selection} Settings are never chosen on the outer test fold. Where a setting is selected (the stage partition, the greedy order, $C$ and $\gamma$ of the baselines and the stage $C$ and $\gamma$ of SP-SVM), it is chosen by an inner three-fold \texttt{StratifiedGroupKFold} inside the outer training fold and then refit on the whole outer training fold. The design variants of Table~\ref{tab:d} are not selections; each is compared with its reference on the same folds.
+
+\paragraph{Metrics} With pathogenic as the positive class, balanced accuracy is $\tfrac12\big(\tfrac{TP}{TP+FN}+\tfrac{TN}{TN+FP}\big)$; the Matthews correlation coefficient (MCC) is $(TP\cdot TN-FP\cdot FN)/\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}$; macro-F1 is the mean F1 of the two classes; ROC-AUC is computed from the continuous score and measures ranking. Probabilities are scored with the Brier score, the log loss and the expected calibration error (ECE, ten equal-width bins). Results are mean $\pm$ standard deviation over the 15 folds.
+
+\paragraph{Statistics} Two methods are compared with a paired Wilcoxon signed-rank test \cite{Wilcoxon1945} over the 15 folds \cite{Demsar2006}, and the $p$ values of one family are corrected with Holm's method \cite{Holm1979}. There are two families per metric: every baseline against the main SP-SVM (the comparison the brief asks for), and every design variant against its reference. The 15 folds share training data and are not independent, so a test describes an effect relative to fold-to-fold variation; it is not a strict guarantee.
+
+\paragraph{Further checks} (i) The main comparison is repeated on three further balanced 10k subsamples that share no variant with the main one or with each other, and on a 30k subsample. (ii) Logistic regression, the linear SVM, naive Bayes, the RBF-SVM and the main SP-SVM are run on all 199,011 clean variants at the natural class ratio, on 15 gene-disjoint folds built in the same way, with and without balanced class weights (for SP-SVM in every stage, direction and the final classifier; naive Bayes without only). On the balanced subsamples these weights change nothing. For the runs without weights, the default threshold of 0 is compared with two thresholds chosen on training scores alone: the \emph{prior rule}, which fits a Platt sigmoid \cite{Platt1999} to out-of-fold training scores and predicts pathogenic when the probability exceeds the share of pathogenic variants in the training fold, and the threshold that maximises balanced accuracy on the same scores. The out-of-fold scores of SP-SVM are those of its final classifier on the cross-fitted map, which needs no extra fit; those of the other methods come from five inner gene-grouped folds. The best threshold on the test fold is reported as an upper bound only. (iii) Random, not gene-grouped, folds are run once to measure the leakage gap; these numbers are optimistic by design. (iv) Fit times on the subsamples are measured in a separate run with nothing else on the machine, because the benchmark itself ran six processes in parallel.
+
+\subsection{Implementation and reproducibility}
+\label{sec:impl}
+
+The estimator is a scikit-learn-style class \cite{Pedregosa2011} (\texttt{fit}, \texttt{predict}, \texttt{decision\_function}, \texttt{transform} for the 2D point, \texttt{stage\_transform} for the point after every stage). A hundred and eleven unit tests cover the estimator, the automatic groups, the groups by dynamic clustering, the features and the threshold rules. For the estimator they check output shapes, that cross-fitting passes out-of-fold scores (and none when switched off), that cross-fitting folds never share a gene, that directions are unit-length or orthonormal, that the residual direction is orthogonal to the score, the missing-value options and the skipped-stage rule, that the class-weight option reaches every model of the stack, and determinism for a fixed seed. For the automatic groups they check that planted blocks of correlated columns are recovered, that columns missing together are grouped, that every column lands in exactly one group, that the groups depend only on the training rows, the hybrid order, cloning, that the interaction similarity finds planted interactions that correlation cannot see, and that a group-size cap is respected for every size. For the groups by dynamic clustering they check Sabri et al.'s Eq.~12 against its closed form and its minimiser, the weights against their closed form (summing to one, zero where the gap is zero), that the free mode recovers planted blocks (columns that move together, and columns that are missing together) for $\beta=2$ and $\beta=4$, that its criterion never increases, that the compact within-family version recovers planted subgroups of a family, that the silhouette rule splits a mixed family and keeps a one-factor family whole, the size cap, determinism, and that inside the estimator the groups depend only on the training rows. For the features they check the Grantham distance against published values, the BLOSUM62 table, the parsing of protein changes, that the feature groups are disjoint and contain no removed predictor or ClinVar column, and that every baseline fits with missing values. For the threshold rules they check that the balanced-accuracy threshold reaches the best training value, also with ties, that the Platt fit recovers a known sigmoid, and that the prior-rule threshold lies where the fitted probability equals the training prevalence. Results were produced with Python 3.12.1, scikit-learn 1.6.0, NumPy 1.26.4 and pandas 2.2.3 on a laptop (Apple M1 Pro, 8 cores, 16 GB). The RBF-SVM and SP-SVM on all 199,011 variants, fits of up to three hours each that did not fit in the laptop's memory several at a time, ran eight at a time on a Google Colab CPU runtime (x86-64, 8 virtual CPUs, 51 GB; Python 3.13.18, NumPy 2.4.6, SciPy 1.16.3 and the same scikit-learn 1.6.0), from a bundle holding the feature matrix and the fold assignments computed on the laptop. The outer folds rebuilt there were identical to the laptop's; a check fit on 10,000 variants gave the same RBF-SVM, and an SP-SVM with the same balanced accuracy that differed by one support vector of 5,578 and by $10^{-6}$ in ROC-AUC; and one full RBF-SVM fold run on both machines gave the same balanced accuracy and support vectors and a ROC-AUC $1.4\times10^{-7}$ apart. The 30 kernel fits without weights were run there a second time to save the scores for the threshold rules, and all 30 gave the same balanced accuracy, ROC-AUC and number of support vectors as the first time. Every results file records the package versions and the git commit, and all seeds are fixed. The folds that \texttt{StratifiedGroupKFold} builds depend on the scikit-learn version (none of the 15 test folds coincide between versions 1.6.0 and 1.8.0), so all compared runs use one environment. \ref{app:repro} lists the scripts and files.

@@ -1,0 +1,53 @@
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Problem and motivation}
+
+A missense variant changes one amino acid of a protein. Whether that change is harmless or disease-causing decides how a patient's genetic result is reported, and for most variants the answer is not known. In the ClinVar database \cite{Landrum2018}, about 2.42 million germline variants are of uncertain significance, against 0.45 million pathogenic or likely pathogenic and 1.51 million benign or likely benign (ClinVar web filter panel, October 2026, all variant types). Computational predictors are one of the main tools for closing this gap, yet clinical guidelines count their output only as supporting evidence (criteria PP3 for pathogenic and BP4 for benign) \cite{Richards2015}.
+
+Three problems keep strong predictors at that level. First, most return a single score, so an analyst cannot see which evidence moved a variant. Second, many are ensembles built on other predictors, which counts the same evidence more than once. Third, many were trained on ClinVar or HGMD labels, so testing them on ClinVar overstates their accuracy \cite{Grimm2015}. In the OpenCRAVAT output used here, 6 of the 18 protein-level predictors that we audited were of this kind (Section~\ref{sec:audit}). The aim of this project is therefore not a record accuracy. It is a decision that can be inspected, built evidence by evidence on a two-dimensional map, together with an honest measurement of what that costs in accuracy.
+
+\subsection{Related work in brief}
+
+\paragraph{Variant effect predictors} such as REVEL \cite{Ioannidis2016} combine many scores into one, and recent protein-language-model or structure-based tools, for example ESM1b \cite{Brandes2023} and AlphaMissense \cite{Cheng2023}, reach high accuracy on ClinVar-style benchmarks. This project does not compete with them on accuracy. It uses some of them, those that passed an audit for training on ClinVar labels, as features.
+
+\paragraph{Low-dimensional views of labelled data} are usually obtained with principal component analysis (PCA, unsupervised), Fisher's linear discriminant \cite{Fisher1936} (one direction for two classes) or partial least squares (PLS) \cite{GeladiKowalski1986}. SVM-based feature selection \cite{Guyon2002} reduces dimension by removing features, not by combining them. Stacked generalisation \cite{Wolpert1992} shows that the output of one classifier can be the input of the next; SP-SVM applies this idea repeatedly along the feature axis so that the representation never grows beyond two or three numbers.
+
+\paragraph{Support vector machines} \cite{CortesVapnik1995} are the course's central classifier, and the project stays within classical pattern recognition: no deep-learning model is trained.
+
+\subsection{Aim, contributions and structure of this report}
+
+The Sequential Projection SVM (SP-SVM), proposed in the project proposal, splits the features into ordered groups and passes a $d$-dimensional point from stage to stage (Section~\ref{sec:method}). A pilot on two tabular datasets showed a 2D SP-SVM matching a full RBF-SVM on a 30-feature dataset. This report applies it to ClinVar. Its contributions so far are:
+\begin{enumerate}
+\item a documented, reproducible \textbf{dataset}: a ClinVar export annotated with OpenCRAVAT, with every processing step, count and file version recorded (Section~\ref{sec:data}); a circularity audit of the protein-level predictors; and three ordered feature groups;
+\item a refactored scikit-learn \textbf{estimator} with unit tests, and a gene-disjoint evaluation protocol with nested selection of the final classifier (Section~\ref{sec:method});
+\item a \textbf{comparison with nine baselines}, a per-class classification report, calibration, and design studies on the final classifier, linear versus RBF stages, cross-fitting, group order, the second coordinate, missing values, the map dimension and the number of stages (Section~\ref{sec:results}); a two-stage design chosen by nested cross-validation matches the full RBF-SVM in accuracy;
+\item a \textbf{discussion of validity}, including two data issues found during this work: variants that are not missense on the primary transcript, and a dependence of the cross-validation folds on the scikit-learn version (Section~\ref{sec:discussion}).
+\end{enumerate}
+Section~\ref{sec:data} is the longest on purpose: the quality of any result here depends first on what the data are and how they were prepared.
+
+\subsection{Status against the project plan}
+
+Table~\ref{tab:status} lists the milestones of the project brief and where each stands at the time of writing.
+
+\begin{table}[!htb]
+\centering
+\caption{Status of the project milestones.}
+\label{tab:status}
+\small
+\begin{tabular}{@{}p{7.2cm}p{4.6cm}@{}}
+\toprule
+Milestone & Status \\
+\midrule
+Refactored SP-SVM estimator and unit tests & done (29 tests pass) \\
+Pilot numbers reproduced with the new estimator & done (kernel stages exactly; Section~\ref{sec:remaining}) \\
+Dataset inspection, curation, circularity audit, feature groups & done (Section~\ref{sec:data}) \\
+Baselines and SP-SVM on ClinVar, gene-disjoint & done on a 10k subsample with default hyperparameters; larger-data checks done (all variants for linear models, 30k for all methods) \\
+Nested cross-validation & final classifier, stage partition, and the hyperparameters of the baselines and the stage $C$ and $\gamma$ \\
+Design studies D1--D6 & all done; the random order of D3 is covered by the six fixed orders \\
+Calibration, interpretability & done; the map of uncertain variants was dropped (no ground truth) \\
+Cleaning standard, substitution features & done (Section~\ref{sec:clean}); the substitution group adds nothing \\
+Final report, final presentation & later (17 or 24 December) \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,10 @@
+\begin{tabular}{@{}llrrrrc@{}}
+\toprule
+Classifier & Input & Unparsed & Said P & Sens.\ (\%) & Spec.\ (\%) & Bal.\ acc.\ (\%) [95\% CI] \\
+\midrule
+qwen3.5:9b & (a) identity & 0 & 85 & 68 & 83 & 75.5 [69.3, 81.2] \\
+qwen3.5:9b & (b) evidence & 0 & 149 & 99 & 50 & 74.5 [69.4, 79.4] \\
+\midrule
+SP-SVM, 2 stages (main) & 29 features & 0 & 104 & 96 & 92 & 94.0 [90.2, 97.0] \\
+\bottomrule
+\end{tabular}

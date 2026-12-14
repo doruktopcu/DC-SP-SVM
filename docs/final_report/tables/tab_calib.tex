@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method & Brier & Log loss & ECE & ROC-AUC & $\Delta$ Brier vs main ($p$) \\
+\midrule
+SP-SVM main (logistic final) & 0.0402 & 0.1394 & 0.0135 & 0.9880 & reference \\
+SP-SVM main, RBF final + Platt & 0.0443 & 0.1774 & 0.0163 & 0.9656 & \textbf{+0.0041} ($<$0.001) \\
+SP-SVM 3 stages (logistic final) & 0.0433 & 0.1502 & 0.0147 & 0.9861 & \textbf{+0.0031} ($<$0.001) \\
+Logistic regression & 0.0410 & 0.1413 & 0.0141 & 0.9877 & \textbf{+0.0009} (0.009) \\
+Linear SVM + Platt & 0.0409 & 0.1412 & 0.0149 & 0.9877 & \textbf{+0.0007} (0.015) \\
+RBF-SVM + Platt & 0.0423 & 0.1527 & 0.0181 & 0.9850 & \textbf{+0.0022} ($<$0.001) \\
+\bottomrule
+\end{tabular}

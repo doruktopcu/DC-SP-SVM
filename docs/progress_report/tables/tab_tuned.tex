@@ -1,0 +1,10 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method (tuned by nested CV) & Bal.\ acc.\ (\%) & ROC-AUC & $\Delta$ Bal.\ acc.\ (pts) & $\Delta$ ROC-AUC \\
+\midrule
+Logistic regression, $C$ tuned & 94.11 $\pm$ 0.39 & 0.9850 & $-0.04$ & $-0.0000$ \\
+Linear SVM, $C$ tuned & 94.12 $\pm$ 0.46 & 0.9851 & $-0.01$ & $+0.0000$ \\
+RBF-SVM, $C$ and $\gamma$ tuned & 94.42 $\pm$ 0.51 & 0.9833 & $-0.08$ & $+0.0007$ \\
+SP-SVM (logistic final), stage $C$ tuned & 94.08 $\pm$ 0.39 & 0.9836 & $+0.01$ & $+0.0000$ \\
+\bottomrule
+\end{tabular}

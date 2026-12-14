@@ -1,0 +1,7 @@
+group,data,all_missing_pos,all_missing_neg
+conservation,sub,0.0004,0.0126
+conservation,all,0.0003,0.0139
+allele_frequency,sub,0.5866,0.0634
+allele_frequency,all,0.5895,0.0568
+protein_predictors,sub,0.001,0.0066
+protein_predictors,all,0.0021,0.0059

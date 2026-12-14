@@ -1,0 +1,5 @@
+variant,balanced_accuracy_mean,balanced_accuracy_std,macro_f1_mean,macro_f1_std,mcc_mean,mcc_std,roc_auc_mean,roc_auc_std,reference
+svm_rfe_10_features,0.935809,0.005758,0.935211,0.006325,0.870777,0.012282,0.9696,0.003409,
+svm_rfe_20_features,0.938772,0.003804,0.938213,0.00409,0.876803,0.008111,0.9766,0.00343,
+svm_rfe_2_features,0.895787,0.00712,0.894883,0.006662,0.791516,0.013814,0.944276,0.006288,
+svm_rfe_3_features,0.908396,0.006625,0.907812,0.007166,0.816527,0.013746,0.952695,0.004095,

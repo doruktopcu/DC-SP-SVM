@@ -1,0 +1,259 @@
+%% CMP730 Pattern Classification -- Project Proposal
+%% Built on the provided elsarticle template (elsarticle-template-num.tex)
+\documentclass[final,1p,times]{elsarticle}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\journal{CMP730 Pattern Classification, Hacettepe University}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Sequential Projection SVM: Folding High-Dimensional Genetic Variant Features into a Two-Dimensional Space, One Feature Group at a Time}
+
+\author[inst1]{Doruk Topcu}
+\ead{doruktopcu5@gmail.com}
+
+\affiliation[inst1]{organization={Department of Computer Engineering, Hacettepe University},
+            city={Ankara},
+            country={Türkiye}}
+
+\begin{abstract}
+Support vector machines (SVMs) classify well in high-dimensional spaces, but
+the resulting decision cannot be seen or inspected. Projecting the data to
+two or three dimensions first, e.g.\ with PCA, makes it visible but usually
+discards the class information. I propose the \emph{Sequential Projection
+SVM} (SP-SVM), which builds a small $d$-dimensional representation ($d=2$ or
+$3$) stage by stage. At each stage, the current $d$ coordinates are combined
+with the next group of features, and an SVM folds them back into $d$
+coordinates. A final SVM classifies in this compact space. In a pilot, SP-SVM
+in 2D matched a full RBF-SVM on a 30-feature dataset. On a nonlinear
+150-feature dataset, kernelised stages recovered most, but not all, of the
+gap to the full SVM. The project will improve the stage design, the feature
+ordering and the handling of missing feature groups, and apply SP-SVM to
+ClinVar missense variants annotated with OpenCRAVAT.
+\end{abstract}
+
+\begin{keyword}
+support vector machines \sep supervised dimensionality reduction \sep
+stacked generalisation \sep visualisation \sep variant pathogenicity
+\end{keyword}
+
+\end{frontmatter}
+
+%% ------------------------------------------------------------------
+\section{Motivation}
+\label{sec:intro}
+
+An SVM \cite{CortesVapnik1995} with $p$ features finds a separating
+hyperplane in the full $p$-dimensional space. With a kernel, this space is
+implicitly even larger \cite{ScholkopfSmola2002}. This is why SVMs work well
+on high-dimensional data, but it also makes their decisions hard to inspect.
+In variant interpretation, an analyst would like to \emph{see} where a
+variant lies relative to known pathogenic and benign variants, and which
+group of evidence moved it there.
+
+The usual way to obtain a 2D or 3D view has drawbacks for classification:
+\begin{itemize}
+\item PCA is unsupervised and can discard the directions that separate the
+classes.
+\item Fisher's LDA \cite{Fisher1936} gives only one direction for two classes,
+and only linear ones.
+\item PLS \cite{GeladiKowalski1986} is supervised but linear.
+\item SVM-RFE \cite{Guyon2002} reduces dimension by \emph{removing} features,
+not by combining them.
+\end{itemize}
+Stacked generalisation \cite{Wolpert1992} shows that the outputs of one
+classifier can serve as inputs to the next. The idea here is to apply this
+repeatedly along the feature axis, so that the representation never grows
+beyond $d$ dimensions.
+
+%% ------------------------------------------------------------------
+\section{Proposed method: Sequential Projection SVM}
+\label{sec:method}
+
+Split the $p$ features into ordered groups $B_1,\dots,B_T$, for example
+conservation scores, population frequencies and structural annotations. Let
+$\mathbf z_0$ be empty. At stage $t$:
+\begin{equation}
+\mathbf a_t=\big[\,\mathbf z_{t-1},\ \mathbf x_{B_t}\,\big],\qquad
+\mathbf z_t=\big(f_t(\mathbf a_t),\ \mathbf w_{t,2}^{\top}\mathbf a_t,\ \dots,\ \mathbf w_{t,d}^{\top}\mathbf a_t\big)\in\mathbb R^{d},
+\label{eq:stage}
+\end{equation}
+where:
+\begin{itemize}
+\item $f_t$ is the decision function of an SVM trained on $\mathbf a_t$;
+\item $\mathbf w_{t,2},\dots,\mathbf w_{t,d}$ are further linear-SVM directions,
+each orthogonal to the previous ones.
+\end{itemize}
+After the last stage, a final SVM $g$ classifies $\mathbf z_T$. Each stage
+sees at most $d+|B_t|$ inputs, so the cost grows linearly in $T$. The final
+space is small enough to plot.
+
+\paragraph{Design choices the project will study}
+\begin{enumerate}
+\item \emph{Linear vs.\ kernel stages.} A linear $f_t$ loses nonlinear
+structure. An RBF $f_t$ keeps more of it.
+\item \emph{Cross-fitting.} In-sample decision values are optimistic. Each
+stage is therefore trained on out-of-fold scores of the previous stage,
+following \cite{Wolpert1992}.
+\item \emph{Feature ordering.} Compare domain groups, random order, and a
+greedy order that adds the most useful group next.
+\item \emph{Extra coordinates.} Coordinates $2,\dots,d$ should carry
+information the score does not already hold, so they will be orthogonalised
+against $f_t$.
+\item \emph{Missing groups.} If a variant lacks a whole annotation group,
+that stage can be skipped by passing $\mathbf z_{t-1}$ through. This is a
+natural way to handle the gaps in OpenCRAVAT annotations.
+\end{enumerate}
+Two further benefits follow from the stage structure. Comparing per-stage
+accuracy shows how much each feature group adds. Platt scaling of $g$
+\cite{Platt1999} gives calibrated probabilities.
+
+%% ------------------------------------------------------------------
+\section{Preliminary results}
+\label{sec:prelim}
+
+I implemented a first version of SP-SVM in scikit-learn and compared it with
+standard baselines (Table~\ref{tab:prelim}). Setup:
+\begin{itemize}
+\item 10 repeated stratified 70/30 splits, balanced accuracy;
+\item stages of 10 features, $d=2$;
+\item two datasets: WDBC (30 features) and a synthetic set with 150 features
+and 3 clusters per class, which is deliberately nonlinear.
+\end{itemize}
+
+\begin{table}[!htb]
+\centering
+\caption{Pilot results (balanced accuracy \%, mean $\pm$ sd over 10 splits).}
+\label{tab:prelim}
+\begin{tabular}{lcc}
+\toprule
+Method & WDBC (30 feat.) & Synthetic (150 feat.) \\
+\midrule
+Linear SVM, all features            & 96.61 $\pm$ 1.32 & 68.15 $\pm$ 1.75 \\
+RBF-SVM, all features               & 97.00 $\pm$ 1.01 & 79.28 $\pm$ 1.29 \\
+PCA to 2D + RBF-SVM                 & 91.96 $\pm$ 2.44 & 61.09 $\pm$ 1.24 \\
+PLS to 2D + RBF-SVM                 & 95.88 $\pm$ 1.56 & 69.53 $\pm$ 1.93 \\
+SP-SVM, linear stages, 2D           & 96.94 $\pm$ 0.92 & 68.35 $\pm$ 1.93 \\
+SP-SVM, kernel stages, 2D           & 96.91 $\pm$ 1.10 & 75.37 $\pm$ 1.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On WDBC, SP-SVM in 2D is as accurate as the full SVM and 5 points better than
+PCA to 2D. On the nonlinear synthetic set, linear stages stay at
+linear-SVM level. Kernel stages recover most of the gap (75.4\%), but they
+still trail the full RBF-SVM (79.3\%). Figure~\ref{fig:seq} also shows that
+the second coordinate largely repeats the first. Closing the remaining
+accuracy gap and making the extra coordinates informative are the main
+technical goals of the project.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{fig_seq.pdf}
+\caption{Test points of the 150-feature synthetic set in two dimensions.
+(a) PCA mixes the classes. (b) SP-SVM with kernel stages separates them
+along the stage score, but the second coordinate is strongly correlated with
+it, which motivates design choice~4.}
+\label{fig:seq}
+\end{figure}
+
+%% ------------------------------------------------------------------
+\section{Data and experimental protocol}
+\label{sec:exp}
+
+\paragraph{Benchmarks} WDBC, Sonar and Ionosphere from UCI, plus synthetic
+data with controlled nonlinearity and number of features.
+
+\paragraph{Genetic application} I already have a ClinVar \cite{Landrum2018}
+missense-variant collection annotated with OpenCRAVAT \cite{Pagel2020}. From
+it I will use a balanced, manageable subset of pathogenic and benign
+variants with at least one review star. Its annotation columns fall into
+natural groups (conservation, population frequency, protein and structural
+features), which map directly onto SP-SVM stages. To avoid circularity
+\cite{Grimm2015}, I will drop predictors trained on ClinVar labels.
+Evaluation uses gene-disjoint cross-validation, so test genes never appear in
+training. Variants of uncertain significance (VUS) are not used for training,
+but they will be projected onto the learned 2D map. This shows where they fall
+relative to known pathogenic and benign variants, and which feature group
+moved them there.
+
+\paragraph{Baselines} All baselines are standard course methods
+\cite{Duda2001,Bishop2006}:
+\begin{itemize}
+\item linear and RBF SVMs on all features;
+\item PCA, PLS and LDA projections followed by an SVM;
+\item SVM-RFE \cite{Guyon2002};
+\item a one-shot (non-sequential) projection to $d$ dimensions, which tests
+whether the sequential build itself matters.
+\end{itemize}
+
+\paragraph{Protocol}
+\begin{itemize}
+\item \emph{Splits and tuning:} 10 repeated stratified splits. $C$, $\gamma$
+and the stage settings are tuned only inside the training data
+\cite{VarmaSimon2006}.
+\item \emph{Metrics:} balanced accuracy, macro-F1 and MCC, compared with
+Wilcoxon signed-rank tests \cite{Demsar2006}. The size of the gap to the full
+SVM is reported as a function of $d$.
+\end{itemize}
+
+%% ------------------------------------------------------------------
+\section{Course relevance, plan and expected outcomes}
+\label{sec:plan}
+
+The project centres on SVMs (Week 8) and draws on PCA (Week 5), linear
+classifiers and LDA (Week 7), and calibrated posteriors from Bayesian decision
+theory (Weeks 2--3). It does not use deep learning.
+
+\begin{table}[!htb]
+\centering
+\caption{Work plan.}
+\label{tab:plan}
+\begin{tabular}{@{}p{2.7cm}p{\dimexpr\linewidth-2.7cm-2\tabcolsep\relax}@{}}
+\toprule
+Dates & Milestone \\
+\midrule
+22 Oct -- 5 Nov  & Turn the pilot into a clean scikit-learn estimator with cross-fitting; add the baselines. \\
+5 Nov -- 19 Nov  & Benchmark linear vs.\ kernel stages, stage size and $d$ on the UCI and synthetic data. \textbf{Progress presentation (19 Nov)} and \textbf{report (26 Nov)}. \\
+19 Nov -- 10 Dec & Improvements: feature ordering, orthogonalised extra coordinates, missing-group skipping. Prepare the ClinVar subset and run the gene-disjoint experiment. \\
+10 Dec -- 24 Dec & Final analysis, 2D visualisations of variants, \textbf{final presentation (17/24 Dec)} and final report. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Expected outcomes}
+\begin{enumerate}
+\item A working SP-SVM implementation with cross-fitting.
+\item An answer to how close a 2D or 3D sequential representation can get to
+a full SVM, and which design choices matter.
+\item 2D maps of ClinVar variants with per-group contributions, including
+where VUS fall on the map.
+\end{enumerate}
+If SP-SVM cannot match the full SVM on the variant data, measuring how much
+accuracy is lost in exchange for a visible, inspectable 2D decision is still
+a useful result.
+
+\paragraph{Possible extension} SP-SVM does not depend on the domain. A
+natural second application is melanoma detection from dermoscopy images, where
+hand-crafted ABCD-rule features (asymmetry, border, colour, diameter) form
+ready-made stages.
+
+\paragraph{Risks}
+\begin{itemize}
+\item \emph{Error build-up across stages:} mitigated by cross-fitting and by
+keeping stages few and large.
+\item \emph{Training cost of kernel SVMs on many variants:} mitigated by
+subsampling and by keeping the number of stages small.
+\end{itemize}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}
+\endinput

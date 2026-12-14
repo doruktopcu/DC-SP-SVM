@@ -1,0 +1,179 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Problem formulation and notation}
+
+Let $\mathbf x_i\in(\mathbb R\cup\{\mathrm{NaN}\})^{p}$ be the feature vector of variant $i$, $y_i\in\{0,1\}$ its label (1 = pathogenic or likely pathogenic) and $g_i$ its gene. The $p=29$ features are split into $T=3$ ordered groups $B_1$ (conservation, 9 features), $B_2$ (allele frequency, 12) and $B_3$ (protein predictors, 8). The task is to learn, from labelled variants, a classifier whose decision can be displayed as a point $\mathbf z\in\mathbb R^{d}$ (here $d=2$) and read stage by stage, and to measure how much accuracy this costs compared with classifiers that see all 29 features at once.
+
+\subsection{Sequential Projection SVM: overall flow}
+\label{sec:flow}
+
+Figure~\ref{fig:flow} shows the whole model. The central idea is to avoid putting all groups into one model. Instead, the first group is turned into a two-number summary of the variant; the second group is added to that summary and again reduced to two numbers; and so on. After the last group a final classifier works on a point of the plane.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{report_model_flow.png}
+\caption{SP-SVM with three stages. (a) Training: each stage turns the previous 2D point and the next feature group into a new 2D point; the points passed on are out-of-fold. (b) Prediction for a held-out variant: the refit stage models are applied one after the other, then the final classifier.}
+\label{fig:flow}
+\end{figure}
+
+In formulas, with $\mathbf z_0$ empty, stage $t$ computes
+\begin{equation}
+\mathbf a_t=\mathcal S_t\big(\big[\,\mathbf z_{t-1},\ \mathcal I_t(\mathbf x_{B_t})\,\big]\big),\qquad
+\mathbf z_t=\big(f_t(\mathbf a_t),\ \mathbf w_t^{\top}\mathbf a_t\big)\in\mathbb R^{2},
+\label{eq:stage}
+\end{equation}
+where $\mathcal I_t$ is the imputer (median imputation plus missing-value indicators) and $\mathcal S_t$ the standardiser, both fitted on the training fold; $f_t$ is the decision function of an RBF-SVM trained on $\mathbf a_t$; and $\mathbf w_t$ is a unit vector from a linear SVM trained on $\mathbf a_t$. The first coordinate $f_t$ is a \emph{nonlinear score} (how pathogenic the evidence so far looks) and the second is a \emph{linear direction} that keeps part of what the score does not express. After stage $T$, a final classifier $g$ is trained on $\mathbf z_T$.
+
+\subsection{One stage in detail}
+\label{sec:stage}
+
+Figure~\ref{fig:stage} opens one stage. The steps, in order, are as follows.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.96\textwidth]{report_stage_detail.png}
+\caption{Inside stage $t$ during training. Two branches work on the same standardised input $\mathbf a_t$: the RBF-SVM that gives the score (with its out-of-fold version for the training rows) and the linear SVM that gives the second coordinate.}
+\label{fig:stage}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Inputs.} The 2D point of the previous stage (absent at stage 1) and the raw columns of group $t$, with the $\log_{10}$ and $\log(1+x)$ transforms of Section~\ref{sec:groups} already applied.
+\item \textbf{Imputation with indicators.} Missing values of group $t$ are replaced by the median of the training fold, and one binary indicator column is added for every column that had missing values in the training fold. The indicators let the model use the fact that a value is missing (Section~\ref{sec:groups}). The previous 2D point has no missing values.
+\item \textbf{Standardisation.} The concatenation $[\mathbf z_{t-1},\text{imputed block},\text{indicators}]$ is scaled to zero mean and unit variance with statistics from the training fold. The result is $\mathbf a_t$, of dimension $2+|B_t|+m_t$, where $m_t$ is the number of indicator columns.
+\item \textbf{Stage score.} An RBF-SVM ($C=1$, $\gamma=1/(n_{\text{features}}\cdot\mathrm{Var}(\mathbf a_t))$, scikit-learn's \texttt{"scale"} setting) is fitted on all training rows; its signed distance to the decision boundary, $f_t$, is used for held-out variants.
+\item \textbf{Out-of-fold score for the training rows (cross-fitting).} The score of a training variant must not come from a model that saw that variant, because an SVM's score on its own training points is optimistic, and the next stage would learn to trust it too much \cite{Wolpert1992}. The training rows are therefore split into five folds \emph{grouped by gene}; for each fold an SVM is fitted on the other four and scores the held-out fold. The concatenation of these scores is the first coordinate $f_t^{\mathrm{oof}}$ passed on during training.
+\item \textbf{Second coordinate.} A linear SVM ($C=1$, no kernel) is fitted on $\mathbf a_t$ and its weight vector is scaled to unit length, giving $\mathbf w_t$. The coordinate is $\mathbf w_t^{\top}\mathbf a_t$. In the \emph{residual} variant, every column of $\mathbf a_t$ is first regressed on $f_t$ and the direction is fitted on the residuals, so that it carries what $f_t$ does not already explain linearly (design choice D4). With $d>2$, further directions are fitted one after another after removing (deflating) the earlier ones from the input, which makes the directions orthonormal (D6).
+\item \textbf{Output and storage.} $\mathbf z_t=(f_t,\mathbf w_t^{\top}\mathbf a_t)$. For prediction, the stage stores its imputer, scaler, the RBF-SVM fitted on all training rows, and $\mathbf w_t$.
+\end{enumerate}
+The scaler is fitted on the whole training fold before the inner cross-fitting folds are made. This uses no labels and no test data, so it does not leak information from the test fold; it is a small simplification relative to refitting the scaler inside each inner fold.
+
+\paragraph{Training and prediction} Algorithms~\ref{alg:train} and~\ref{alg:predict} state the procedure.
+
+\begin{algorithm}[!htb]
+\caption{Training SP-SVM on one training fold}
+\label{alg:train}
+\begin{algorithmic}[1]
+\Require features $X$, labels $y$, genes $g$, ordered groups $B_1,\dots,B_T$, $C$, $\gamma$, $K=5$, final classifier type
+\State $Z\gets$ empty
+\For{$t=1,\dots,T$}
+  \State fit imputer $\mathcal I_t$ on $X[:,B_t]$; $A\gets[\,Z,\ \mathcal I_t(X[:,B_t])\,]$
+  \State fit standardiser $\mathcal S_t$ on $A$; $A\gets\mathcal S_t(A)$
+  \State fit RBF-SVM $f_t$ on $(A,y)$ \Comment{used for held-out variants}
+  \State split the rows into $K$ folds, disjoint by gene
+  \For{each fold $k$}
+    \State fit an RBF-SVM on the rows outside $k$; $f^{\mathrm{oof}}[\text{rows of }k]\gets$ its scores on fold $k$
+  \EndFor
+  \State fit a linear SVM on $A$ (or on the residuals of $A$ given $f^{\mathrm{oof}}$); $\mathbf w_t\gets$ its unit-length weights
+  \State $Z\gets[\,f^{\mathrm{oof}},\ A\mathbf w_t\,]$; store $(\mathcal I_t,\mathcal S_t,f_t,\mathbf w_t)$
+\EndFor
+\State fit the final classifier $g$ on $(Z,y)$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[!htb]
+\caption{Predicting a held-out variant $\mathbf x$}
+\label{alg:predict}
+\begin{algorithmic}[1]
+\State $\mathbf z\gets$ empty
+\For{$t=1,\dots,T$}
+  \State $\mathbf a\gets\mathcal S_t([\,\mathbf z,\ \mathcal I_t(\mathbf x_{B_t})\,])$
+  \State $\mathbf z\gets(f_t(\mathbf a),\ \mathbf w_t^{\top}\mathbf a)$
+\EndFor
+\State \Return the class and the decision score $g(\mathbf z)$, and the 2D point $\mathbf z$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Final classifier, tuning and design variants}
+\label{sec:variants}
+
+\paragraph{Final classifier $g$} Three options are implemented: an RBF-SVM ($C=1$), the same with $C\in\{0.1,1,10\}$ chosen by a three-fold inner cross-validation on ROC-AUC, and a logistic regression (L2 penalty, $C=1$). The choice of the final classifier is the one setting that is tuned in a nested loop (Section~\ref{sec:protocol}); the stage settings $C$ and $\gamma$ are at their defaults.
+
+\paragraph{Design variants} The proposal listed six design choices; Table~\ref{tab:d} shows how each is implemented here and whether it has been studied.
+
+\begin{table}[!htb]
+\centering
+\caption{Design choices of the proposal (D1--D6): implementation and status.}
+\label{tab:d}
+\small
+\begin{tabular}{@{}p{0.5cm}p{4cm}p{4.7cm}p{2.6cm}@{}}
+\toprule
+ & Choice & Implementation & Status \\
+\midrule
+D1 & linear versus RBF stages & stage model is a linear SVM (\texttt{LinearSVC}) or an RBF-SVM & studied; repeated with a proper second axis \\
+D2 & cross-fitting on or off & out-of-fold scores (5 gene-grouped folds) or in-sample scores & studied \\
+D3 & order of the feature groups & given order, any permutation, or a greedy order chosen by inner CV & studied \\
+D4 & informative second coordinate & pilot direction or residual direction & studied \\
+D5 & missing groups & skip a stage if the whole group is missing (\texttt{missing="skip"}), or impute with or without indicators & implemented and studied \\
+D6 & dimension $d$ and stage size & $d=2,3,4$ by deflated directions; the 29 features split into 1, 2, 3 or 6 stages & studied \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Second coordinate and missing-value options} The second coordinate is the first linear-SVM direction (\texttt{linear\_dir}, as in the pilot), the residual direction of D4, or an orthogonal direction (\texttt{orth}): the first linear direction is removed from the stage input and the next one is fitted, so that the second axis is exactly orthogonal to it. With linear stages, only \texttt{orth} gives two different axes. The option \texttt{add\_indicator} switches the missing-value indicators on or off, and \texttt{missing="skip"} lets a variant whose whole group is missing keep its previous point (a variant skipped at the first stage starts from the origin); the stage is then trained only on variants that have the group.
+
+\paragraph{Calibration} The logistic final classifier outputs probabilities directly; the SVMs of the baselines are calibrated with Platt scaling \cite{Platt1999} inside the training fold (Section~\ref{sec:remaining}). The estimator itself has no calibration option.
+
+\subsection{Computational cost}
+\label{sec:cost}
+
+One stage fits one RBF-SVM on all training rows, five more inside the cross-fitting, and one linear SVM; three stages therefore fit 18 RBF-SVMs plus the final classifier. An RBF-SVM on $n$ rows needs between $O(n^2)$ and $O(n^3)$ time, which is the reason for the 10,000-variant subsample (about 8,000 training rows per fold). With cross-fitting off, the number of RBF fits drops to 3. The measured times are in Section~\ref{sec:timing}.
+
+\subsection{Baselines}
+\label{sec:baselines}
+
+Table~\ref{tab:baselines} lists the eight baselines. All use the same preprocessing as SP-SVM (median imputation with indicators and standardisation, fitted on the training fold) and default hyperparameters. The one-shot projection is the control for the question whether building the map \emph{sequentially} matters: it finds two linear-SVM directions on all 29 features at once, and an RBF-SVM then classifies the two coordinates.
+
+\begin{table}[!htb]
+\centering
+\caption{Baselines. ``Dim.'' is the dimension of the representation the final classifier sees.}
+\label{tab:baselines}
+\small
+\begin{tabular}{@{}p{4.9cm}cp{6.2cm}@{}}
+\toprule
+Baseline & Dim. & Description \\
+\midrule
+Logistic regression & 29 & L2 penalty, $C=1$, all features \\
+Linear SVM & 29 & \texttt{LinearSVC}, $C=1$ \\
+RBF-SVM & 29 & $C=1$, $\gamma=$ \texttt{"scale"} \\
+Gaussian naive Bayes & 29 & class-conditional independent Gaussians \\
+PCA-2, PCA-3 + RBF-SVM & 2, 3 & unsupervised projection, then RBF-SVM \\
+PLS-2, PLS-3 + RBF-SVM \cite{GeladiKowalski1986} & 2, 3 & supervised linear projection (PLS regression on the label), then RBF-SVM \\
+LDA-1 + RBF-SVM \cite{Fisher1936} & 1 & the single discriminant direction of two classes, then RBF-SVM \\
+One-shot 2D SVM projection + RBF-SVM & 2 & two orthogonal linear-SVM directions on all features, then RBF-SVM \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation protocol}
+\label{sec:protocol}
+
+Figure~\ref{fig:eval} summarises the protocol, which follows the project brief.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.92\textwidth]{report_eval_protocol.png}
+\caption{Evaluation protocol: gene-disjoint outer folds, a fixed-setting branch for all methods, a nested branch for choosing the final classifier, and paired tests over the 15 outer folds.}
+\label{fig:eval}
+\end{figure}
+
+\paragraph{Gene-disjoint outer folds} The 10,000 variants are split with \texttt{StratifiedGroupKFold} (5 folds, gene as the group, shuffled), repeated with seeds 0, 1 and 2 for 15 folds in total. No gene appears in both the training and the test part of a fold, so the model cannot profit from knowing a gene's class; fold sizes are about 2,000 test and 8,000 training variants. Scaling, imputation, every projection and every model are fitted inside the training fold.
+
+\paragraph{Nested selection} Settings are never chosen on the outer test fold. The final classifier is chosen inside each outer training fold: an inner \texttt{StratifiedGroupKFold} with three folds scores logistic regression and the RBF-SVM by ROC-AUC, and the winner is refit on the whole outer training fold. The other design variants are scored on the same outer folds as their reference and compared with it; they are exploratory and none of them is a selected setting.
+
+\paragraph{Metrics} Let TP, TN, FP, FN be the counts of true and false positives and negatives, with pathogenic as the positive class. Balanced accuracy is the mean of sensitivity and specificity, $\tfrac12\big(\tfrac{TP}{TP+FN}+\tfrac{TN}{TN+FP}\big)$. The Matthews correlation coefficient (MCC) is
+\begin{equation*}
+\mathrm{MCC}=\frac{TP\cdot TN-FP\cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}.
+\end{equation*}
+Macro-F1 is the mean of the F1 scores of the two classes. ROC-AUC is the area under the receiver operating characteristic curve, computed from the continuous decision score; it measures ranking and does not depend on a threshold. Precision, recall and F1 per class are reported for one pooled run (Section~\ref{sec:report}). All results are mean $\pm$ standard deviation over folds.
+
+\paragraph{Statistics} Two methods are compared with a paired Wilcoxon signed-rank test \cite{Wilcoxon1945} over the 15 folds, which is the usual choice for few paired scores without a normality assumption \cite{Demsar2006}. The $p$ values of one family of comparisons are corrected with Holm's method \cite{Holm1979}. The 15 folds share training data, so they are not independent; the tests are therefore a guide to the size of an effect relative to fold-to-fold variation, not a strict significance guarantee.
+
+\subsection{Implementation and reproducibility}
+\label{sec:impl}
+
+The estimator is a scikit-learn-style class (\texttt{fit}, \texttt{predict}, \texttt{decision\_function}, \texttt{transform} for the 2D point, \texttt{stage\_transform} for the point after every stage) built on scikit-learn's \texttt{SVC}, \texttt{LinearSVC}, \texttt{LogisticRegression}, \texttt{SimpleImputer} and \texttt{StandardScaler} \cite{Pedregosa2011}. The baselines, the data scripts and the evaluation scripts are in the same repository. Twenty-nine unit tests check output shapes, that cross-fitting uses out-of-fold scores once per stage (and not at all when switched off), that cross-fit folds never share a gene, that stage directions have unit length or are orthonormal for $d>2$, that the residual direction is orthogonal to the score, that all final-classifier options work, that the missing-value options, the skipped-stage rule and the orthogonal second coordinate behave as specified, and that results are deterministic for a fixed seed.
+
+\paragraph{Software and hardware} The results of the main tables were produced with Python 3.12.1, scikit-learn 1.6.0, NumPy 1.26.4 and pandas 2.2.3, on a laptop with an Apple M1 Pro processor and 16 GB of memory (single process). Every results file records the Python and package versions and the git commit. All random seeds are fixed. The data files are identified by checksums (Table~\ref{tab:manifest}).
+
+\paragraph{A version dependence found during this work} The folds that \texttt{StratifiedGroupKFold} builds depend on the scikit-learn version: with version 1.8.0 none of the 15 test folds of seeds 0--2 coincided with those of version 1.6.0 (for example 1,963 versus 1,999 test variants in the first fold). Fold-by-fold comparisons are therefore only valid between runs made with the same version. A set of runs that mixed the two versions was identified and repeated, so that all comparisons in this report use one environment (Section~\ref{sec:discussion}).

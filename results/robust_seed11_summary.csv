@@ -1,0 +1,10 @@
+variant,balanced_accuracy_mean,balanced_accuracy_std,mcc_mean,mcc_std,roc_auc_mean,roc_auc_std,nested_vs_rbf_d_balanced_accuracy,nested_vs_rbf_p_balanced_accuracy,nested_vs_rbf_d_roc_auc,nested_vs_rbf_p_roc_auc,nested_vs_3stages_d_balanced_accuracy,nested_vs_3stages_p_balanced_accuracy,nested_vs_3stages_d_roc_auc,nested_vs_3stages_p_roc_auc,nested_vs_logreg_d_balanced_accuracy,nested_vs_logreg_p_balanced_accuracy,nested_vs_logreg_d_roc_auc,nested_vs_logreg_p_roc_auc,2stage_vs_3stages_d_balanced_accuracy,2stage_vs_3stages_p_balanced_accuracy,2stage_vs_3stages_d_roc_auc,2stage_vs_3stages_p_roc_auc,2stage_vs_rbf_d_balanced_accuracy,2stage_vs_rbf_p_balanced_accuracy,2stage_vs_rbf_d_roc_auc,2stage_vs_rbf_p_roc_auc
+1_stage_all_29,0.947073,0.005658,0.893356,0.010972,0.987346,0.00247,,,,,,,,,,,,,,,,,,,,
+2_stages_CA_P,0.945104,0.005584,0.889498,0.01109,0.986054,0.002764,,,,,,,,,,,,,,,,,,,,
+2_stages_C_AP,0.947454,0.005578,0.894224,0.010872,0.987333,0.002497,,,,,,,,,,,,,0.003261,0.000183,0.001815,6.1e-05,0.000708,0.389404,0.002372,0.000122
+3_stages_C_A_P,0.944193,0.005679,0.887711,0.011234,0.985518,0.002823,,,,,,,,,,,,,,,,,,,,
+6_stages_halves,0.940804,0.007386,0.880914,0.01483,0.984835,0.003001,,,,,,,,,,,,,,,,,,,,
+linear_svm,0.944822,0.005449,0.888923,0.010712,0.986829,0.002512,,,,,,,,,,,,,,,,,,,,
+logistic_regression,0.945054,0.00552,0.889361,0.010767,0.98685,0.002472,,,,,,,,,,,,,,,,,,,,
+nested_partition_choice,0.94714,0.00545,0.893599,0.010682,0.987259,0.002296,0.000395,0.890381,0.002299,0.000305,0.002947,0.005213,0.001741,0.000982,0.002087,0.012451,0.000409,0.010254,,,,,,,,
+rbf_svm,0.946746,0.005836,0.89271,0.011679,0.984961,0.00308,,,,,,,,,,,,,,,,,,,,

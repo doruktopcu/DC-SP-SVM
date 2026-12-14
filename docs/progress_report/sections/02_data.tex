@@ -1,0 +1,339 @@
+\section{Data curation}
+\label{sec:data}
+
+This section documents, step by step, how the dataset was obtained and prepared: what was fetched from ClinVar and how, how it was converted into an OpenCRAVAT input, what OpenCRAVAT did, how the result was linked back to the ClinVar labels, which columns were dropped and why, how the labels, feature groups and subsample were defined, and what is known to be wrong or biased in the data. Every step was written to a running processing log at the time it was done, with its script, input and output files and counts; the numbers below are taken from that log and from the result files, not retyped from memory. The original files are never overwritten: each step writes a new file.
+
+\subsection{Overview and dataset version}
+
+Figures~\ref{fig:pipeA} and~\ref{fig:pipeB} show the whole path from the ClinVar website to the model input. The dataset used in this report is identified by the following three items.
+\begin{itemize}
+\item \textbf{ClinVar export:} web search download of 23 October 2026 Istanbul time, 01:09 (file-name stamp 22 October 2026 18:09 server time; 209,792 variants). The dataset is identified by this download date; the ClinVar release date was not recorded and does not matter for the experiments, file \texttt{clinvar\_download\_20261022\_180912.tsv}.
+\item \textbf{OpenCRAVAT result:} version 3.2.3, genome hg38, job \texttt{261022-225420}, 184 annotators; the ClinVar module inside OpenCRAVAT is version 2026.10.01.
+\item \textbf{Experimental data:} the earlier tables use the balanced subsample \texttt{subsample\_\allowbreak{}10k\_\allowbreak{}seed0.csv.gz} (10,000 variants, seed 0). The standard benchmark of Section~\ref{sec:standard} uses the clean dataset of Section~\ref{sec:clean} (199,011 variants) and its subsample \texttt{clean\_\allowbreak{}10k\_\allowbreak{}seed0.csv.gz}. Checksums of all files are in Section~\ref{sec:inventory}.
+\end{itemize}
+
+Table~\ref{tab:funnel} follows the number of variants from the ClinVar export to the experimental subsample, with what was lost at each step and why.
+
+\begin{table}[!htb]
+\centering
+\caption{From the ClinVar export to the experimental subsample.}
+\label{tab:funnel}
+\small
+\begin{tabular}{@{}p{6.6cm}rp{4.4cm}@{}}
+\toprule
+Step & Variants & Lost, and why \\
+\midrule
+ClinVar export (web filters) & 209,792 & --- \\
+OpenCRAVAT input lines & 209,652 & 140: no single-allele SPDI \\
+Unique variants annotated by OpenCRAVAT & 209,640 & 12 input lines merged by OpenCRAVAT \\
+Variants with a label $y\in\{0,1\}$ & 209,621 & 19: only ``Likely risk allele'' \\
+\quad positive / negative & 62,320 / 147,301 & \\
+Labelled and with a gene symbol & 208,827 & 794: no gene (needed for gene-disjoint splits) \\
+\quad positive / negative & 62,308 / 146,519 & \\
+Balanced subsample (seed 0) & 10,000 & 5,000 per class drawn at random \\
+\quad genes in the subsample & 3,975 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!p]
+\centering
+\includegraphics[width=\textwidth]{report_data_pipeline_a.png}
+\caption{Data curation, part 1: from the ClinVar website to the labelled annotation table. Boxes give the operation and the count that results; the right column gives the script or file.}
+\label{fig:pipeA}
+\end{figure}
+
+\begin{figure}[!p]
+\centering
+\includegraphics[width=\textwidth]{report_data_pipeline_b.png}
+\caption{Data curation, part 2: from the annotation table to the model input. Column counts are columns of the OpenCRAVAT variant table; the final scaling and imputation are done inside each training fold by the model (Section~\ref{sec:method}).}
+\label{fig:pipeB}
+\end{figure}
+
+\subsection{Fetching the data from ClinVar}
+\label{sec:fetch}
+
+\paragraph{Why the web export} The data were fetched by hand from the ClinVar website (NCBI) \cite{Landrum2018}, using its search filters and the ``Download'' function that writes the result table as a tab-separated file. This gives one row per variant with the GRCh38 position, the canonical SPDI representation \cite{Holmes2020}, the germline classification and its review status in one table, and the filter settings are visible on the page and can be repeated.
+
+\paragraph{Search settings} The filters below were set on the ClinVar filter panel; the site reported 209,792 matching variants.
+\begin{itemize}
+\item \emph{Classification type:} germline (not somatic clinical impact, not oncogenicity).
+\item \emph{Germline classification:} benign, likely benign, likely pathogenic, pathogenic. The option for conflicting classifications was left unchecked, and variants of uncertain significance (VUS) were not requested, because VUS are never used for training. A separate VUS source will be needed for the VUS map (Section~\ref{sec:discussion}).
+\item \emph{Molecular consequence:} missense. ClinVar lists consequences for every transcript of a variant, so a variant qualifies if \emph{any} transcript annotation is a missense variant (see Section~\ref{sec:consequence} for the consequence of this).
+\item \emph{Variation type:} single nucleotide.
+\item \emph{Review status:} at least one star. In ClinVar one star means ``criteria provided, single submitter'', two stars ``criteria provided, multiple submitters, no conflicts'', three stars ``reviewed by expert panel'' and four stars ``practice guideline''.
+\end{itemize}
+
+\paragraph{Export record} The exact times were reconstructed from file metadata and recorded in an extraction log. The file name carries the server timestamp 2026-10-22 18:09:12 (inferred UTC$-$4); the export was made at 01:09 on 23 October 2026 Istanbul time, and the file was saved at 01:23 and copied into the project folder at 01:32. The raw file is 66 MB with 209,792 data rows. \emph{The ClinVar release identifier shown on the website at the time of the download was not recorded}; the release in effect is therefore identified only through the OpenCRAVAT ClinVar module (version 2026.10.01) and the file timestamp. This is a gap in the record.
+
+\paragraph{File structure} Table~\ref{tab:tsv} lists the 24 columns of the export and how each is used. Two practical points: the data rows carry one more trailing tab-separated field than the header, which shifts the columns when the file is read with the default settings of common table readers, so the file is read with Python's \texttt{csv} module and explicit column positions; and the six somatic-clinical-impact and oncogenicity columns are empty because only germline classifications were requested.
+
+\begin{table}[!htb]
+\centering
+\caption{Columns of the ClinVar TSV export (24) and their use.}
+\label{tab:tsv}
+\small
+\begin{tabular}{@{}p{4.3cm}p{8.2cm}@{}}
+\toprule
+Column & Use in this project \\
+\midrule
+\texttt{Name} & transcript, cDNA and protein change; used for traceability and checks \\
+\texttt{Gene(s)}, \texttt{Protein change} & kept for tracing only; the gene used for splitting comes from OpenCRAVAT \\
+\texttt{Condition(s)}, \texttt{Accession}, \texttt{VariationID}, \texttt{AlleleID(s)}, \texttt{dbSNP ID} & identifiers and text; not features \\
+\texttt{GRCh37Chromosome}, \texttt{GRCh37Location} & not used (all annotation is on GRCh38) \\
+\texttt{GRCh38Chromosome}, \texttt{GRCh38Location} & chromosome and position of the OpenCRAVAT input \\
+\texttt{Canonical SPDI} & reference and alternate allele of the OpenCRAVAT input \\
+\texttt{Variant type} & filter: single nucleotide variant \\
+\texttt{Molecular consequence} & kept for comparison with OpenCRAVAT's own consequence \\
+\texttt{Germline classification} & source of the label $y$ \\
+\texttt{Germline date last evaluated} & not used \\
+\texttt{Germline review status} & star level; used to describe label quality \\
+\texttt{Somatic clinical impact} (3 columns), \texttt{Oncogenicity classification} (3 columns) & empty for a germline-only export \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Building the OpenCRAVAT input}
+\label{sec:input}
+
+OpenCRAVAT accepts several kinds of input. Three were considered: a list of dbSNP identifiers, genomic coordinates, and HGVS notation. An HGVS file was built first (transcript and cDNA change taken from the \texttt{Name} column, 209,659 lines) and \emph{failed} in OpenCRAVAT, so it was set aside (it is kept for the record). The genomic-coordinate format worked and was used for the final run.
+
+\paragraph{Coordinate format} Each input line is \texttt{chrom pos strand ref alt sample}, separated by tabs. For example, the first variant of the export, \texttt{NM\_001005484.2(OR4F5):c.107A>G}, becomes
+\begin{center}
+\texttt{chr1\quad 69134\quad +\quad A\quad G\quad s0}
+\end{center}
+with the position from \texttt{GRCh38Location}, the alleles taken from the deleted and inserted sequences of the \texttt{Canonical SPDI} (\texttt{NC\_000001.11:69133:A:G}, whose position is zero-based), the strand always \texttt{+}, and one dummy sample name \texttt{s0}. Chromosome names are written as \texttt{chr}$N$ (\texttt{chrMT} for the mitochondrial genome).
+
+\paragraph{Rows kept and skipped} A row is written only if it is a single nucleotide variant, its \texttt{Canonical SPDI} has exactly four fields, and both GRCh38 chromosome and position are present. This produced 209,652 lines from the 209,792 rows. The 140 skipped rows are variants whose SPDI cannot be turned into one reference and one alternate allele: 117 haplotypes, 1 compound heterozygote, 2 with unknown phase, and 20 without a single-allele SPDI. The skipping is deterministic, and the linking script of Section~\ref{sec:link} repeats the same filter in the same order, which is what makes the later join by line number possible.
+
+\subsection{Annotation with OpenCRAVAT}
+\label{sec:opencravat}
+
+\paragraph{What OpenCRAVAT does} OpenCRAVAT \cite{Pagel2020} is a variant annotation platform. It takes a list of variants, maps each to genes and transcripts, and then runs ``annotator'' modules that each look the variant up in one resource (a conservation track, a population database, a predictor, a clinical database) and add columns to a result database. All annotation here is therefore a lookup or a score computed by the resource's authors; nothing in this project re-scores variants.
+
+\paragraph{Run configuration} Table~\ref{tab:ocrun} records the run. The input was converted from the OpenCRAVAT coordinate format, mapped to genes with the UCSC hg38 gene mapper, with the MANE transcript set \cite{Morales2022} as the primary transcript, and \emph{all 184 installed annotators were selected}, because the useful feature families were not known in advance and annotation is cheap compared with repeating the run. The run took 4,574 s (76 min) and ended normally. The result database was downloaded as an SQLite file (3.5 GB); it was saved in the data folder and moved, not copied, into the dataset folder, so there is one original.
+
+\begin{table}[!htb]
+\centering
+\caption{OpenCRAVAT run record (taken from the job page and the \texttt{info} table of the result database).}
+\label{tab:ocrun}
+\small
+\begin{tabular}{@{}p{4.4cm}p{8.1cm}@{}}
+\toprule
+Item & Value \\
+\midrule
+Software & OpenCRAVAT 3.2.3 (local installation) \\
+Job identifier & \texttt{261022-225420} \\
+Input & \texttt{opencravat\_input.txt}, 209,652 lines, format \texttt{cravat} (coordinates) \\
+Genome & hg38 (GRCh38); no liftover \\
+Gene mapper & UCSC hg38 Gene Mapper 1.47.2 \\
+Primary transcript & MANE \\
+Annotators & 184, all installed modules \\
+Unique input variants (job page) & 209,640 \\
+Submitted & 2026-10-22 22:54:20 (time shown on the job page) \\
+Result created & 2026-10-23 00:05:04; run time 4,574 s; status ``Finished Normally'' \\
+Output & \texttt{opencravat\_input.txt.sqlite}, 3.5 GB \\
+Tables & \texttt{variant} (781 columns, 209,640 rows), \texttt{gene}, \texttt{sample}, \texttt{mapping}, per-annotator tables, \texttt{info} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result tables and column names} The \texttt{variant} table has one row per annotated variant and 781 columns named \texttt{annotator\_\_field}; the \texttt{base\_\_} columns come from OpenCRAVAT's own mapper (unique identifier \texttt{base\_\_uid}, position, alleles, gene symbol \texttt{base\_\_hugo}, sequence-ontology consequence \texttt{base\_\_so}, transcript, and cDNA and protein change). The \texttt{mapping} table links each variant to the line of the input file it came from (\texttt{base\_\_original\_line}), which is the key for the label join below.
+
+\paragraph{Annotator versions} Annotation depends on the version of each resource, so Table~\ref{tab:modules} lists the versions of every module that matters for this report: the modules of the 29 features, the predictors held out or removed by the audit, and the ClinVar module that carries the label. All versions are read directly from the result database.
+
+\begin{table}[!htb]
+\centering
+\caption{OpenCRAVAT module versions of the annotators used or excluded in this report.}
+\label{tab:modules}
+\small
+\input{tables/tab_modules}
+\end{table}
+
+\subsection{Linking the annotations back to the ClinVar labels}
+\label{sec:link}
+
+The labels are not taken from OpenCRAVAT's ClinVar module but from the original download, so that the label source is fixed and independent of the module version. OpenCRAVAT's \texttt{base\_\_original\_line} is the one-based line number in the input file, and the input file was written row by row from the TSV, so line $n$ is the $n$-th \emph{kept} TSV row. The linking script applies the same three filters of Section~\ref{sec:input}, in order, to the TSV, numbers the kept rows from 1, and joins to the \texttt{mapping} table. Checks:
+\begin{itemize}
+\item 209,640 annotated rows, all matched to a TSV row, none unmatched;
+\item OpenCRAVAT's own ClinVar label agrees with the download's label on all 208,201 rows where both state pathogenic or benign;
+\item position, reference and alternate allele agree with the input line for all rows except six mitochondrial variants, where OpenCRAVAT writes \texttt{chrM} and the input has \texttt{chrMT}: only the name differs;
+\item the database row identifier (\texttt{rowid}) does not follow input order (the table is sorted by chromosome), which is why the join uses \texttt{base\_\_original\_line}.
+\end{itemize}
+\emph{Repeated rows.} The job page reports 209,640 unique variants for 209,652 input lines. In the result table 28 rows repeat a \texttt{base\_\_uid} already present on another row (53 rows in total share an input line, belonging to 25 variants that appear two or three times), with the same transcript and cDNA change: they are exact repeats of one variant. They were kept, as a deliberate decision, and none of them is in the experimental subsample.
+
+\subsection{Labels and label quality}
+\label{sec:labels}
+
+\paragraph{Label rule} The classification text is lower-cased and mapped as follows: if it contains ``conflicting'' the row is dropped (none are present, since conflicts were excluded in the export); if it contains ``pathogenic'' and not ``benign'' the label is $y=1$ (positive); if it contains ``benign'' and not ``pathogenic'' the label is $y=0$ (negative); anything else is left unlabelled. Table~\ref{tab:labels} gives the resulting counts. The qualified strings, for example ``Pathogenic; drug response'' or ``Likely pathogenic, low penetrance'', are mapped by the same rule (144 on the pathogenic side, 38 on the benign side); the only unlabelled rows are the 19 whose only term is ``Likely risk allele''.
+
+\begin{table}[!htb]
+\centering
+\caption{ClinVar germline classifications of the 209,640 annotated variants and the label assigned. $^a$Combined or qualified strings such as ``Pathogenic; drug response'' or ``Benign/Likely benign; other''.}
+\label{tab:labels}
+\small
+\input{tables/tab_labels}
+\end{table}
+
+\paragraph{Class balance} The labelled data contain 62,320 positive and 147,301 negative variants, spread over 15,203 genes: 29.7\% positive. About half of all variants (105,035, 50.1\%) are ``likely benign'' and 15.7\% ``likely pathogenic'', so most labels are the weaker of the two confidence levels.
+
+\paragraph{Review status and label noise} Table~\ref{tab:review} shows that 67.0\% of the variants have a single submitter (one star), 30.5\% have several concordant submitters (two stars), and only 2.4\% were reviewed by an expert panel. Single-submitter labels are the least reliable, and ClinVar labels in general are not ground truth: they come from submitters who often use the same computational tools as evidence (Section~\ref{sec:discussion}). Note that 33 variants (0.016\%) carry the review status ``no assertion criteria provided'', which is zero stars, even though the export was filtered for at least one star. They were not removed; 3 of them are in the subsample.
+
+\begin{table}[!htb]
+\centering
+\caption{Review status of the 209,640 annotated variants.}
+\label{tab:review}
+\small
+\input{tables/tab_review}
+\end{table}
+
+\subsection{Consequence on the primary transcript}
+\label{sec:consequence}
+
+ClinVar's ``missense'' filter matches a variant if any transcript annotation is missense, whereas OpenCRAVAT assigns one consequence per variant from the primary (MANE) transcript. The two disagree for 5\% of the data (Table~\ref{tab:so}): 199,090 of the 209,640 variants are missense on the primary transcript, and the rest are synonymous, intronic, start-lost, stop-gained, splice-site or untranslated-region variants on that transcript (and 794 have no gene symbol). This matters because the non-missense variants are \emph{strongly class-skewed}: 3,665 of the 3,666 synonymous variants and 3,159 of the 3,237 intronic variants are benign, while 1,633 of the 1,707 start-lost, 215 of the 217 stop-gained and 241 of the 247 splice-site variants are pathogenic. A model can exploit such a correlation without learning anything about missense effects. The experimental subsample contains 437 such variants (4.4\%; 181 pathogenic, 256 benign). They were kept in the main experiments, because the filter was not part of the original plan and the main results were already computed, and a missense-only sensitivity analysis is reported in Section~\ref{sec:sens}.
+
+\begin{table}[!htb]
+\centering
+\caption{Consequence (sequence-ontology code) on the OpenCRAVAT primary transcript of the labelled variants. MIS: missense; SYN: synonymous; INT: intron; MLO: start lost; STG: stop gained; SPL: splice site; UT3 and UT5: 3$'$ and 5$'$ untranslated region; none: no gene symbol.}
+\label{tab:so}
+\small
+\input{tables/tab_consequence}
+\end{table}
+
+\subsection{Column triage}
+\label{sec:triage}
+
+\paragraph{Profile first} Before any decision, all 781 columns of the \texttt{variant} table were profiled in chunks of 20,000 rows (type, share of missing values, number of distinct values). The profile flags, which overlap, found 76 all-null columns, 15 constant columns, 332 text-valued and 373 numeric columns, and 2 coordinate-like identifiers. The text-heavy families are \texttt{clinvar} (23 text columns), \texttt{base} (10), \texttt{swissprot\_ptm} (10) and \texttt{swissprot\_domains} (9).
+
+\paragraph{Rules for dropping} Only columns that contribute nothing to the prediction task are dropped, and no column is dropped because of model performance. In order: (1) 76 all-null columns; (2) 31 more columns of ClinVar's own annotation (\texttt{clinvar\_\_*} and \texttt{clinvar\_acmg\_\_*}), which carry the label and are therefore leakage; (3) 3 constant sample-tag columns (\texttt{tagsampler\_\_*}). That is 110 columns dropped and 671 kept. Sparse columns whose presence is informative (for example \texttt{ccre\_screen\_\_bound}) were kept, as were 13 identifier columns (for grouping and tracing, not features) and 25 knowledge-base annotation columns (OMIM, CIViC, OncoKB, PharmGKB, GWAS catalog, LitVar, cancer hotspots), which are pending a circularity audit and are not used.
+
+\paragraph{Encoding survey and redundant copies} An automatic survey proposed an encoding for each remaining column (307 numeric, 78 one-hot, 29 multi-hot, 147 identifier or free-text columns excluded from the features, 96 candidate drops, 14 columns with many levels); manual overrides fixed three systematic mistakes of the survey rules (identifiers labelled as multi-valued, ACMG-style flags, and monotone copies of scores). The 96 candidate drops were then accepted and removed: 46 ACMG-style threshold flags such as \texttt{pp3\_pathogenic}, which are thresholds on the same annotator's score, and 50 rank, p-value, \texttt{med} and \texttt{seqs} copies of a score. The resulting table has 575 columns, of which 147 are identifiers or free text and 428 are candidate features; 14 of these ``many levels'' columns are still undecided. \emph{The experiments in this report use only the 29 curated numeric features of Section~\ref{sec:groups}}; the broader encoding plan (one-hot and multi-hot columns, knowledge-base annotations) is prepared but not used yet.
+
+\subsection{Feature groups}
+\label{sec:groups}
+
+The features are grouped by the kind of evidence they carry, in the order in which SP-SVM adds them. The grouping is defined once, in a configuration module of the code, and every script reads it from there.
+\begin{enumerate}
+\item \textbf{Conservation} (9 columns): GERP++ (neutral rate, rejected-substitution score), PhastCons (100 vertebrates, 470 mammals, 17 primates), PhyloP (same three alignments) and SiPhy log-odds. Raw scores only: the rank copies were left out.
+\item \textbf{Allele frequency} (12 columns): one overall allele frequency per source (three gnomAD modules, All of Us with two columns, Regeneron, ALFA, 1000 Genomes, ESP6500 with two columns, UK10K) plus the number of gnomAD v4 homozygotes. Per-population frequencies were left out for now. Frequencies are heavy-tailed near zero, so they enter as $\log_{10}(\mathrm{AF}+10^{-6})$ and the homozygote count as $\log(1+x)$; both transforms act on each value separately and need no fitting.
+\item \textbf{Protein predictors} (8 columns): SIFT, PROVEAN, MutationAssessor, LRT, EVE, ESM1b, PrimateAI and AlphaMissense, after the circularity audit of Section~\ref{sec:audit}.
+\end{enumerate}
+Two further groups are defined in the code but not used: splicing scores (6 columns, almost always missing for missense variants: 95\% of benign and 89\% of pathogenic variants lack the whole group) and protein-domain annotations (3 text columns, missing for 74\% and 48\%). \ref{app:features} lists all 29 features with their missingness and class medians.
+
+\paragraph{What is not used: sequences and substitution identity} The annotation table contains no DNA or protein sequences. It holds only the reference and alternate DNA base (\texttt{base\_\_ref\_base}, \texttt{base\_\_alt\_base}, planned as one-hot columns but not used) and the text of the cDNA and protein change (\texttt{base\_\_cchange}, \texttt{base\_\_achange}, excluded as identifier text). The model therefore never sees the wild-type or mutant amino acid, the type of substitution, or the local sequence context. Sequence information enters only indirectly, through scores that other tools computed from it, for example the ESM1b protein language model, the alignment-based SIFT and PROVEAN, and the conservation tracks. The main experiments therefore use 29 features. Substitution features built from the protein change with classical methods (BLOSUM62 and Grantham distance, change in hydrophobicity and volume and others) form a fourth group that was built later and tested separately (Section~\ref{sec:clean}, Section~\ref{sec:standard}); they add nothing.
+
+\paragraph{Missing values carry signal} Table~\ref{tab:gmiss} and Figure~\ref{fig:gmiss} show how often a whole group is missing. Conservation and protein predictors are almost complete, but the allele-frequency group is missing for 59\% of pathogenic variants and 6\% of benign ones: a variant that appears in no population database is more likely to be pathogenic. This reflects how the resources were assembled, not biology alone (Section~\ref{sec:discussion}). Because of it, missing values are not just filled in: the model adds a missing-value indicator next to the median-imputed value (Section~\ref{sec:stage}). Per feature, \texttt{gnomad4\_\_af} is missing for 66\% of pathogenic and 10\% of benign variants in the subsample, \texttt{thousandgenomes\_\_af} for 98\% and 63\%.
+
+\begin{table}[!htb]
+\centering
+\caption{Share (\%) of variants for which \emph{all} features of a group are missing, by class, in the 10k subsample and in all labelled variants. P: pathogenic or likely pathogenic; B: benign or likely benign.}
+\label{tab:gmiss}
+\small
+\input{tables/tab_group_missing}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.88\textwidth]{eda_group_missingness.png}
+\caption{Whole-group missingness by class over all 209,621 labelled variants, including the two groups that are defined but not used (splicing, domain).}
+\label{fig:gmiss}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.95\textwidth]{eda_feature_distributions.png}
+\caption{Distribution of four example features by class (missing values excluded). Conservation (PhyloP, GERP++) and AlphaMissense separate the classes strongly; allele frequency separates them mainly through the left spike at the smallest values.}
+\label{fig:dist}
+\end{figure}
+
+\subsection{Circularity audit of the protein-level predictors}
+\label{sec:audit}
+
+A predictor trained on ClinVar or HGMD labels cannot be fairly tested on ClinVar, so each protein-level predictor present in the OpenCRAVAT output was checked against its original paper. Seventeen papers were read at least as abstracts and ten also in their methods section. Table~\ref{tab:audit} gives the outcome. The audit file with DOIs and the exact sentences relied on is part of the project (\texttt{results/feature\_audit.md}).
+
+\begin{table}[!htb]
+\centering
+\caption{Circularity audit of 18 protein-level predictors. Tier C: trained on ClinVar or HGMD labels, removed. Tier B: held out as a conservative choice. Tier A: no disease-label training found, kept. Evidence: A = abstract only, M = methods section also read.}
+\label{tab:audit}
+\scriptsize
+\begin{tabular}{@{}llp{7.3cm}c@{}}
+\toprule
+Tier & Predictor & Training labels found & Evid. \\
+\midrule
+C & REVEL \cite{Ioannidis2016} & HGMD disease missense variants against rare neutral exome variants; ClinVar used only for testing & M \\
+C & VEST & about 45,000 HGMD disease mutations against common ESP variants & A \\
+C & BayesDel & positives include ClinVar pathogenic and likely pathogenic variants & M \\
+C & ClinPred & ClinVar pathogenic against ClinVar benign & M \\
+C & MetaRNN & ClinVar pathogenic against ClinVar benign; inputs include VEST and REVEL & M \\
+C & VARITY & core set from ClinVar; add-on positives include HGMD & M \\
+\addlinespace[2pt]
+B & MetaSVM, MetaLR & UniProt deleterious against neutral variants; ClinVar not used, HGMD not mentioned & M \\
+B & PolyPhen-2 & UniProt damaging alleles against assumed non-damaging differences; supplement not read & M \\
+B & CADD & fixed human-derived against simulated alleles, no disease labels; inputs include PolyPhen and SIFT & M \\
+\addlinespace[2pt]
+A & SIFT, PROVEAN, MutationAssessor, LRT & sequence-homology or alignment-based conservation scores; disease variants used only for evaluation & A \\
+A & EVE & unsupervised generative model of sequence variation; no labels & A \\
+A & ESM1b \cite{Brandes2023} & pretrained protein language model; ClinVar and HGMD benchmarks informed model choice & M \\
+A & PrimateAI & common human and primate variants against unlabelled variants; ClinVar used for evaluation & M \\
+A & AlphaMissense \cite{Cheng2023} & fine-tuned on population frequency data, not explicitly on clinical benchmarks; how the thresholds were set is unverified & A \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The audit has limits. For six of the eight kept tools only the abstract was read. OpenCRAVAT may ship newer versions than the cited papers (for example VEST 4.5.2), whose training data were not checked. And tier-A scores are not independent of the labels in a broader sense: ClinVar submitters use some of these tools as evidence when they classify variants. No feature filter removes that dependence.
+
+\subsection{Balanced subsample and gene structure}
+\label{sec:subsample}
+
+\paragraph{Why a subsample} RBF-SVM training grows roughly quadratically with the number of variants, and SP-SVM trains about 18 RBF-SVMs per fit (Section~\ref{sec:cost}), so the 209,640 variants are far too many for the experiments here. A balanced subsample is drawn instead; two checks with more data (all labelled variants for the models that scale, and a 30,000-variant subsample for all methods) are reported in Section~\ref{sec:more}.
+
+\paragraph{How it was drawn} Of the 209,621 labelled variants, 794 have no gene symbol (12 positive, 782 negative) and are dropped, because gene-disjoint splitting needs a gene. This leaves 62,308 positive and 146,519 negative variants. From each class 5,000 variants were drawn at random with a fixed seed (0), and the rows were shuffled: 10,000 variants from 3,975 genes. The subsample uses 8.0\% of the available positives and 3.4\% of the negatives.
+
+\paragraph{Gene structure} Figure~\ref{fig:genes} shows that the subsample is spread over many genes: 2,481 genes (62\%) contribute a single variant and the median is one variant per gene; the largest gene, \emph{FBN1}, contributes 119 variants, and the ten largest genes together only 6.0\% of the rows. The class mix of genes is far from even: 2,531 genes have only benign variants, 904 only pathogenic ones and 540 both. Two consequences follow. Splitting by gene (so that no gene appears in both training and test data) is feasible and does not leave a few giant genes dominating one fold. But a gene's class is partly predictable from the gene itself in a random split, which is the leakage that gene-disjoint evaluation prevents.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.95\textwidth]{report_gene_structure.png}
+\caption{Gene structure of the 10,000-variant subsample (3,975 genes): (a) number of variants per gene; (b) number of genes by the classes of their variants.}
+\label{fig:genes}
+\end{figure}
+
+\subsection{Cleaning standard, clean dataset and substitution features}
+\label{sec:clean}
+
+To fix one standard for all later experiments, five ordered rules were applied to the 209,792 rows of the export (Table~\ref{tab:cleanfunnel}; script \texttt{build\_clean\_dataset.py}, Step 13 of the processing log). The original files are unchanged and the clean table is a new file. R1 and R2 remove rows that have no annotation or repeat an input line; R3 removes the 19 variants whose only label is ``Likely risk allele''; R4 removes the 33 variants with no assertion criteria; R5 keeps only variants that are missense on OpenCRAVAT's primary transcript and have a gene symbol, which removes 10,549 variants (synonymous, intronic, start-lost, untranslated, splice and others, and the 794 without a gene; Section~\ref{sec:consequence}). R6 requires a parseable amino-acid change and removes nothing here. The clean set has 199,011 variants (60,072 pathogenic, 138,939 benign) in 15,052 genes; 132,609 of them are single-submitter, 61,426 multiple-submitter, 4,968 expert-panel and 8 practice-guideline classifications. Single-submitter labels are kept on purpose, because they are two thirds of ClinVar missense variants. Balanced subsamples of 10,000 and 30,000 variants (seed 0) and three further 10,000 draws (seeds 11 to 13) were drawn from this set.
+
+\begin{table}[!htb]
+\centering
+\caption{The cleaning standard: ordered rules applied to the ClinVar export.}
+\label{tab:cleanfunnel}
+\small
+\input{tables/tab_clean_funnel}
+\end{table}
+
+\paragraph{Amino-acid substitution features} The amino-acid change is available as \texttt{base\_\_achange} (for example \texttt{p.Glu36Gly}). A fourth feature group of 19 substitution features was computed from it and from the reference and alternate DNA base: the BLOSUM62 score \cite{Henikoff1992}, the Grantham distance \cite{Grantham1974}, hydropathy, side-chain volume and polarity of the wild-type and mutant residue and their differences, charges, flags (mutant proline, wild-type glycine, proline or cysteine, mutant cysteine) and transition versus transversion. The Grantham implementation reproduces 11 published pairs to within one unit. Nothing is fitted, so no information crosses folds, and no sequence context is used. The study of Section~\ref{sec:standard} tests whether the group helps.
+
+\subsection{File inventory and reproducibility}
+\label{sec:inventory}
+
+Table~\ref{tab:manifest} lists every data file behind the report with its size and SHA-256 checksum, so that the exact dataset version can be identified later. The processing log, the extraction record and the table of column decisions (one row per column with the decision and reason) are kept next to the data. Each step has a script in the project's \texttt{scripts} folder; the data folder itself is not part of the version-controlled repository, because of its size and because it holds a third-party database.
+
+\begin{table}[!htb]
+\centering
+\caption{Data files behind the report (read-only after creation).}
+\label{tab:manifest}
+\input{tables/tab_manifest}
+\end{table}
+
+\subsection{Known problems and risks in the data}
+\label{sec:datalimits}
+
+\begin{itemize}
+\item \textbf{Label noise and circularity.} Labels come from submitters, two thirds from a single one, and tier-A predictors may have been used as evidence for them.
+\item \textbf{Ascertainment bias.} Variants enter ClinVar because someone studied them; well-studied disease genes dominate the pathogenic class, and the pathogenic class is mostly missing from population databases (59\% of pathogenic variants have no allele-frequency data).
+\item \textbf{Non-missense variants on the primary transcript} (4.4\% of the subsample, class-skewed): Section~\ref{sec:consequence}.
+\item \textbf{Single-submitter and zero-star labels:} 67\% one star; 33 variants with no assertion criteria.
+\item \textbf{Subsample size and seed:} one draw (seed 0) of 4.8\% of the labelled variants; other draws were not examined.
+\item \textbf{Missing release identifier} of the ClinVar web export: the download date (23.10.2026), the file timestamp and the OpenCRAVAT ClinVar module version identify it.
+\item \textbf{No VUS:} the export has none, and the planned VUS map was dropped, because variants of uncertain significance have no ground truth to evaluate against.
+\end{itemize}

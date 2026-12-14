@@ -1,0 +1,41 @@
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Main subsample} & \multicolumn{2}{c}{Disjoint replicate} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Rule & Stages found (main, most frequent) & Stab. & Bal.\ acc. & $\Delta$ ($p$) & Bal.\ acc. & $\Delta$ ($p$) \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Hand-made and reference}} \\
+\quad C\,$|$\,A+P (main) & A12 P8\,$|$\,C9 & fixed & 94.62 & reference & 94.42 & reference \\
+\quad C\,$|$\,A\,$|$\,P & A12\,$|$\,C9\,$|$\,P8 & fixed & 94.32 & \textbf{-0.30} (0.011) & 93.95 & \textbf{-0.47} (0.002) \\
+\quad one stage, all 29 & C9 A12 P8 & fixed & 94.59 & -0.03 (1.000) & 94.32 & -0.10 (1.000) \\
+\quad logistic regression & -- & -- & 94.49 & -0.13 (0.383) & 94.29 & -0.13 (1.000) \\
+\multicolumn{7}{@{}l}{\emph{Automatic, 2 groups}} \\
+\quad correlation or missingness & A12\,$|$\,C9 P8 & 1.00 & 94.39 & -0.23 (0.063) & 94.07 & -0.36 (0.085) \\
+\quad correlation & A12\,$|$\,C9 P8 & 1.00 & 94.39 & -0.23 (0.063) & 94.07 & -0.36 (0.085) \\
+\quad missingness & A12 P1\,$|$\,C9 P7 (13/15) & 0.97 & 94.40 & -0.22 (0.125) & 94.33 & -0.09 (1.000) \\
+\quad interaction (supervised) & A12 P3\,$|$\,C9 P5 (12/15) & 0.95 & 94.48 & -0.14 (0.122) & 94.32 & -0.10 (1.000) \\
+\multicolumn{7}{@{}l}{\emph{Automatic, 3 groups}} \\
+\quad correlation or missingness & A12\,$|$\,C2 P8\,$|$\,C7 (12/15) & 0.96 & 94.41 & -0.20 (0.353) & 94.11 & \textbf{-0.31} (0.014) \\
+\quad correlation & A12\,$|$\,C1 P8\,$|$\,C8 (12/15) & 0.97 & 94.40 & -0.22 (0.107) & 94.10 & \textbf{-0.32} (0.019) \\
+\quad missingness & A12 P1\,$|$\,C3 P1\,$|$\,C6 P6 (7/15) & 0.90 & 94.43 & -0.18 (0.263) & 94.23 & -0.19 (0.892) \\
+\quad interaction (supervised) & A10 P1\,$|$\,C1 A2 P4\,$|$\,C8 P3 (2/15) & 0.40 & 94.44 & -0.17 (0.371) & 94.41 & -0.02 (1.000) \\
+\multicolumn{7}{@{}l}{\emph{Automatic, at most 10 per group}} \\
+\quad correlation or missingness & A10\,$|$\,C2 P8\,$|$\,C7 A2 (14/15) & 0.96 & 94.33 & -0.29 (0.107) & 94.39 & -0.03 (1.000) \\
+\quad correlation & A10\,$|$\,C1 A1 P8\,$|$\,C8 A1 (12/15) & 0.90 & 94.40 & -0.21 (0.241) & 94.44 & +0.02 (1.000) \\
+\quad missingness & A10\,$|$\,C3 A2 P4\,$|$\,C6 P4 (13/15) & 0.79 & 94.33 & -0.28 (0.125) & 94.17 & -0.25 (0.055) \\
+\quad interaction (supervised) & A9 P1\,$|$\,C2 A3 P4\,$|$\,C7 P3 (4/15) & 0.31 & 94.51 & -0.10 (0.623) & 94.39 & -0.04 (1.000) \\
+\multicolumn{7}{@{}l}{\emph{Automatic, at most 15 per group}} \\
+\quad correlation or missingness & C1 A12 P1\,$|$\,C8 P7 & 1.00 & 94.41 & -0.21 (0.107) & 94.13 & -0.29 (0.130) \\
+\quad correlation & C1 A12 P1\,$|$\,C8 P7 & 1.00 & 94.41 & -0.21 (0.107) & 94.13 & -0.29 (0.130) \\
+\quad missingness & A12 P2\,$|$\,C9 P6 & 1.00 & 94.44 & -0.18 (0.063) & 94.32 & -0.10 (1.000) \\
+\quad interaction (supervised) & A12 P3\,$|$\,C9 P5 (13/15) & 0.96 & 94.47 & -0.14 (0.090) & 94.29 & -0.14 (0.384) \\
+\multicolumn{7}{@{}l}{\emph{Consecutive blocks in family order}} \\
+\quad blocks of 10 & A1 P8\,$|$\,A10\,$|$\,C9 A1 & 1.00 & 94.47 & -0.14 (0.383) & 94.15 & -0.27 (0.121) \\
+\quad blocks of 15 & A6 P8\,$|$\,C9 A6 & 1.00 & 94.58 & -0.03 (1.000) & 94.19 & \textbf{-0.23} (0.007) \\
+\multicolumn{7}{@{}l}{\emph{Random partitions (5 draws per fold, averaged)}} \\
+\quad 2 groups & random & -- & 94.50 & -0.11 (0.383) & 94.31 & -0.11 (1.000) \\
+\quad 3 groups & random & -- & 94.51 & -0.10 (0.383) & 94.31 & -0.11 (1.000) \\
+\quad at most 10 per group & random & -- & 94.52 & -0.09 (0.542) & 94.29 & -0.14 (0.949) \\
+\quad at most 15 per group & random & -- & 94.51 & -0.11 (0.281) & 94.35 & -0.07 (1.000) \\
+\bottomrule
+\end{tabular}

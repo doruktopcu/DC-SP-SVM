@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & Balanced accuracy & ROC-AUC & $\Delta$ vs RBF-SVM (Holm $p$) \\
+\midrule
+Logistic regression, 29 / 48 features & 94.49 / 94.41 & 0.9877 / 0.9877 & $+0.08$ / $+0.01$ (n.s.) \\
+Linear SVM, 29 / 48 features & 94.52 / 94.50 & 0.9877 / 0.9878 & $+0.12$ / $+0.10$ (n.s.) \\
+RBF-SVM, 29 / 48 features & 94.40 / 94.47 & 0.9843 / 0.9854 & 0 / $+0.06$ (n.s.) \\
+SP-SVM, 3 stages C, A, P & 94.32 & 0.9861 & $-0.09$ (n.s.) \\
+SP-SVM, 2 stages C $|$ A+P & 94.62 & 0.9880 & $+0.21$ (0.024) \\
+SP-SVM, 3 stages C $|$ A+P $|$ S & 94.61 & 0.9879 & $+0.21$ (0.001) \\
+SP-SVM, 2 stages C $|$ A+P+S & 94.61 & 0.9878 & $+0.21$ (0.028) \\
+SP-SVM, 4 stages C, A, P, S & 94.23 & 0.9862 & $-0.18$ (n.s.) \\
+Nested choice of the partition & 94.58 & 0.9880 & $+0.17$ (0.032) \\
+\bottomrule
+\end{tabular}

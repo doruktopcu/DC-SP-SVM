@@ -1,0 +1,37 @@
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Method & Dim. & Bal.\ acc.\ (\%) & MCC & ROC-AUC & $\Delta$ bal.\ acc.\ ($p$) & $\Delta$ AUC$\times$100 ($p$) \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{SP-SVM (2D map)}} \\
+\quad SP-SVM, 2 stages C | A+P (main) & 2 & 94.62 $\pm$ 0.55 & 0.892 & 0.9880 & \multicolumn{2}{c}{reference} \\
+\quad SP-SVM, partition by nested CV & 2 & 94.58 $\pm$ 0.55 & 0.891 & 0.9880 & -0.04 (1.000) & +0.00 (1.000) \\
+\quad SP-SVM main, nested stage C and gamma & 2 & 94.57 $\pm$ 0.55 & 0.891 & 0.9880 & -0.04 (1.000) & +0.00 (1.000) \\
+\quad SP-SVM, 3 stages C, A, P & 2 & 94.32 $\pm$ 0.52 & 0.886 & 0.9861 & \textbf{-0.30} (0.012) & \textbf{-0.19} (0.002) \\
+\quad SP-SVM, 1 stage (all 29) & 2 & 94.59 $\pm$ 0.47 & 0.891 & 0.9878 & -0.03 (1.000) & -0.01 (1.000) \\
+\quad SP-SVM main, RBF final & 2 & 94.73 $\pm$ 0.51 & 0.894 & 0.9648 & +0.12 (0.377) & \textbf{-2.32} (0.002) \\
+\multicolumn{7}{@{}l}{\emph{All 29 features}} \\
+\quad Logistic regression & 29 & 94.49 $\pm$ 0.47 & 0.889 & 0.9877 & -0.13 (0.287) & -0.02 (0.319) \\
+\quad Linear SVM & 29 & 94.52 $\pm$ 0.46 & 0.890 & 0.9877 & -0.09 (0.287) & -0.02 (0.319) \\
+\quad RBF-SVM & 29 & 94.40 $\pm$ 0.47 & 0.888 & 0.9843 & \textbf{-0.21} (0.017) & \textbf{-0.36} (0.001) \\
+\quad Logistic regression, nested C & 29 & 94.48 $\pm$ 0.43 & 0.889 & 0.9877 & -0.13 (0.287) & -0.03 (0.287) \\
+\quad Linear SVM, nested C & 29 & 94.52 $\pm$ 0.46 & 0.890 & 0.9878 & -0.09 (0.287) & -0.02 (0.319) \\
+\quad RBF-SVM, nested C and gamma & 29 & 94.41 $\pm$ 0.54 & 0.888 & 0.9856 & -0.20 (0.054) & \textbf{-0.24} (0.001) \\
+\quad Gaussian naive Bayes & 29 & 89.88 $\pm$ 0.98 & 0.799 & 0.9568 & \textbf{-4.73} (0.001) & \textbf{-3.12} (0.001) \\
+\multicolumn{7}{@{}l}{\emph{Projection or selection}} \\
+\quad One-shot 2D SVM proj. + logistic & 2 & 94.49 $\pm$ 0.50 & 0.890 & 0.9877 & -0.12 (0.287) & -0.02 (0.319) \\
+\quad One-shot 3D SVM proj. + logistic & 3 & 94.48 $\pm$ 0.50 & 0.889 & 0.9877 & -0.13 (0.283) & -0.02 (0.319) \\
+\quad PLS-2 + logistic & 2 & 93.33 $\pm$ 0.60 & 0.866 & 0.9814 & \textbf{-1.29} (0.001) & \textbf{-0.66} (0.001) \\
+\quad LDA-1 + logistic & 1 & 93.92 $\pm$ 0.62 & 0.878 & 0.9857 & \textbf{-0.70} (0.001) & \textbf{-0.22} (0.001) \\
+\quad PCA-2 + logistic & 2 & 92.34 $\pm$ 0.46 & 0.846 & 0.9779 & \textbf{-2.27} (0.001) & \textbf{-1.01} (0.001) \\
+\quad One-shot 2D SVM proj. + RBF & 2 & 94.51 $\pm$ 0.49 & 0.890 & 0.9689 & -0.11 (0.287) & \textbf{-1.91} (0.001) \\
+\quad One-shot 3D SVM proj. + RBF & 3 & 94.48 $\pm$ 0.52 & 0.889 & 0.9693 & -0.13 (0.075) & \textbf{-1.86} (0.001) \\
+\quad PLS-2 + RBF-SVM & 2 & 93.49 $\pm$ 0.59 & 0.869 & 0.9684 & \textbf{-1.13} (0.001) & \textbf{-1.96} (0.001) \\
+\quad PLS-3 + RBF-SVM & 3 & 94.05 $\pm$ 0.55 & 0.881 & 0.9759 & \textbf{-0.57} (0.002) & \textbf{-1.21} (0.001) \\
+\quad LDA-1 + RBF-SVM & 1 & 93.97 $\pm$ 0.59 & 0.879 & 0.9683 & \textbf{-0.65} (0.002) & \textbf{-1.97} (0.001) \\
+\quad PCA-2 + RBF-SVM & 2 & 92.19 $\pm$ 0.44 & 0.843 & 0.9557 & \textbf{-2.43} (0.001) & \textbf{-3.22} (0.001) \\
+\quad PCA-3 + RBF-SVM & 3 & 92.33 $\pm$ 0.49 & 0.846 & 0.9663 & \textbf{-2.29} (0.001) & \textbf{-2.17} (0.001) \\
+\quad SVM-RFE, 2 features & 2 & 91.38 $\pm$ 0.53 & 0.827 & 0.9547 & \textbf{-3.23} (0.001) & \textbf{-3.33} (0.001) \\
+\quad SVM-RFE, 3 features & 3 & 92.57 $\pm$ 0.47 & 0.851 & 0.9587 & \textbf{-2.05} (0.001) & \textbf{-2.93} (0.001) \\
+\quad SVM-RFE, 10 features & 10 & 94.30 $\pm$ 0.36 & 0.885 & 0.9734 & -0.31 (0.283) & \textbf{-1.46} (0.001) \\
+\bottomrule
+\end{tabular}

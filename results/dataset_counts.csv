@@ -1,0 +1,10 @@
+step,count
+raw rows,63463
+after exact duplicate removal,63453
+missense (base__so == MIS),60968
+dropped: conflicting or unlabellable,7
+"labelled missense, unique uid",60961
+  positive (P/LP),22715
+  negative (B/LB),38246
+genes (base__hugo),7207
+VUS / 'Uncertain significance' rows,0

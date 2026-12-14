@@ -1,0 +1,28 @@
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Problem and motivation}
+
+A missense variant changes one amino acid of a protein. Whether that change is harmless or causes disease decides how a patient's genetic result is reported, and for most variants the answer is not known: ClinVar \cite{Landrum2018} lists about 2.42 million germline variants of uncertain significance, against 0.45 million pathogenic or likely pathogenic and 1.51 million benign or likely benign ones (all variant types, October 2026). Computational predictors are one of the main tools for closing this gap, yet clinical guidelines count their output only as supporting evidence (criteria PP3 and BP4) \cite{Richards2015}.
+
+Three problems keep strong predictors at that level. Most return a single number, so an analyst cannot see which evidence moved a variant. Many are ensembles of other predictors, which counts the same evidence more than once. And many were trained on ClinVar or HGMD labels, so testing them on ClinVar overstates their accuracy \cite{Grimm2015}; in the annotation used here, 6 of the 18 protein-level predictors are of this kind (Section~\ref{sec:audit}). The aim of this project is therefore not a record accuracy. It is a decision that can be inspected, built one group of evidence at a time on a two-dimensional map, together with an honest measurement of what that costs.
+
+\subsection{Related work}
+
+\paragraph{Variant effect predictors} REVEL \cite{Ioannidis2016} combines many scores into one; protein-language-model and structure-based tools such as ESM1b \cite{Brandes2023} and AlphaMissense \cite{Cheng2023} reach high accuracy on ClinVar-style benchmarks. This project does not compete with them. It uses those that passed an audit for training on ClinVar labels as features.
+
+\paragraph{Low-dimensional views of labelled data} The classical options are principal component analysis (unsupervised), Fisher's discriminant \cite{Fisher1936} (one direction for two classes) and partial least squares \cite{GeladiKowalski1986}. SVM-based recursive feature elimination \cite{Guyon2002} reduces the dimension by dropping features rather than combining them. Stacked generalisation \cite{Wolpert1992} shows that the output of one classifier can be the input of the next, and that the passed-on outputs must be out-of-sample; SP-SVM applies this idea repeatedly along the feature axis, so that the representation never grows beyond two or three numbers.
+
+\paragraph{Support vector machines} \cite{CortesVapnik1995,ScholkopfSmola2002} are the course's central classifier. The project stays within classical pattern recognition: no deep-learning model is trained.
+
+\subsection{Contributions}
+
+The Sequential Projection SVM (SP-SVM) splits the features into ordered groups and passes a $d$-dimensional point from stage to stage (Section~\ref{sec:method}). A pilot on two tabular datasets (\ref{app:pilot}) showed a 2D SP-SVM matching a full RBF-SVM on 30 features but falling short on 150. This report applies it to ClinVar missense variants and contributes:
+\begin{enumerate}
+\item a documented, reproducible \textbf{dataset}: a ClinVar export annotated with OpenCRAVAT, a cleaning standard with one rule per removed variant, a circularity audit of 18 predictors, and three ordered feature groups (Section~\ref{sec:data});
+\item a scikit-learn \textbf{estimator} with unit tests and a gene-disjoint, nested evaluation protocol in which every number of the report is produced (Section~\ref{sec:method});
+\item a \textbf{comparison with 17 baselines}, including projections of the same dimension, and a study of the six design choices of the proposal (Section~\ref{sec:results});
+\item checks of \textbf{robustness} (three disjoint subsamples, 30,000 variants, all 199,011 variants), calibration, leakage and cost, and a stage-by-stage reading of the map;
+\item a \textbf{wide feature set} of 322 measured and curated annotations without any predictor score, and \textbf{automatic groups} found inside the training folds, tested with 100, 200 and 300 features (Sections~\ref{sec:wide}, \ref{sec:autogroups} and \ref{sec:wideres}), a comparison of training-only rules for splitting the features into stages (Section~\ref{sec:grouping}), and feature groups found by dynamic clustering with adaptive distances, after the DC-KNN classifier of Sabri et al.\ \cite{Sabri2024} (Sections~\ref{sec:dcgroups} and \ref{sec:dcres});
+\item an account of what did \emph{not} help, and of the threats to validity (Section~\ref{sec:discussion}).
+\end{enumerate}

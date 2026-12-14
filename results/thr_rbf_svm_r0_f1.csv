@@ -1,0 +1,2 @@
+variant,repeat,n_train,n_test,pos_rate_train,balanced_accuracy,macro_f1,mcc,roc_auc,fit_s,predict_s,n_sv,n_sv_stages,cache_mb,git_commit,python,sklearn,numpy,pandas,scipy,platform,machine,cpu_count,oof_fit_s,oof_roc_auc,fold,same_n_sv_as_step16,ba_diff_to_step16,auc_diff_to_step16
+rbf_svm,0,157536,41475,0.310189417022141,0.9307017759437513,0.9299645710077054,0.8599354852126991,0.9752879804205739,381.9039485739995,134.4625121200006,17349,,2000,e83eea6+uncommitted,3.13.18,1.6.0,2.4.6,2.2.3,1.16.3,colab,x86_64,8,1325.3454836,0.9818237906257774,1,True,0.0,-1.1102230246251565e-16

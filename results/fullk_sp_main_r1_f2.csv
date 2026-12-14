@@ -1,0 +1,2 @@
+variant,repeat,n_train,n_test,pos_rate_train,balanced_accuracy,macro_f1,mcc,roc_auc,fit_s,predict_s,n_sv,n_sv_stages,cache_mb,coord_correlation,git_commit,python,sklearn,numpy,pandas,scipy,platform,machine,cpu_count,fold
+sp_main,1,156225,42786,0.30111057769243077,0.9428936124952918,0.9417974116341509,0.8836135124080885,0.9873287334762041,6070.902014895,445.75728688699746,74178,56551|17627,2000,0.7928621074472744,8a8272a+uncommitted,3.13.18,1.6.0,2.4.6,2.2.3,1.16.3,colab,x86_64,8,2

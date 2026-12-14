@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{WDBC (30 features)} & \multicolumn{2}{c}{Synthetic (150 features)} \\
+Method & pilot script & refactored & pilot script & refactored \\
+\midrule
+Linear SVM, all features & 96.61 $\pm$ 1.32 & 96.61 $\pm$ 1.39 & 68.15 $\pm$ 1.75 & 68.15 $\pm$ 1.85 \\
+RBF SVM, all features & 97.00 $\pm$ 1.01 & 97.00 $\pm$ 1.07 & 79.28 $\pm$ 1.29 & 79.28 $\pm$ 1.36 \\
+PCA-2 + RBF SVM & 91.96 $\pm$ 2.44 & 91.96 $\pm$ 2.57 & 61.09 $\pm$ 1.24 & 61.09 $\pm$ 1.30 \\
+PLS-2 + RBF SVM & 95.88 $\pm$ 1.56 & 95.88 $\pm$ 1.65 & 69.53 $\pm$ 1.93 & 69.53 $\pm$ 2.03 \\
+SP-SVM, linear stages, 2D & 96.94 $\pm$ 0.92 & 96.86 $\pm$ 0.96 & 68.35 $\pm$ 1.93 & 60.53 $\pm$ 2.93 \\
+SP-SVM, kernel stages, 2D & 96.91 $\pm$ 1.10 & 96.91 $\pm$ 1.16 & 75.37 $\pm$ 1.33 & 75.37 $\pm$ 1.40 \\
+\bottomrule
+\end{tabular}

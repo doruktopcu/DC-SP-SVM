@@ -1,0 +1,234 @@
+%% CMP730 Pattern Classification -- Progress report, version 4 (November 2026): 7 pages.
+%% Version 3 plus the cleaning table and the design-choice figure; derived from progress_report_v2.tex; same scope (main 10k subsample only, results/final_*:
+%% core, order, tuned, calib, leak, timing); the remaining studies are written as next steps.
+%% Compile: tectonic progress_report_v4.tex   (then copy progress_report_v4.pdf to SPSVM_progress_report_v4.pdf)
+\documentclass[final,3p,times]{elsarticle}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\graphicspath{{../../figures/}{./}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0pt plus 0.3ex}
+
+%% No horizontal rules above and below the abstract.
+\makeatletter
+\patchcmd{\MaketitleBox}{\hrule\vskip12pt}{\vskip12pt}{}{}
+\patchcmd{\MaketitleBox}{\hrule\vskip12pt}{\vskip12pt}{}{}
+\patchcmd{\pprintMaketitle}{\hrule\vskip12pt}{\vskip12pt}{}{}
+\patchcmd{\pprintMaketitle}{\hrule\vskip12pt}{\vskip12pt}{}{}
+\makeatother
+
+\journal{CMP730 Pattern Classification, Hacettepe University -- Progress report}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Sequential Projection SVM for Genetic Variant Classification\\[4pt]\large Progress report}
+
+\author{Doruk Topcu\\[3pt]{\small N25142281\qquad doruktopcu@hacettepe.edu.tr}}
+
+\begin{abstract}
+The project asks whether a classifier of missense variants can show its decision as a point on a two-dimensional map, built one group of evidence at a time, without losing accuracy. The Sequential Projection SVM (SP-SVM) does this: each stage folds the previous two coordinates and the next feature group into two new ones, and a final classifier works on the last map. On a ClinVar download annotated with OpenCRAVAT and cleaned to 199,011 missense variants, with 29 features in three groups, a two-stage SP-SVM reaches 94.6\% balanced accuracy and a ROC-AUC of 0.988 under gene-disjoint cross-validation on a balanced 10,000-variant subsample: level with logistic regression and the linear SVM, 0.2 points above an RBF-SVM on all features, and above PCA, PLS, Fisher and feature-selection representations of the same size. Missing-value indicators matter most among the design choices, and fewer, larger stages are better. The next steps are more data, a feature set without predictor scores, and feature groups found automatically.
+\end{abstract}
+
+\begin{keyword}
+support vector machines \sep supervised dimensionality reduction \sep missense variants \sep ClinVar \sep gene-disjoint evaluation
+\end{keyword}
+
+\end{frontmatter}
+
+%% ------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+A missense variant changes one amino acid of a protein, and whether that change causes disease decides how a patient's genetic result is reported. ClinVar \cite{Landrum2018} lists about 2.42 million germline variants of uncertain significance, against 0.45 million pathogenic or likely pathogenic and 1.51 million benign or likely benign ones (October 2026). Computational predictors help, but guidelines count them only as supporting evidence \cite{Richards2015}; most return one number, so an analyst cannot see which evidence moved a variant, and many were trained on ClinVar or HGMD labels, so testing them on ClinVar overstates their accuracy \cite{Grimm2015}.
+
+The aim is therefore a decision that can be inspected, built one group of evidence at a time on a 2D map, and an honest measurement of what that costs. The proposal's main technical goal: in the pilot, a kernel-stage SP-SVM was 3.9 points below a full RBF-SVM on synthetic data (75.4 against 79.3\%), and the gap was to be closed without growing the representation beyond two or three dimensions. Since the proposal, the work has produced a scikit-learn estimator with unit tests that reproduces the pilot, a documented ClinVar dataset with a circularity audit, and a gene-disjoint, nested comparison with 17 baselines and the six design studies of the proposal.
+
+%% ------------------------------------------------------------------
+\section{Method}
+\label{sec:method}
+
+The $p$ features are split into ordered groups $B_1,\dots,B_T$. With $\mathbf z_0$ empty, stage $t$ computes
+\begin{equation}
+\mathbf a_t=\mathcal S_t\big(\big[\,\mathbf z_{t-1},\ \mathcal I_t(\mathbf x_{B_t})\,\big]\big),\qquad
+\mathbf z_t=\big(f_t(\mathbf a_t),\ \mathbf w_t^{\top}\mathbf a_t\big)\in\mathbb R^{2},
+\label{eq:stage}
+\end{equation}
+where $\mathcal I_t$ is median imputation with one missing-value indicator per column, $\mathcal S_t$ a standardiser, $f_t$ the decision function of an RBF-SVM \cite{CortesVapnik1995} ($C=1$, scikit-learn's \texttt{"scale"} width \cite{Pedregosa2011}) and $\mathbf w_t$ the unit weight vector of a linear SVM. The first coordinate is a nonlinear score, the second a linear direction that keeps part of what the score does not express. A final classifier $g$ works on $\mathbf z_T$, which can be drawn (Figure~\ref{fig:flow}). An SVM's score on its own training points is optimistic, and the next stage would learn to trust it too much \cite{Wolpert1992}; during training the score passed on is therefore \emph{cross-fitted} (out-of-fold over five gene-grouped folds), and for prediction each stage uses a model refit on all training rows.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.66\textwidth]{report_model_flow.png}
+\caption{SP-SVM, drawn with the three stages of the proposal. (a) Training: each stage turns the previous 2D point and the next feature group into a new one; the points passed on are out-of-fold. (b) Prediction: the refit stage models are applied in turn, then the final classifier.}
+\label{fig:flow}
+\end{figure}
+
+The \textbf{main SP-SVM} has two stages, conservation (C) and then allele frequency with the protein predictors (A+P), and a logistic-regression final classifier. Both choices differ from the proposal (three stages C, A, P and a Platt-calibrated RBF-SVM \cite{Platt1999} as the final classifier) and were made on evidence: the partition by nested cross-validation on an earlier subsample (C\,$|$\,A+P in 14 of 15 folds among five candidates), the final classifier because it ranks variants much better (Section~\ref{sec:main}).
+
+%% ------------------------------------------------------------------
+\section{Data and protocol}
+\label{sec:data}
+
+\paragraph{Data} Variants were downloaded from ClinVar on 23 October 2026 (germline, benign to pathogenic, missense, single nucleotide, at least one review star; 209,792 variants) and annotated with OpenCRAVAT 3.2.3 \cite{Pagel2020} on hg38 with the MANE primary transcripts \cite{Morales2022} and 184 annotators. Pathogenic or likely pathogenic gives $y=1$, benign or likely benign $y=0$; the export has no variants of uncertain significance. Six ordered cleaning rules (Table~\ref{tab:funnel}) leave \textbf{199,011 variants (60,072 pathogenic, 138,939 benign) in 15,052 genes}. The largest step keeps only variants that are missense on the \emph{primary} transcript: ClinVar's missense filter matches a variant if any transcript is missense, and the 5\% that are not are strongly class-skewed (3,665 of 3,666 synonymous ones are benign), so a model could score well on them without learning anything about missense effects.
+
+\begin{table}[!htb]
+\centering
+\caption{The cleaning standard: ordered rules from the ClinVar export to the clean dataset.}
+\label{tab:funnel}
+\footnotesize
+\begin{tabular}{@{}p{8.2cm}rr@{}}
+\toprule
+Step (rule) & Variants left & Removed \\
+\midrule
+ClinVar export (downloaded 23.10.2026) & 209,792 & \\
+R1 annotated by OpenCRAVAT & 209,640 & 152 \\
+R2 one row per input line & 209,612 & 28 \\
+R3 label pathogenic/likely pathogenic or benign/likely benign & 209,593 & 19 \\
+R4 at least one review star & 209,560 & 33 \\
+R5 missense on the primary transcript, with a gene symbol & 199,011 & 10,549 \\
+R6 parseable amino-acid change (safeguard) & 199,011 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Circularity audit and features} Every protein-level predictor was checked against its original paper: six trained on ClinVar or HGMD labels were removed (REVEL \cite{Ioannidis2016}, VEST, BayesDel, ClinPred, MetaRNN, VARITY), four with other disease-label supervision or removed predictors among their inputs were held out (MetaSVM, MetaLR, PolyPhen-2, CADD), and eight were kept. The 29 features form three groups: \textbf{conservation} (C, 9: GERP++, PhastCons, PhyloP, SiPhy), \textbf{allele frequency} (A, 12: one $\log_{10}(\mathrm{AF}+10^{-6})$ per population source and the gnomAD v4 homozygote count) and \textbf{protein predictors} (P, 8: SIFT, PROVEAN, MutationAssessor, LRT, EVE, ESM1b \cite{Brandes2023}, PrimateAI, AlphaMissense \cite{Cheng2023}). Missingness carries signal: the whole allele-frequency group is missing for 59.7\% of the pathogenic and 5.3\% of the benign variants, so missing values are imputed \emph{with} indicator columns.
+
+\paragraph{Protocol} RBF-SVM training grows roughly quadratically with the number of variants, so the experiments so far use a balanced \textbf{main subsample} of 10,000 variants (3,968 genes). \texttt{StratifiedGroupKFold} with the gene as the group gives 5 folds $\times$ 3 repeats: 15 outer folds of about 8,000 training and 2,000 test variants, with no gene on both sides. All preprocessing is fitted inside the training fold, and every chosen setting (stage partition, group order, $C$, $\gamma$) by an inner gene-grouped cross-validation. Metrics are balanced accuracy, MCC, macro-F1, ROC-AUC, Brier score and expected calibration error (mean $\pm$ sd over the folds); methods are compared with paired Wilcoxon tests \cite{Wilcoxon1945,Demsar2006}, Holm-corrected \cite{Holm1979}. The folds share training data, so differences below about 0.2 points are within fold-to-fold variation. Baselines: logistic regression, linear SVM, RBF-SVM (also nested-tuned), Gaussian naive Bayes; PCA, PLS \cite{GeladiKowalski1986}, Fisher's direction \cite{Fisher1936} and SVM-RFE \cite{Guyon2002} with one to ten dimensions; and a one-shot 2D projection onto two orthogonal linear-SVM directions.
+
+%% ------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\subsection{Main comparison}
+\label{sec:main}
+
+The main SP-SVM reaches \textbf{94.62\%} balanced accuracy and a ROC-AUC of \textbf{0.9880} (Table~\ref{tab:main}). Logistic regression and the linear SVM are level with it; the RBF-SVM on all 29 features is 0.21 points lower ($p=0.017$) and ranks worse, also after nested tuning. Other representations of one to three dimensions lose 0.7 (Fisher) to 3.2 points (SVM-RFE). Only the one-shot 2D projection, whose first axis is the linear SVM's own score, is as good: on these features one linear direction carries nearly all the usable information. With the proposal's RBF-SVM as the final classifier, the map gives the same balanced accuracy but a much weaker ranking (ROC-AUC 0.9648, $p=0.002$): the map is close to a one-dimensional ridge (coordinate correlation 0.85), and a flexible boundary on it adds variance without information. The logistic final classifier also gives the best-calibrated probabilities of all methods (Brier 0.0402, ECE 0.0135; Platt-scaled RBF-SVM 0.0423 and 0.0181).
+
+\begin{table}[!htb]
+\centering
+\caption{Main comparison on the main subsample (15 gene-disjoint folds, mean $\pm$ sd; selected rows). $\Delta$: paired difference in balanced accuracy to the main SP-SVM (points), Holm-corrected Wilcoxon $p$ in brackets; bold: $p<0.05$. ``Dim.'': dimension the final classifier sees.}
+\label{tab:main}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & Dim. & Bal.\ acc.\ (\%) & ROC-AUC & $\Delta$ bal.\ acc.\ ($p$) \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{SP-SVM (2D map)}} \\
+\quad 2 stages C\,$|$\,A+P, logistic final (main) & 2 & \textbf{94.62} $\pm$ 0.55 & \textbf{0.9880} & reference \\
+\quad 3 stages C, A, P (proposal) & 2 & 94.32 $\pm$ 0.52 & 0.9861 & \textbf{$-$0.30} (0.012) \\
+\quad 1 stage (all 29 features) & 2 & 94.59 $\pm$ 0.47 & 0.9878 & $-$0.03 (1.000) \\
+\quad main, RBF final (proposal) & 2 & 94.73 $\pm$ 0.51 & 0.9648 & +0.12 (0.377) \\
+\multicolumn{5}{@{}l}{\emph{All 29 features}} \\
+\quad Logistic regression & 29 & 94.49 $\pm$ 0.47 & 0.9877 & $-$0.13 (0.287) \\
+\quad Linear SVM & 29 & 94.52 $\pm$ 0.46 & 0.9877 & $-$0.09 (0.287) \\
+\quad RBF-SVM & 29 & 94.40 $\pm$ 0.47 & 0.9843 & \textbf{$-$0.21} (0.017) \\
+\quad RBF-SVM, nested $C$ and $\gamma$ & 29 & 94.41 $\pm$ 0.54 & 0.9856 & $-$0.20 (0.054) \\
+\quad Gaussian naive Bayes & 29 & 89.88 $\pm$ 0.98 & 0.9568 & \textbf{$-$4.73} (0.001) \\
+\multicolumn{5}{@{}l}{\emph{Projection or selection}} \\
+\quad One-shot 2D SVM projection + logistic & 2 & 94.49 $\pm$ 0.50 & 0.9877 & $-$0.12 (0.287) \\
+\quad LDA-1 + logistic & 1 & 93.92 $\pm$ 0.62 & 0.9857 & \textbf{$-$0.70} (0.001) \\
+\quad PLS-2 + logistic & 2 & 93.33 $\pm$ 0.60 & 0.9814 & \textbf{$-$1.29} (0.001) \\
+\quad PCA-2 + logistic & 2 & 92.34 $\pm$ 0.46 & 0.9779 & \textbf{$-$2.27} (0.001) \\
+\quad SVM-RFE, 2 features + RBF-SVM & 2 & 91.38 $\pm$ 0.53 & 0.9547 & \textbf{$-$3.23} (0.001) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Design choices D1--D6}
+\label{sec:ablations}
+
+Table~\ref{tab:design} summarises the six design studies of the proposal, each on the same folds as its reference, and Figure~\ref{fig:ablations} shows the fold differences. Missing-value indicators matter most: skipping a stage whose group is missing, the proposal's alternative to imputation, loses accuracy because the skipped point cannot say that the group was absent. Fewer and larger stages are better. Cross-fitting changes balanced accuracy by less than 0.1 points at this size but keeps a small advantage in ROC-AUC, and nested tuning of the stage $C$ and kernel width changes nothing (94.57\%).
+
+\begin{table}[!htb]
+\centering
+\caption{Design choices D1--D6: change in balanced accuracy (points) against the reference design on the same 15 folds; Holm-corrected $p$ in brackets. ``2 st.'': main design; ``3 st.'': three stages C, A, P.}
+\label{tab:design}
+\footnotesize
+\begin{tabular}{@{}L{2.4cm}L{5.2cm}L{6.4cm}@{}}
+\toprule
+Choice & Variant & Result \\
+\midrule
+D1 stage kernel & linear stages (orthogonal second axis) & 2 st.\ $-$0.18 (0.009); 3 st.\ no change; coordinates correlate at 0.96--0.97 \\
+D2 cross-fitting & off (in-sample scores passed on) & +0.07 / $-$0.06 (n.s.); ROC-AUC slightly lower; half the fit time \\
+D3 group order & six orders, random, greedy (3 st.); A+P\,$|$\,C (2 st.) & 94.14--94.44\%, none differs from C, A, P; A+P\,$|$\,C $-$0.08 (n.s.) \\
+D4 second axis & residual or orthogonal direction & $-$0.09 / $-$0.05 (n.s.); correlation $-$0.01 / 0.91 against 0.85 \\
+D5 missing groups & no indicators; skip a missing group & no indicators: 2 st.\ $-$0.64 (0.012), 3 st.\ $-$0.97 (0.002); skip: 3 st.\ $-$1.03 (0.002) \\
+D6 dimension, stages & $d=3,4$; 1, 3 or 6 stages & $d$: no change; 1 stage $-$0.03, 3 stages $-$0.30 (0.012), 6 stages $-$0.57 (0.002) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.72\textwidth]{final_ablations.png}
+\caption{Design choices: paired difference in balanced accuracy to the reference over the 15 folds (dot: mean; line: 10th to 90th percentile). Filled: Holm $p<0.05$.}
+\label{fig:ablations}
+\end{figure}
+
+\paragraph{Leakage gap and cost} Random folds that ignore the gene raise every method only a little (0.10 points for the main SP-SVM, 0.12 to 0.14 for the linear models, 0.38 for the RBF-SVM); these numbers are optimistic by design. One SP-SVM fit takes 4.9 seconds on 8,000 variants, about 108 times a linear SVM and 16 times an RBF-SVM; half of it is cross-fitting.
+
+\subsection{Reading the map}
+\label{sec:map}
+
+Figure~\ref{fig:map} shows the map for the 2,057 held-out variants of one test fold, from genes not seen in training. After the conservation stage the classes overlap widely (balanced accuracy of the stage score's sign: 82.5\%); the second stage adds allele frequency and the protein predictors, and the pathogenic variants gather at the upper right (94.0\%). Between the stages 277 variants move to the correct side and 53 to the wrong side. This stage-by-stage reading is what the sequential build adds; it does not add accuracy, since a single stage and the one-shot projection are as accurate.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.84\textwidth]{final_map.png}
+\caption{The 2D map of the main SP-SVM for one test fold (2,057 held-out variants from unseen genes). (a) After stage 1 (conservation); (b) after stage 2 (allele frequency and protein predictors), with the decision boundary of the final classifier; (c) the stage score of ten held-out variants.}
+\label{fig:map}
+\end{figure}
+
+%% ------------------------------------------------------------------
+\FloatBarrier
+\section{Progress against the plan}
+\label{sec:progress}
+
+Four decisions changed the plan (Table~\ref{tab:progress}): two stages instead of three; a logistic final classifier instead of the Platt-calibrated RBF-SVM (better ranking and calibration); missing-value indicators instead of skipping missing groups (D5); and the map of variants of uncertain significance was dropped, because the export contains none and they have no ground truth.
+
+\begin{table}[!htb]
+\centering
+\caption{Work planned in the proposal and its status.}
+\label{tab:progress}
+\footnotesize
+\begin{tabular}{@{}L{6.2cm}L{1.6cm}L{6.2cm}@{}}
+\toprule
+Item & Status & Notes \\
+\midrule
+Estimator and pilot reproduction & done & kernel-stage pilot numbers reproduced exactly \\
+Dataset, cleaning standard, circularity audit & done & 199,011 variants; 18 predictors checked, 8 kept \\
+Gene-disjoint nested evaluation, design studies D1--D6 & done & main subsample, 15 folds, 17 baselines \\
+Calibration, leakage gap, cost & done & Section~\ref{sec:results} \\
+Main goal: close the gap to the RBF-SVM & met & on the main subsample; to be confirmed on more data \\
+Map of uncertain variants & dropped & none in the export, no ground truth \\
+More data, all variants, decision thresholds & planned & Section~\ref{sec:future} \\
+Features without predictor scores, automatic groups & planned & Section~\ref{sec:future} \\
+Final report; final presentation & in progress & end of term; 17 or 24 December 2026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ------------------------------------------------------------------
+\section{Discussion and future directions}
+\label{sec:future}
+
+\paragraph{What the results show} On the main subsample, a two-stage SP-SVM classifies ClinVar missense variants from two numbers as accurately as models that see all 29 features, and slightly better than the RBF-SVM, so the main technical goal is met there. The pilot's gap does not appear because the ClinVar features are nearly linear (linear SVM and RBF-SVM differ by 0.12 points), while the synthetic classes were strongly nonlinear. The sequential build adds the stage-by-stage view, not accuracy. Caveats: ClinVar labels are submitters' interpretations, partly based on the kept predictors, so absolute accuracies are likely optimistic, while comparisons on the same features and folds remain fair; and all results so far come from one subsample of one ClinVar download.
+
+\paragraph{Next steps} (i) \emph{More data:} repeat the benchmark on three further 10k subsamples that share no variant with the main one and on 30,000 variants, then run the main methods on all 199,011 variants at their natural class ratio (30\% pathogenic), which needs a larger machine than a laptop. (ii) \emph{Class weights and thresholds:} at that ratio, compare balanced class weights with decision thresholds chosen on out-of-fold training scores alone. (iii) \emph{Features without predictor scores:} build a second feature set only from measured and curated annotations (population frequencies, conservation statistics, curated protein and regulatory annotations, amino-acid substitution properties) and test the method with 100 to 300 of them, with and without the predictors. (iv) \emph{Automatic groups:} let the estimator find its groups inside each training fold from the correlation and joint missingness of the features, and compare training-only rules for splitting the features into stages with random partitions of the same shape. (v) \emph{Optional:} a small local language model, clearly separate from the method, as a comparison on held-out variants. The results will be brought together in the final report and the final presentation.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass[final,3p,times]{elsarticle}
+\usepackage{amssymb}\usepackage{amsmath}\usepackage[hidelinks]{hyperref}
+\journal{CMP730 Pattern Classification, Hacettepe University}
+\makeatletter
+\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\begin{document}
+\begingroup\let\hrule\relax
+\begin{frontmatter}
+\title{Sequential Projection SVM for Genetic Variant Classification}
+\author{Doruk Topcu\protect\\{\small\texttt{doruktopcu@hacettepe.edu.tr} \quad Student No: N25142281}}
+\affiliation{organization={Department of Computer Engineering, Hacettepe University},city={Ankara},country={Türkiye}}
+\end{frontmatter}
+\endgroup
+
+\section{Overview of the Project Proposal}
+I will build a classifier that decides whether a missense variant is pathogenic or benign and shows its decision on a two-dimensional map. The data is my own ClinVar \cite{Landrum2018} collection annotated with OpenCRAVAT. Its annotations come in natural groups: conservation, population frequency, protein and structural features. The model takes these groups one at a time. It starts with the first group, compresses it into two coordinates, then adds the next group to those two coordinates and compresses again, until all groups are used. A final classifier decides on the resulting 2D map. Variants of uncertain significance (VUS) are not used in training; they are placed on the map to see where they fall. I will evaluate on genes not seen in training and compare against standard classifiers.
+
+\noindent\textbf{Project folder:} \href{https://drive.google.com/drive/folders/1tLO-3SB9OpoZida_4JlWoTKE0ua-ZDeW?usp=drive_link}{\small\texttt{drive.google.com/drive/folders/1tLO-3SB9OpoZida\_4JlWoTKE0ua-ZDeW}}. All work for this project (code, experiments, results and reports) will be added to this folder.
+
+\section{Method}
+\begin{itemize}
+\item \textbf{SVM} \cite{CortesVapnik1995} (linear and RBF): the core of every stage. Each stage keeps the SVM decision score plus one further SVM direction as its two coordinates.
+\item \textbf{Stacked generalisation} \cite{Wolpert1992}: each stage is trained on out-of-fold outputs of the previous one, so errors do not compound.
+\item \textbf{Baselines:} PCA, LDA and PLS projections to 2D followed by an SVM; full linear and RBF SVMs on all features; logistic regression; naive Bayes.
+\item \textbf{Evaluation:} gene-disjoint cross-validation; balanced accuracy, macro-F1 and MCC; Wilcoxon tests.
+\end{itemize}
+A pilot already shows that the idea works: in 2D it matched a full RBF-SVM on a 30-feature benchmark (96.9\% vs.\ 97.0\%, against 92.0\% for PCA to 2D).
+
+\section{Why I am choosing to work on this}
+My research will focus on genetic data and lean towards large language models. My view, however, is that LLMs assisted by machine learning models will be more reliable than purely LLM-based methods: an LLM can interpret and explain, while a well-understood classifier supplies a measurable, checkable prediction. This project builds that classifier side. I want to establish how well SVMs perform on this dataset, and test whether a different way of using them, building the decision sequentially in a small, readable space, is effective. A model whose output is a calibrated score and a 2D position is also a natural component to hand to an LLM later. LLMs are not the main focus of this project; at most, I may run a small experiment with a local LLM, for exploratory purposes only.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+\end{document}

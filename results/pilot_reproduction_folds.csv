@@ -1,0 +1,121 @@
+dataset,method,split,balanced_accuracy,git_commit,python,sklearn,numpy,pandas
+WDBC (30 feats),"Linear SVM, all features",0,0.9594042056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"RBF SVM, all features",0,0.96875,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PCA-2 + RBF SVM,0,0.9109959112149533,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PLS-2 + RBF SVM,0,0.9406396028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), linear stages, 2D",0,0.9609375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), kernel stages, 2D",0,0.9515917056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"Linear SVM, all features",1,0.9562646028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"RBF SVM, all features",1,0.9672167056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PCA-2 + RBF SVM,1,0.8860251168224299,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PLS-2 + RBF SVM,1,0.9406396028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), linear stages, 2D",1,0.9640771028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), kernel stages, 2D",1,0.9640771028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"Linear SVM, all features",2,0.9672167056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"RBF SVM, all features",2,0.9484521028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PCA-2 + RBF SVM,2,0.8969042056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PLS-2 + RBF SVM,2,0.9375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), linear stages, 2D",2,0.953125,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), kernel stages, 2D",2,0.9562646028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"Linear SVM, all features",3,0.962543808411215,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"RBF SVM, all features",3,0.9718896028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PCA-2 + RBF SVM,3,0.9515917056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PLS-2 + RBF SVM,3,0.9718896028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), linear stages, 2D",3,0.9765625,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), kernel stages, 2D",3,0.984375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"Linear SVM, all features",4,0.962543808411215,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"RBF SVM, all features",4,0.9672167056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PCA-2 + RBF SVM,4,0.9157418224299065,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PLS-2 + RBF SVM,4,0.9515917056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), linear stages, 2D",4,0.9672167056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), kernel stages, 2D",4,0.962543808411215,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"Linear SVM, all features",5,0.9718896028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"RBF SVM, all features",5,0.9609375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PCA-2 + RBF SVM,5,0.9172021028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PLS-2 + RBF SVM,5,0.9765625,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), linear stages, 2D",5,0.9640771028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), kernel stages, 2D",5,0.9609375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"Linear SVM, all features",6,0.9765625,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"RBF SVM, all features",6,0.9765625,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PCA-2 + RBF SVM,6,0.8969042056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PLS-2 + RBF SVM,6,0.953125,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), linear stages, 2D",6,0.9609375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), kernel stages, 2D",6,0.9765625,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"Linear SVM, all features",7,0.9828417056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"RBF SVM, all features",7,0.970356308411215,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PCA-2 + RBF SVM,7,0.9109959112149533,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PLS-2 + RBF SVM,7,0.9594042056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), linear stages, 2D",7,0.9797021028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), kernel stages, 2D",7,0.9828417056074766,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"Linear SVM, all features",8,0.984375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"RBF SVM, all features",8,0.984375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PCA-2 + RBF SVM,8,0.962543808411215,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PLS-2 + RBF SVM,8,0.9765625,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), linear stages, 2D",8,0.9797021028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), kernel stages, 2D",8,0.9797021028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"Linear SVM, all features",9,0.9375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"RBF SVM, all features",9,0.984375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PCA-2 + RBF SVM,9,0.946918808411215,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),PLS-2 + RBF SVM,9,0.9797021028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), linear stages, 2D",9,0.9797021028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+WDBC (30 feats),"SP-SVM (refactored), kernel stages, 2D",9,0.9718896028037383,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"Linear SVM, all features",0,0.6821863147914033,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"RBF SVM, all features",0,0.7910674778761062,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PCA-2 + RBF SVM,0,0.6061749367888749,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PLS-2 + RBF SVM,0,0.6841616624525917,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), linear stages, 2D",0,0.5809892541087232,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), kernel stages, 2D",0,0.7467406763590392,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"Linear SVM, all features",1,0.706700379266751,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"RBF SVM, all features",1,0.8244113463969658,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PCA-2 + RBF SVM,1,0.6106984829329962,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PLS-2 + RBF SVM,1,0.7242809734513274,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), linear stages, 2D",1,0.6114096080910241,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), kernel stages, 2D",1,0.77548198482933,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"Linear SVM, all features",2,0.6956186788874842,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"RBF SVM, all features",2,0.7956305309734513,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PCA-2 + RBF SVM,2,0.5932166561314791,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PLS-2 + RBF SVM,2,0.735579962073325,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), linear stages, 2D",2,0.59375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), kernel stages, 2D",2,0.7687855562579013,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"Linear SVM, all features",3,0.6999051833122629,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"RBF SVM, all features",3,0.7798475031605563,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PCA-2 + RBF SVM,3,0.6035872313527181,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PLS-2 + RBF SVM,3,0.6974359987357774,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), linear stages, 2D",3,0.637563211125158,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), kernel stages, 2D",3,0.7554914664981036,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"Linear SVM, all features",4,0.6577117572692794,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"RBF SVM, all features",4,0.7998380214917825,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PCA-2 + RBF SVM,4,0.6281803097345133,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PLS-2 + RBF SVM,4,0.6797171302149179,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), linear stages, 2D",4,0.5536504424778761,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), kernel stages, 2D",4,0.7444097661188369,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"Linear SVM, all features",5,0.6733565107458913,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"RBF SVM, all features",5,0.7887563211125158,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PCA-2 + RBF SVM,5,0.6011575537294563,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PLS-2 + RBF SVM,5,0.6729811946902655,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), linear stages, 2D",5,0.5995772756005057,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), kernel stages, 2D",5,0.7354416877370418,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"Linear SVM, all features",6,0.6710256005056889,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"RBF SVM, all features",6,0.7798672566371682,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PCA-2 + RBF SVM,6,0.6238542983565107,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PLS-2 + RBF SVM,6,0.688507427307206,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), linear stages, 2D",6,0.6259284134007586,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), kernel stages, 2D",6,0.7687460493046776,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"Linear SVM, all features",7,0.6686749367888749,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"RBF SVM, all features",7,0.7777536346396966,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PCA-2 + RBF SVM,7,0.5972463653603034,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PLS-2 + RBF SVM,7,0.6929519595448799,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), linear stages, 2D",7,0.6062737041719343,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), kernel stages, 2D",7,0.7421183628318584,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"Linear SVM, all features",8,0.7023546144121365,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"RBF SVM, all features",8,0.7934378950695322,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PCA-2 + RBF SVM,8,0.630432206068268,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PLS-2 + RBF SVM,8,0.6999051833122629,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), linear stages, 2D",8,0.6555783817951959,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), kernel stages, 2D",8,0.7600940265486726,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"Linear SVM, all features",9,0.6578105246523388,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"RBF SVM, all features",9,0.7976848925410873,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PCA-2 + RBF SVM,9,0.6146886852085968,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),PLS-2 + RBF SVM,9,0.6774849873577751,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), linear stages, 2D",9,0.5885745891276866,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Synthetic (150 feats),"SP-SVM (refactored), kernel stages, 2D",9,0.7399454804045511,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3

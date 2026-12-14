@@ -1,0 +1,11 @@
+,value
+genes,3975.0
+median_rows_per_gene,1.0
+mean_rows_per_gene,2.5157232704402515
+max_rows_per_gene,119.0
+genes_with_one_row,2481.0
+genes_with_both_classes,540.0
+genes_pos_only,904.0
+genes_neg_only,2531.0
+share_rows_top10_genes,0.0604
+share_rows_top50_genes,0.1709

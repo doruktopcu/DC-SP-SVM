@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Fit (s) & $\times$ linear SVM & Predict 2,000 (s) \\
+\midrule
+Linear SVM & 0.05 & 1 & 0.001 \\
+Logistic regression & 0.03 & 1 & 0.001 \\
+RBF-SVM & 0.32 & 7 & 0.179 \\
+PCA-2 + RBF-SVM & 0.20 & 4 & 0.086 \\
+SP-SVM 2 stages, cross-fitting off & 2.30 & 50 & 0.392 \\
+SP-SVM 1 stage & 2.27 & 50 & 0.179 \\
+SP-SVM 2 stages (main) & 4.93 & 108 & 0.404 \\
+SP-SVM 3 stages & 6.31 & 138 & 0.468 \\
+\bottomrule
+\end{tabular}

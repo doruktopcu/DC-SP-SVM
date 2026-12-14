@@ -1,0 +1,13 @@
+dataset,method,mean,std
+Synthetic (150 feats),"Linear SVM, all features",0.681534,0.018488
+Synthetic (150 feats),PCA-2 + RBF SVM,0.610924,0.013048
+Synthetic (150 feats),PLS-2 + RBF SVM,0.695301,0.020337
+Synthetic (150 feats),"RBF SVM, all features",0.792829,0.013589
+Synthetic (150 feats),"SP-SVM (refactored), kernel stages, 2D",0.753726,0.014
+Synthetic (150 feats),"SP-SVM (refactored), linear stages, 2D",0.605329,0.02932
+WDBC (30 feats),"Linear SVM, all features",0.966114,0.013918
+WDBC (30 feats),PCA-2 + RBF SVM,0.919582,0.025691
+WDBC (30 feats),PLS-2 + RBF SVM,0.958762,0.016456
+WDBC (30 feats),"RBF SVM, all features",0.970013,0.010664
+WDBC (30 feats),"SP-SVM (refactored), kernel stages, 2D",0.969079,0.011567
+WDBC (30 feats),"SP-SVM (refactored), linear stages, 2D",0.968604,0.00962

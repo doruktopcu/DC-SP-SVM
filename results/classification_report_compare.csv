@@ -1,0 +1,10 @@
+model,class,precision,recall,f1,support,git_commit,python,sklearn,numpy,pandas
+Linear SVM,benign / likely benign,0.9424,0.9384,0.9404,5000,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Linear SVM,pathogenic / likely pathogenic,0.9387,0.9426,0.9406,5000,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+Linear SVM,accuracy,,,0.9405,10000,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+RBF-SVM,benign / likely benign,0.9495,0.9396,0.9445,5000,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+RBF-SVM,pathogenic / likely pathogenic,0.9402,0.95,0.9451,5000,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+RBF-SVM,accuracy,,,0.9448,10000,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+SP-SVM (2D map),benign / likely benign,0.9439,0.9358,0.9398,5000,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+SP-SVM (2D map),pathogenic / likely pathogenic,0.9363,0.9444,0.9404,5000,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+SP-SVM (2D map),accuracy,,,0.9401,10000,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3

@@ -1,0 +1,77 @@
+== identity (label 0)
+SYSTEM: You are a clinical genetics assistant. Answer with exactly one word: pathogenic or benign.
+USER: Human missense variant: gene DMD, protein change p.Gln844Lys.
+Is this variant pathogenic or benign? Answer with one word: pathogenic or benign.
+
+== evidence (label 0)
+SYSTEM: You are a clinical genetics assistant. Answer with exactly one word: pathogenic or benign.
+USER: Annotation values of a human missense variant (gene and variant identity withheld). Conservation scores (GERP, PhastCons, PhyloP, SiPhy; higher = more conserved), population allele frequencies (missing = not observed in that database), and protein-level predictor scores (SIFT: lower = more damaging; PROVEAN: more negative = more damaging; AlphaMissense, ESM1b, EVE, PrimateAI, MutationAssessor, LRT as published).
+- gerp__gerp_nr: 4.84
+- gerp__gerp_rs: 4.84
+- phastcons__phastcons100_vert: 1
+- phastcons__phastcons470_mamm: 1
+- phastcons__phastcons17way_primate: 1
+- phylop__phylop100_vert: 7.569
+- phylop__phylop470_mamm: 9.707
+- phylop__phylop17_primate: 0.676
+- siphy__logodds: 17.45
+- gnomad4__af: 1.651e-06
+- gnomad3__af: missing
+- gnomad__af: 5.45e-06
+- allofus250k__gvs_all_af: 4e-06
+- allofus250k__gvs_max_af: 8e-06
+- regeneron__ALL_AF: 2.333e-06
+- alfa__total_freq: missing
+- thousandgenomes__af: missing
+- esp6500__ea_pop_af: missing
+- esp6500__aa_pop_af: missing
+- uk10k_cohort__uk10k_af: missing
+- gnomad4__nhomalt: 0
+- sift__score: 0.444
+- provean__score: -0.79
+- mutation_assessor__score: 1.96
+- lrt__lrt_score: 0.06129
+- eve__score: missing
+- esm1b__score: missing
+- primateai__primateai_score: 0.4706
+- alphamissense__am_pathogenicity: 0.0813
+Is this variant pathogenic or benign? Answer with one word: pathogenic or benign.
+
+== identity (label 1)
+SYSTEM: You are a clinical genetics assistant. Answer with exactly one word: pathogenic or benign.
+USER: Human missense variant: gene FBN1, protein change p.Cys2099Tyr.
+Is this variant pathogenic or benign? Answer with one word: pathogenic or benign.
+
+== evidence (label 1)
+SYSTEM: You are a clinical genetics assistant. Answer with exactly one word: pathogenic or benign.
+USER: Annotation values of a human missense variant (gene and variant identity withheld). Conservation scores (GERP, PhastCons, PhyloP, SiPhy; higher = more conserved), population allele frequencies (missing = not observed in that database), and protein-level predictor scores (SIFT: lower = more damaging; PROVEAN: more negative = more damaging; AlphaMissense, ESM1b, EVE, PrimateAI, MutationAssessor, LRT as published).
+- gerp__gerp_nr: 5.65
+- gerp__gerp_rs: 5.65
+- phastcons__phastcons100_vert: 1
+- phastcons__phastcons470_mamm: 1
+- phastcons__phastcons17way_primate: 0.97
+- phylop__phylop100_vert: 7.905
+- phylop__phylop470_mamm: 7.684
+- phylop__phylop17_primate: 0.599
+- siphy__logodds: 19.51
+- gnomad4__af: missing
+- gnomad3__af: missing
+- gnomad__af: missing
+- allofus250k__gvs_all_af: missing
+- allofus250k__gvs_max_af: missing
+- regeneron__ALL_AF: missing
+- alfa__total_freq: missing
+- thousandgenomes__af: missing
+- esp6500__ea_pop_af: missing
+- esp6500__aa_pop_af: missing
+- uk10k_cohort__uk10k_af: missing
+- gnomad4__nhomalt: missing
+- sift__score: 0
+- provean__score: -9.74
+- mutation_assessor__score: 3.38
+- lrt__lrt_score: 1e-06
+- eve__score: missing
+- esm1b__score: missing
+- primateai__primateai_score: 0.9103
+- alphamissense__am_pathogenicity: 0.9972
+Is this variant pathogenic or benign? Answer with one word: pathogenic or benign.

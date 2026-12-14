@@ -1,0 +1,335 @@
+feature,group,tier,source_column,transform,coverage,positives,kept,note,priority,in_100,in_200,in_300
+phylop__phylop100_vert,conservation,1,phylop__phylop100_vert,none,0.9151,,True,,1.0,True,True,True
+phylop__phylop470_mamm,conservation,1,phylop__phylop470_mamm,none,0.9151,,True,,2.0,True,True,True
+phylop__phylop17_primate,conservation,1,phylop__phylop17_primate,none,0.9151,,True,,3.0,True,True,True
+phastcons__phastcons100_vert,conservation,1,phastcons__phastcons100_vert,none,0.9981,,True,,4.0,True,True,True
+phastcons__phastcons470_mamm,conservation,1,phastcons__phastcons470_mamm,none,0.9981,,True,,5.0,True,True,True
+phastcons__phastcons17way_primate,conservation,1,phastcons__phastcons17way_primate,none,0.9981,,True,,6.0,True,True,True
+gerp__gerp_nr,conservation,1,gerp__gerp_nr,none,0.9973,,True,,7.0,True,True,True
+gerp__gerp_rs,conservation,1,gerp__gerp_rs,none,0.9973,,True,,8.0,True,True,True
+siphy__logodds,conservation,1,siphy__logodds,none,0.9955,,True,,9.0,True,True,True
+siphy_pi_ref,conservation,1,siphy__pi,stationary frequency of the ref base at the site,0.9955,,True,,10.0,True,True,True
+siphy_pi_alt,conservation,1,siphy__pi,stationary frequency of the alt base at the site,0.9955,,True,,11.0,True,True,True
+miss_gnomad4,population,1,gnomad4__af,indicator: not in this source,1.0,52284.0,True,,12.0,True,True,True
+miss_gnomad,population,1,gnomad__af,indicator: not in this source,1.0,71236.0,True,,13.0,True,True,True
+miss_gnomad3,population,1,gnomad3__af,indicator: not in this source,1.0,86611.0,True,,14.0,True,True,True
+miss_allofus250k,population,1,allofus250k__gvs_all_af,indicator: not in this source,1.0,69978.0,True,,15.0,True,True,True
+miss_regeneron,population,1,regeneron__ALL_AF,indicator: not in this source,1.0,56731.0,True,,16.0,True,True,True
+miss_alfa,population,1,alfa__total_freq,indicator: not in this source,1.0,90839.0,True,,17.0,True,True,True
+miss_thousandgenomes,population,1,thousandgenomes__af,indicator: not in this source,1.0,143651.0,True,,18.0,True,True,True
+miss_esp6500,population,1,"esp6500__ea_pop_af,esp6500__aa_pop_af",indicator: not in this source,1.0,144264.0,True,,19.0,True,True,True
+miss_uk10k,population,1,uk10k_cohort__uk10k_af,indicator: not in this source,1.0,170585.0,True,,20.0,True,True,True
+gnomad4__af,population,1,gnomad4__af,log10(x+1e-6),0.7373,,True,,21.0,True,True,True
+gnomad__af,population,1,gnomad__af,log10(x+1e-6),0.642,,True,,22.0,True,True,True
+gnomad3__af,population,1,gnomad3__af,log10(x+1e-6),0.5648,,True,,23.0,True,True,True
+allofus250k__gvs_all_af,population,1,allofus250k__gvs_all_af,log10(x+1e-6),0.6484,,True,,24.0,True,True,True
+allofus250k__gvs_max_af,population,1,allofus250k__gvs_max_af,log10(x+1e-6),0.6484,,True,,25.0,True,True,True
+regeneron__ALL_AF,population,1,regeneron__ALL_AF,log10(x+1e-6),0.7149,,True,,26.0,True,True,True
+alfa__total_freq,population,1,alfa__total_freq,log10(x+1e-6),0.5435,,True,,27.0,True,True,True
+thousandgenomes__af,population,1,thousandgenomes__af,log10(x+1e-6),0.2782,,True,,28.0,True,True,True
+esp6500__ea_pop_af,population,1,esp6500__ea_pop_af,log10(x+1e-6),0.2751,,True,,29.0,True,True,True
+esp6500__aa_pop_af,population,1,esp6500__aa_pop_af,log10(x+1e-6),0.2751,,True,,30.0,True,True,True
+uk10k_cohort__uk10k_af,population,1,uk10k_cohort__uk10k_af,log10(x+1e-6),0.1428,,True,,31.0,True,True,True
+gnomad4__ac,population,1,gnomad4__ac,log1p,0.7373,,True,,32.0,True,True,True
+gnomad4__an,population,1,gnomad4__an,log1p,0.7373,,True,,33.0,True,True,True
+gnomad4__nhomalt,population,1,gnomad4__nhomalt,log1p,0.7373,,True,,34.0,True,True,True
+gnomad4__af_afr,population,2,gnomad4__af_afr,log10(x+1e-6),0.7373,,True,,102.0,False,True,True
+gnomad4__af_ami,population,2,gnomad4__af_ami,log10(x+1e-6),0.737,,True,,103.0,False,True,True
+gnomad4__af_amr,population,2,gnomad4__af_amr,log10(x+1e-6),0.7373,,True,,104.0,False,True,True
+gnomad4__af_asj,population,2,gnomad4__af_asj,log10(x+1e-6),0.7373,,True,,105.0,False,True,True
+gnomad4__af_eas,population,2,gnomad4__af_eas,log10(x+1e-6),0.7373,,True,,106.0,False,True,True
+gnomad4__af_fin,population,2,gnomad4__af_fin,log10(x+1e-6),0.7373,,True,,107.0,False,True,True
+gnomad4__af_mid,population,2,gnomad4__af_mid,log10(x+1e-6),0.7372,,True,,108.0,False,True,True
+gnomad4__af_nfe,population,2,gnomad4__af_nfe,log10(x+1e-6),0.7373,,True,,109.0,False,True,True
+gnomad4__af_sas,population,2,gnomad4__af_sas,log10(x+1e-6),0.7373,,True,,110.0,False,True,True
+gnomad4__af_rem,population,2,gnomad4__af_rem,log10(x+1e-6),0.7373,,True,,111.0,False,True,True
+gnomad__af_afr,population,2,gnomad__af_afr,log10(x+1e-6),0.3309,,True,,112.0,False,True,True
+gnomad__af_amr,population,2,gnomad__af_amr,log10(x+1e-6),0.3416,,True,,113.0,False,True,True
+gnomad__af_asj,population,2,gnomad__af_asj,log10(x+1e-6),0.1286,,True,,114.0,False,True,True
+gnomad__af_eas,population,2,gnomad__af_eas,log10(x+1e-6),0.193,,True,,115.0,False,True,True
+gnomad__af_fin,population,2,gnomad__af_fin,log10(x+1e-6),0.1404,,True,,116.0,False,True,True
+gnomad__af_nfe,population,2,gnomad__af_nfe,log10(x+1e-6),0.4666,,True,,117.0,False,True,True
+gnomad__af_oth,population,2,gnomad__af_oth,log10(x+1e-6),0.2833,,True,,118.0,False,True,True
+gnomad__af_sas,population,2,gnomad__af_sas,log10(x+1e-6),0.2979,,True,,119.0,False,True,True
+gnomad3__af_afr,population,2,gnomad3__af_afr,log10(x+1e-6),0.5648,,True,,120.0,False,True,True
+gnomad3__af_asj,population,2,gnomad3__af_asj,log10(x+1e-6),0.5648,,True,,121.0,False,True,True
+gnomad3__af_eas,population,2,gnomad3__af_eas,log10(x+1e-6),0.5647,,True,,122.0,False,True,True
+gnomad3__af_fin,population,2,gnomad3__af_fin,log10(x+1e-6),0.5648,,True,,123.0,False,True,True
+gnomad3__af_lat,population,2,gnomad3__af_lat,log10(x+1e-6),0.5648,,True,,124.0,False,True,True
+gnomad3__af_nfe,population,2,gnomad3__af_nfe,log10(x+1e-6),0.5648,,True,,125.0,False,True,True
+gnomad3__af_oth,population,2,gnomad3__af_oth,log10(x+1e-6),0.5648,,True,,126.0,False,True,True
+gnomad3__af_sas,population,2,gnomad3__af_sas,log10(x+1e-6),0.5647,,True,,127.0,False,True,True
+allofus250k__gvs_afr_af,population,2,allofus250k__gvs_afr_af,log10(x+1e-6),0.6484,,True,,128.0,False,True,True
+allofus250k__gvs_amr_af,population,2,allofus250k__gvs_amr_af,log10(x+1e-6),0.6484,,True,,129.0,False,True,True
+allofus250k__gvs_eas_af,population,2,allofus250k__gvs_eas_af,log10(x+1e-6),0.6483,,True,,130.0,False,True,True
+allofus250k__gvs_eur_af,population,2,allofus250k__gvs_eur_af,log10(x+1e-6),0.6484,,True,,131.0,False,True,True
+allofus250k__gvs_mid_af,population,2,allofus250k__gvs_mid_af,log10(x+1e-6),0.6483,,True,,132.0,False,True,True
+allofus250k__gvs_oth_af,population,2,allofus250k__gvs_oth_af,log10(x+1e-6),0.6484,,True,,133.0,False,True,True
+allofus250k__gvs_sas_af,population,2,allofus250k__gvs_sas_af,log10(x+1e-6),0.6483,,True,,134.0,False,True,True
+thousandgenomes__afr_af,population,2,thousandgenomes__afr_af,log10(x+1e-6),0.2782,,True,,135.0,False,True,True
+thousandgenomes__amr_af,population,2,thousandgenomes__amr_af,log10(x+1e-6),0.2782,,True,,136.0,False,True,True
+thousandgenomes__eas_af,population,2,thousandgenomes__eas_af,log10(x+1e-6),0.2782,,True,,137.0,False,True,True
+thousandgenomes__eur_af,population,2,thousandgenomes__eur_af,log10(x+1e-6),0.2782,,True,,138.0,False,True,True
+thousandgenomes__sas_af,population,2,thousandgenomes__sas_af,log10(x+1e-6),0.2782,,True,,139.0,False,True,True
+alfa_european__european_freq,population,2,alfa_european__european_freq,log10(x+1e-6),0.3352,,True,,140.0,False,True,True
+alfa_latin_american__latin1_freq,population,2,alfa_latin_american__latin1_freq,log10(x+1e-6),0.5141,,True,,141.0,False,True,True
+alfa_latin_american__latin2_freq,population,2,alfa_latin_american__latin2_freq,log10(x+1e-6),0.5141,,True,,142.0,False,True,True
+alfa_other__other_freq,population,2,alfa_other__other_freq,log10(x+1e-6),0.3292,,True,,143.0,False,True,True
+uk10k_cohort__uk10k_twins_af,population,2,uk10k_cohort__uk10k_twins_af,log10(x+1e-6),0.1428,,True,,144.0,False,True,True
+uk10k_cohort__uk10k_alspac_af,population,2,uk10k_cohort__uk10k_alspac_af,log10(x+1e-6),0.1428,,True,,145.0,False,True,True
+gnomad4__ac_afr,population,3,gnomad4__ac_afr,log1p,0.7373,,True,,232.0,False,False,True
+gnomad4__an_afr,population,3,gnomad4__an_afr,log1p,0.7373,,True,,233.0,False,False,True
+gnomad4__nhomalt_afr,population,3,gnomad4__nhomalt_afr,log1p,0.7373,,True,,234.0,False,False,True
+gnomad4__ac_ami,population,3,gnomad4__ac_ami,log1p,0.7373,,True,,235.0,False,False,True
+gnomad4__an_ami,population,3,gnomad4__an_ami,log1p,0.7373,,True,,236.0,False,False,True
+gnomad4__nhomalt_ami,population,3,gnomad4__nhomalt_ami,log1p,0.7373,,True,,237.0,False,False,True
+gnomad4__ac_amr,population,3,gnomad4__ac_amr,log1p,0.7373,,True,,238.0,False,False,True
+gnomad4__an_amr,population,3,gnomad4__an_amr,log1p,0.7373,,True,,239.0,False,False,True
+gnomad4__nhomalt_amr,population,3,gnomad4__nhomalt_amr,log1p,0.7373,,True,,240.0,False,False,True
+gnomad4__ac_asj,population,3,gnomad4__ac_asj,log1p,0.7373,,True,,241.0,False,False,True
+gnomad4__an_asj,population,3,gnomad4__an_asj,log1p,0.7373,,True,,242.0,False,False,True
+gnomad4__nhomalt_asj,population,3,gnomad4__nhomalt_asj,log1p,0.7373,,True,,243.0,False,False,True
+gnomad4__ac_eas,population,3,gnomad4__ac_eas,log1p,0.7373,,True,,244.0,False,False,True
+gnomad4__an_eas,population,3,gnomad4__an_eas,log1p,0.7373,,True,,245.0,False,False,True
+gnomad4__nhomalt_eas,population,3,gnomad4__nhomalt_eas,log1p,0.7373,,True,,246.0,False,False,True
+gnomad4__ac_fin,population,3,gnomad4__ac_fin,log1p,0.7373,,True,,247.0,False,False,True
+gnomad4__an_fin,population,3,gnomad4__an_fin,log1p,0.7373,,True,,248.0,False,False,True
+gnomad4__nhomalt_fin,population,3,gnomad4__nhomalt_fin,log1p,0.7373,,True,,249.0,False,False,True
+gnomad4__ac_mid,population,3,gnomad4__ac_mid,log1p,0.7373,,True,,250.0,False,False,True
+gnomad4__an_mid,population,3,gnomad4__an_mid,log1p,0.7373,,True,,251.0,False,False,True
+gnomad4__nhomalt_mid,population,3,gnomad4__nhomalt_mid,log1p,0.7373,,True,,252.0,False,False,True
+gnomad4__ac_nfe,population,3,gnomad4__ac_nfe,log1p,0.7373,,True,,253.0,False,False,True
+gnomad4__an_nfe,population,3,gnomad4__an_nfe,log1p,0.7373,,True,,254.0,False,False,True
+gnomad4__nhomalt_nfe,population,3,gnomad4__nhomalt_nfe,log1p,0.7373,,True,,255.0,False,False,True
+gnomad4__ac_sas,population,3,gnomad4__ac_sas,log1p,0.7373,,True,,256.0,False,False,True
+gnomad4__an_sas,population,3,gnomad4__an_sas,log1p,0.7373,,True,,257.0,False,False,True
+gnomad4__nhomalt_sas,population,3,gnomad4__nhomalt_sas,log1p,0.7373,,True,,258.0,False,False,True
+gnomad4__ac_rem,population,3,gnomad4__ac_rem,log1p,0.7373,,True,,259.0,False,False,True
+gnomad4__an_rem,population,3,gnomad4__an_rem,log1p,0.7373,,True,,260.0,False,False,True
+gnomad4__nhomalt_rem,population,3,gnomad4__nhomalt_rem,log1p,0.7373,,True,,261.0,False,False,True
+allofus250k__gvs_all_ac,population,3,allofus250k__gvs_all_ac,log1p,0.6484,,True,,262.0,False,False,True
+allofus250k__gvs_all_an,population,3,allofus250k__gvs_all_an,log1p,0.6484,,True,,263.0,False,False,True
+allofus250k__gvs_max_ac,population,3,allofus250k__gvs_max_ac,log1p,0.6484,,True,,264.0,False,False,True
+allofus250k__gvs_max_an,population,3,allofus250k__gvs_max_an,log1p,0.6484,,True,,265.0,False,False,True
+allofus250k__gvs_afr_ac,population,3,allofus250k__gvs_afr_ac,log1p,0.6484,,True,,266.0,False,False,True
+allofus250k__gvs_afr_an,population,3,allofus250k__gvs_afr_an,log1p,0.6484,,True,,267.0,False,False,True
+allofus250k__gvs_amr_ac,population,3,allofus250k__gvs_amr_ac,log1p,0.6484,,True,,268.0,False,False,True
+allofus250k__gvs_amr_an,population,3,allofus250k__gvs_amr_an,log1p,0.6484,,True,,269.0,False,False,True
+allofus250k__gvs_eas_ac,population,3,allofus250k__gvs_eas_ac,log1p,0.6484,,True,,270.0,False,False,True
+allofus250k__gvs_eas_an,population,3,allofus250k__gvs_eas_an,log1p,0.6484,,True,,271.0,False,False,True
+allofus250k__gvs_eur_ac,population,3,allofus250k__gvs_eur_ac,log1p,0.6484,,True,,272.0,False,False,True
+allofus250k__gvs_eur_an,population,3,allofus250k__gvs_eur_an,log1p,0.6484,,True,,273.0,False,False,True
+allofus250k__gvs_mid_ac,population,3,allofus250k__gvs_mid_ac,log1p,0.6484,,True,,274.0,False,False,True
+allofus250k__gvs_mid_an,population,3,allofus250k__gvs_mid_an,log1p,0.6484,,True,,275.0,False,False,True
+allofus250k__gvs_oth_ac,population,3,allofus250k__gvs_oth_ac,log1p,0.6484,,True,,276.0,False,False,True
+allofus250k__gvs_oth_an,population,3,allofus250k__gvs_oth_an,log1p,0.6484,,True,,277.0,False,False,True
+allofus250k__gvs_sas_ac,population,3,allofus250k__gvs_sas_ac,log1p,0.6484,,True,,278.0,False,False,True
+allofus250k__gvs_sas_an,population,3,allofus250k__gvs_sas_an,log1p,0.6484,,True,,279.0,False,False,True
+regeneron__ALL_AC,population,3,regeneron__ALL_AC,log1p,0.7149,,True,,280.0,False,False,True
+regeneron__ALL_AN,population,3,regeneron__ALL_AN,log1p,0.7149,,True,,281.0,False,False,True
+alfa__total_alt,population,3,alfa__total_alt,log1p,0.5435,,True,,282.0,False,False,True
+alfa_european__european_alt,population,3,alfa_european__european_alt,log1p,0.3352,,True,,283.0,False,False,True
+alfa_latin_american__latin1_alt,population,3,alfa_latin_american__latin1_alt,log1p,0.5141,,True,,284.0,False,False,True
+alfa_latin_american__latin2_alt,population,3,alfa_latin_american__latin2_alt,log1p,0.5141,,True,,285.0,False,False,True
+alfa_other__other_alt,population,3,alfa_other__other_alt,log1p,0.3292,,True,,286.0,False,False,True
+uk10k_cohort__uk10k_ac,population,3,uk10k_cohort__uk10k_ac,log1p,0.1428,,True,,287.0,False,False,True
+uk10k_cohort__uk10k_twins_ac,population,3,uk10k_cohort__uk10k_twins_ac,log1p,0.1428,,True,,288.0,False,False,True
+uk10k_cohort__uk10k_alspac_ac,population,3,uk10k_cohort__uk10k_alspac_ac,log1p,0.1428,,True,,289.0,False,False,True
+thousandgenomes_ad_mixed_american__clm_af,population,3,thousandgenomes_ad_mixed_american__clm_af,log10(x+1e-6),0.2782,,True,,290.0,False,False,True
+thousandgenomes_ad_mixed_american__mxl_af,population,3,thousandgenomes_ad_mixed_american__mxl_af,log10(x+1e-6),0.2782,,True,,291.0,False,False,True
+thousandgenomes_ad_mixed_american__pel_af,population,3,thousandgenomes_ad_mixed_american__pel_af,log10(x+1e-6),0.2782,,True,,292.0,False,False,True
+thousandgenomes_ad_mixed_american__pur_af,population,3,thousandgenomes_ad_mixed_american__pur_af,log10(x+1e-6),0.2782,,True,,293.0,False,False,True
+thousandgenomes_african__asw_af,population,3,thousandgenomes_african__asw_af,log10(x+1e-6),0.2782,,True,,294.0,False,False,True
+thousandgenomes_african__acb_af,population,3,thousandgenomes_african__acb_af,log10(x+1e-6),0.2782,,True,,295.0,False,False,True
+thousandgenomes_african__esn_af,population,3,thousandgenomes_african__esn_af,log10(x+1e-6),0.2782,,True,,296.0,False,False,True
+thousandgenomes_african__gwd_af,population,3,thousandgenomes_african__gwd_af,log10(x+1e-6),0.2782,,True,,297.0,False,False,True
+thousandgenomes_african__lwk_af,population,3,thousandgenomes_african__lwk_af,log10(x+1e-6),0.2782,,True,,298.0,False,False,True
+thousandgenomes_african__msl_af,population,3,thousandgenomes_african__msl_af,log10(x+1e-6),0.2782,,True,,299.0,False,False,True
+thousandgenomes_african__yri_af,population,3,thousandgenomes_african__yri_af,log10(x+1e-6),0.2782,,True,,300.0,False,False,True
+thousandgenomes_east_asian__cdx_af,population,3,thousandgenomes_east_asian__cdx_af,log10(x+1e-6),0.2782,,True,,301.0,False,False,False
+thousandgenomes_east_asian__chb_af,population,3,thousandgenomes_east_asian__chb_af,log10(x+1e-6),0.2782,,True,,302.0,False,False,False
+thousandgenomes_east_asian__jpt_af,population,3,thousandgenomes_east_asian__jpt_af,log10(x+1e-6),0.2782,,True,,303.0,False,False,False
+thousandgenomes_east_asian__khv_af,population,3,thousandgenomes_east_asian__khv_af,log10(x+1e-6),0.2782,,True,,304.0,False,False,False
+thousandgenomes_east_asian__chs_af,population,3,thousandgenomes_east_asian__chs_af,log10(x+1e-6),0.2782,,True,,305.0,False,False,False
+thousandgenomes_european__gbr_af,population,3,thousandgenomes_european__gbr_af,log10(x+1e-6),0.2782,,True,,306.0,False,False,False
+thousandgenomes_european__ibs_af,population,3,thousandgenomes_european__ibs_af,log10(x+1e-6),0.2782,,True,,307.0,False,False,False
+thousandgenomes_european__fin_af,population,3,thousandgenomes_european__fin_af,log10(x+1e-6),0.2782,,True,,308.0,False,False,False
+thousandgenomes_european__tsi_af,population,3,thousandgenomes_european__tsi_af,log10(x+1e-6),0.2782,,True,,309.0,False,False,False
+thousandgenomes_european__ceu_af,population,3,thousandgenomes_european__ceu_af,log10(x+1e-6),0.2782,,True,,310.0,False,False,False
+thousandgenomes_south_asian__beb_af,population,3,thousandgenomes_south_asian__beb_af,log10(x+1e-6),0.2782,,True,,311.0,False,False,False
+thousandgenomes_south_asian__gih_af,population,3,thousandgenomes_south_asian__gih_af,log10(x+1e-6),0.2782,,True,,312.0,False,False,False
+thousandgenomes_south_asian__itu_af,population,3,thousandgenomes_south_asian__itu_af,log10(x+1e-6),0.2782,,True,,313.0,False,False,False
+thousandgenomes_south_asian__pjl_af,population,3,thousandgenomes_south_asian__pjl_af,log10(x+1e-6),0.2782,,True,,314.0,False,False,False
+thousandgenomes_south_asian__stu_af,population,3,thousandgenomes_south_asian__stu_af,log10(x+1e-6),0.2782,,True,,315.0,False,False,False
+allofus_max_subpop_afr,population,3,allofus250k__gvs_max_subpop,one-hot,0.6484,33685.0,True,population with the highest All of Us frequency,316.0,False,False,False
+allofus_max_subpop_amr,population,3,allofus250k__gvs_max_subpop,one-hot,0.6484,16945.0,True,population with the highest All of Us frequency,317.0,False,False,False
+allofus_max_subpop_eas,population,3,allofus250k__gvs_max_subpop,one-hot,0.6484,17013.0,True,population with the highest All of Us frequency,318.0,False,False,False
+allofus_max_subpop_eur,population,3,allofus250k__gvs_max_subpop,one-hot,0.6484,31446.0,True,population with the highest All of Us frequency,319.0,False,False,False
+allofus_max_subpop_mid,population,3,allofus250k__gvs_max_subpop,one-hot,0.6484,6281.0,True,population with the highest All of Us frequency,320.0,False,False,False
+allofus_max_subpop_oth,population,3,allofus250k__gvs_max_subpop,one-hot,0.6484,11106.0,True,population with the highest All of Us frequency,321.0,False,False,False
+allofus_max_subpop_sas,population,3,allofus250k__gvs_max_subpop,one-hot,0.6484,12557.0,True,population with the highest All of Us frequency,322.0,False,False,False
+sub_blosum62,substitution,1,sub_blosum62,none,1.0,,True,Step 13 substitution feature,35.0,True,True,True
+sub_grantham,substitution,1,sub_grantham,none,1.0,,True,Step 13 substitution feature,36.0,True,True,True
+sub_hyd_wt,substitution,1,sub_hyd_wt,none,1.0,,True,Step 13 substitution feature,37.0,True,True,True
+sub_hyd_mut,substitution,1,sub_hyd_mut,none,1.0,,True,Step 13 substitution feature,38.0,True,True,True
+sub_d_hyd,substitution,1,sub_d_hyd,none,1.0,,True,Step 13 substitution feature,39.0,True,True,True
+sub_vol_wt,substitution,1,sub_vol_wt,none,1.0,,True,Step 13 substitution feature,40.0,True,True,True
+sub_vol_mut,substitution,1,sub_vol_mut,none,1.0,,True,Step 13 substitution feature,41.0,True,True,True
+sub_d_vol,substitution,1,sub_d_vol,none,1.0,,True,Step 13 substitution feature,42.0,True,True,True
+sub_charge_wt,substitution,1,sub_charge_wt,none,1.0,,True,Step 13 substitution feature,43.0,True,True,True
+sub_charge_mut,substitution,1,sub_charge_mut,none,1.0,,True,Step 13 substitution feature,44.0,True,True,True
+sub_pol_wt,substitution,1,sub_pol_wt,none,1.0,,True,Step 13 substitution feature,45.0,True,True,True
+sub_pol_mut,substitution,1,sub_pol_mut,none,1.0,,True,Step 13 substitution feature,46.0,True,True,True
+sub_d_pol,substitution,1,sub_d_pol,none,1.0,,True,Step 13 substitution feature,47.0,True,True,True
+sub_mut_pro,substitution,1,sub_mut_pro,none,1.0,8441.0,True,Step 13 substitution feature,48.0,True,True,True
+sub_wt_gly,substitution,1,sub_wt_gly,none,1.0,19502.0,True,Step 13 substitution feature,49.0,True,True,True
+sub_wt_pro,substitution,1,sub_wt_pro,none,1.0,13243.0,True,Step 13 substitution feature,50.0,True,True,True
+sub_wt_cys,substitution,1,sub_wt_cys,none,1.0,5656.0,True,Step 13 substitution feature,51.0,True,True,True
+sub_mut_cys,substitution,1,sub_mut_cys,none,1.0,8571.0,True,Step 13 substitution feature,52.0,True,True,True
+sub_transition,substitution,1,sub_transition,none,1.0,135341.0,True,Step 13 substitution feature,53.0,True,True,True
+codon_pos_1,substitution,1,base__cchange,one-hot,1.0,90825.0,True,,54.0,True,True,True
+codon_pos_2,substitution,1,base__cchange,one-hot,1.0,94159.0,True,,55.0,True,True,True
+codon_pos_3,substitution,1,base__cchange,one-hot,1.0,14027.0,True,,56.0,True,True,True
+wt_Ala,substitution,2,base__achange,one-hot,1.0,17276.0,True,,146.0,False,True,True
+wt_Arg,substitution,2,base__achange,one-hot,1.0,30298.0,True,,147.0,False,True,True
+wt_Asn,substitution,2,base__achange,one-hot,1.0,7305.0,True,,148.0,False,True,True
+wt_Asp,substitution,2,base__achange,one-hot,1.0,8806.0,True,,149.0,False,True,True
+wt_Cys,substitution,2,base__achange,one-hot,1.0,5656.0,True,,150.0,False,True,True
+wt_Gln,substitution,2,base__achange,one-hot,1.0,5047.0,True,,151.0,False,True,True
+wt_Glu,substitution,2,base__achange,one-hot,1.0,8748.0,True,,152.0,False,True,True
+wt_Gly,substitution,2,base__achange,one-hot,1.0,19502.0,True,,153.0,False,True,True
+wt_His,substitution,2,base__achange,one-hot,1.0,4968.0,True,,154.0,False,True,True
+wt_Ile,substitution,2,base__achange,one-hot,1.0,9674.0,True,,155.0,False,True,True
+wt_Leu,substitution,2,base__achange,one-hot,1.0,9136.0,True,,156.0,False,True,True
+wt_Lys,substitution,2,base__achange,one-hot,1.0,5410.0,True,,157.0,False,True,True
+wt_Met,substitution,2,base__achange,one-hot,1.0,6380.0,True,,158.0,False,True,True
+wt_Phe,substitution,2,base__achange,one-hot,1.0,3465.0,True,,159.0,False,True,True
+wt_Pro,substitution,2,base__achange,one-hot,1.0,13243.0,True,,160.0,False,True,True
+wt_Ser,substitution,2,base__achange,one-hot,1.0,12498.0,True,,161.0,False,True,True
+wt_Thr,substitution,2,base__achange,one-hot,1.0,11692.0,True,,162.0,False,True,True
+wt_Trp,substitution,2,base__achange,one-hot,1.0,1756.0,True,,163.0,False,True,True
+wt_Tyr,substitution,2,base__achange,one-hot,1.0,3714.0,True,,164.0,False,True,True
+wt_Val,substitution,2,base__achange,one-hot,1.0,14437.0,True,,165.0,False,True,True
+mut_Ala,substitution,2,base__achange,one-hot,1.0,9092.0,True,,166.0,False,True,True
+mut_Arg,substitution,2,base__achange,one-hot,1.0,17115.0,True,,167.0,False,True,True
+mut_Asn,substitution,2,base__achange,one-hot,1.0,7540.0,True,,168.0,False,True,True
+mut_Asp,substitution,2,base__achange,one-hot,1.0,6905.0,True,,169.0,False,True,True
+mut_Cys,substitution,2,base__achange,one-hot,1.0,8571.0,True,,170.0,False,True,True
+mut_Gln,substitution,2,base__achange,one-hot,1.0,11887.0,True,,171.0,False,True,True
+mut_Glu,substitution,2,base__achange,one-hot,1.0,6984.0,True,,172.0,False,True,True
+mut_Gly,substitution,2,base__achange,one-hot,1.0,8104.0,True,,173.0,False,True,True
+mut_His,substitution,2,base__achange,one-hot,1.0,10399.0,True,,174.0,False,True,True
+mut_Ile,substitution,2,base__achange,one-hot,1.0,10881.0,True,,175.0,False,True,True
+mut_Leu,substitution,2,base__achange,one-hot,1.0,14002.0,True,,176.0,False,True,True
+mut_Lys,substitution,2,base__achange,one-hot,1.0,7757.0,True,,177.0,False,True,True
+mut_Met,substitution,2,base__achange,one-hot,1.0,7736.0,True,,178.0,False,True,True
+mut_Phe,substitution,2,base__achange,one-hot,1.0,4809.0,True,,179.0,False,True,True
+mut_Pro,substitution,2,base__achange,one-hot,1.0,8441.0,True,,180.0,False,True,True
+mut_Ser,substitution,2,base__achange,one-hot,1.0,18532.0,True,,181.0,False,True,True
+mut_Thr,substitution,2,base__achange,one-hot,1.0,13793.0,True,,182.0,False,True,True
+mut_Trp,substitution,2,base__achange,one-hot,1.0,4353.0,True,,183.0,False,True,True
+mut_Tyr,substitution,2,base__achange,one-hot,1.0,4367.0,True,,184.0,False,True,True
+mut_Val,substitution,2,base__achange,one-hot,1.0,17743.0,True,,185.0,False,True,True
+ref_A,substitution,2,base__ref_base,one-hot,1.0,32855.0,True,,186.0,False,True,True
+ref_C,substitution,2,base__ref_base,one-hot,1.0,67369.0,True,,187.0,False,True,True
+ref_G,substitution,2,base__ref_base,one-hot,1.0,66546.0,True,,188.0,False,True,True
+ref_T,substitution,2,base__ref_base,one-hot,1.0,32241.0,True,,189.0,False,True,True
+alt_A,substitution,2,base__alt_base,one-hot,1.0,59171.0,True,,190.0,False,True,True
+alt_C,substitution,2,base__alt_base,one-hot,1.0,39976.0,True,,191.0,False,True,True
+alt_G,substitution,2,base__alt_base,one-hot,1.0,40028.0,True,,192.0,False,True,True
+alt_T,substitution,2,base__alt_base,one-hot,1.0,59836.0,True,,193.0,False,True,True
+in_domain_swissprot,protein_annotation,1,swissprot_domains__domain,present,1.0,62810.0,True,,57.0,True,True,True
+in_domain_uniprot,protein_annotation,1,uniprot_domain__domain,present,1.0,65982.0,True,,58.0,True,True,True
+in_domain_interpro,protein_annotation,1,interpro__domain,present,1.0,3607.0,True,,59.0,True,True,True
+transmembrane,protein_annotation,1,swissprot_domains__transmem,present,1.0,9212.0,True,,60.0,True,True,True
+intramembrane,protein_annotation,1,swissprot_domains__intramem,present,1.0,644.0,True,,61.0,True,True,True
+in_repeat,protein_annotation,1,swissprot_domains__repeat,present,1.0,9497.0,True,,62.0,True,True,True
+in_motif,protein_annotation,1,swissprot_domains__motif,present,1.0,628.0,True,,63.0,True,True,True
+in_peptide,protein_annotation,1,swissprot_domains__peptide,present,1.0,160.0,True,,64.0,True,True,True
+binding_any,protein_annotation,1,swissprot_binding__uniprotkb,present,1.0,6128.0,True,,65.0,True,True,True
+active_site,protein_annotation,1,swissprot_binding__act,present,1.0,166.0,True,,66.0,True,True,True
+calcium_binding,protein_annotation,1,swissprot_binding__ca,present,1.0,142.0,True,,67.0,True,True,True
+dna_binding,protein_annotation,1,swissprot_binding__dna,present,1.0,1962.0,True,,68.0,True,True,True
+metal_binding,protein_annotation,1,swissprot_binding__metal,present,1.0,412.0,True,,69.0,True,True,True
+nucleotide_binding,protein_annotation,1,swissprot_binding__np,present,1.0,1034.0,True,,70.0,True,True,True
+zinc_finger,protein_annotation,1,swissprot_binding__zn,present,1.0,2324.0,True,,71.0,True,True,True
+crosslink,protein_annotation,1,swissprot_ptm__crosslnk,present,1.0,67.0,True,,72.0,True,True,True
+disulfide_bond,protein_annotation,1,swissprot_ptm__disulfid,present,1.0,2465.0,True,,73.0,True,True,True
+glycosylation,protein_annotation,1,swissprot_ptm__carbohyd,present,1.0,253.0,True,,74.0,True,True,True
+lipidation,protein_annotation,1,swissprot_ptm__lipid,present,1.0,14.0,False,dropped: too rare or constant,,False,False,False
+propeptide,protein_annotation,1,swissprot_ptm__propep,present,1.0,506.0,True,,75.0,True,True,True
+signal_peptide,protein_annotation,1,swissprot_ptm__signal,present,1.0,1727.0,True,,76.0,True,True,True
+transit_peptide,protein_annotation,1,swissprot_ptm__transit,present,1.0,503.0,True,,77.0,True,True,True
+topo_extracellular,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,14110.0,True,,78.0,True,True,True
+topo_cytoplasmic,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,13551.0,True,,79.0,True,True,True
+topo_lumenal,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,2139.0,True,,80.0,True,True,True
+topo_mitochondrial_intermembrane,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,256.0,True,,81.0,True,True,True
+topo_mitochondrial_matrix,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,238.0,True,,82.0,True,True,True
+topo_cytoplasmic_extracellular,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,202.0,True,,83.0,True,True,True
+topo_lumenal_melanosome,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,159.0,True,,84.0,True,True,True
+topo_perinuclear_space,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,77.0,True,,85.0,True,True,True
+topo_nuclear,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,56.0,True,,86.0,True,True,True
+topo_intragranular,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,25.0,False,dropped: too rare or constant,,False,False,False
+topo_exoplasmic_loop,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,11.0,False,dropped: too rare or constant,,False,False,False
+topo_vacuolar,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,11.0,False,dropped: too rare or constant,,False,False,False
+topo_vesicular,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,10.0,False,dropped: too rare or constant,,False,False,False
+topo_lumenal_vesicle,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,7.0,False,dropped: too rare or constant,,False,False,False
+topo_peroxisomal_matrix,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,6.0,False,dropped: too rare or constant,,False,False,False
+topo_peroxisomal,protein_annotation,1,swissprot_domains__topo,one-hot,1.0,3.0,False,dropped: too rare or constant,,False,False,False
+domain_protein_kinase,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,2437.0,True,,194.0,False,True,True
+domain_ion_transport,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,2370.0,True,,195.0,False,True,True
+domain_ig_like,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,1785.0,True,,196.0,False,True,True
+domain_fibronectin_type_iii,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,1141.0,True,,197.0,False,True,True
+domain_egf_like,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,1109.0,True,,198.0,False,True,True
+domain_if_rod,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,803.0,True,,199.0,False,True,True
+domain_c2h2_type,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,765.0,True,,200.0,False,True,True
+domain_peptidase_s1,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,763.0,True,,201.0,False,False,True
+domain_g_protein_coupled_receptors_family_1_profile,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,728.0,True,,202.0,False,False,True
+domain_brct,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,659.0,True,,203.0,False,False,True
+domain_myosin_motor,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,584.0,True,,204.0,False,False,True
+domain_sulfatase_n_terminal,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,580.0,True,,205.0,False,False,True
+domain_vwfa,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,473.0,True,,206.0,False,False,True
+domain_helicase_atp_binding,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,449.0,True,,207.0,False,False,True
+domain_biopterin_dependent_aromatic_amino_acid_hydroxylase_family_profile,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,441.0,True,,208.0,False,False,True
+domain_nr_lbd,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,435.0,True,,209.0,False,False,True
+domain_abc_transporter,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,434.0,True,,210.0,False,False,True
+domain_helicase_c_terminal,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,432.0,True,,211.0,False,False,True
+domain_abc_transmembrane_type_1,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,426.0,True,,212.0,False,False,True
+domain_hexokinase,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,405.0,True,,213.0,False,False,True
+domain_p53_dna_binding,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,400.0,True,,214.0,False,False,True
+domain_cadherin,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,384.0,True,,215.0,False,False,True
+domain_krab,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,362.0,True,,216.0,False,False,True
+domain_ionotropic_glutamate_receptor_c_terminal,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,335.0,True,,217.0,False,False,True
+domain_abc_transporter_2,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,327.0,True,,218.0,False,False,True
+domain_ig_like_v_type,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,324.0,True,,219.0,False,False,True
+domain_ph,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,317.0,True,,220.0,False,False,True
+domain_sushi,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,305.0,True,,221.0,False,False,True
+domain_phd_type,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,304.0,True,,222.0,False,False,True
+domain_ig_like_c2_type_1,protein_annotation,2,swissprot_domains__domain,"multi-hot (30 most frequent Swiss-Prot domain names; frequency only, no label)",1.0,300.0,True,,223.0,False,False,True
+ccre_dels,regulatory_context,1,ccre_screen___group,one-hot,1.0,19477.0,True,,87.0,True,True,True
+ccre_pels,regulatory_context,1,ccre_screen___group,one-hot,1.0,8976.0,True,,88.0,True,True,True
+ccre_pls,regulatory_context,1,ccre_screen___group,one-hot,1.0,3129.0,True,,89.0,True,True,True
+ccre_dnase_h3k4me3,regulatory_context,1,ccre_screen___group,one-hot,1.0,934.0,True,,90.0,True,True,True
+ccre_ctcf_only,regulatory_context,1,ccre_screen___group,one-hot,1.0,770.0,True,,91.0,True,True,True
+regbuild_promoter,regulatory_context,1,ensembl_regulatory_build__region,one-hot,1.0,17585.0,True,,92.0,True,True,True
+regbuild_promoter_flanking_region,regulatory_context,1,ensembl_regulatory_build__region,one-hot,1.0,15024.0,True,,93.0,True,True,True
+regbuild_ctcf_binding_site,regulatory_context,1,ensembl_regulatory_build__region,one-hot,1.0,10711.0,True,,94.0,True,True,True
+regbuild_enhancer,regulatory_context,1,ensembl_regulatory_build__region,one-hot,1.0,4343.0,True,,95.0,True,True,True
+regbuild_open_chromatin_region,regulatory_context,1,ensembl_regulatory_build__region,one-hot,1.0,2950.0,True,,96.0,True,True,True
+regbuild_tf_binding_site,regulatory_context,1,ensembl_regulatory_build__region,one-hot,1.0,1163.0,True,,97.0,True,True,True
+genehancer_enhancer,regulatory_context,1,genehancer__feature_name,one-hot,1.0,30759.0,True,,98.0,True,True,True
+genehancer_promoter_enhancer,regulatory_context,1,genehancer__feature_name,one-hot,1.0,18822.0,True,,99.0,True,True,True
+genehancer_promoter,regulatory_context,1,genehancer__feature_name,one-hot,1.0,100.0,True,,100.0,True,True,True
+repeat_simple_repeat,regulatory_context,2,repeat__repeatclass,one-hot,1.0,1822.0,True,,224.0,False,False,True
+repeat_low_complexity,regulatory_context,2,repeat__repeatclass,one-hot,1.0,313.0,True,,225.0,False,False,True
+repeat_line,regulatory_context,2,repeat__repeatclass,one-hot,1.0,194.0,True,,226.0,False,False,True
+repeat_sine,regulatory_context,2,repeat__repeatclass,one-hot,1.0,61.0,True,,227.0,False,False,True
+repeat_ltr,regulatory_context,2,repeat__repeatclass,one-hot,1.0,44.0,False,dropped: too rare or constant,,False,False,False
+repeat_simple_repeat_simple_repeat,regulatory_context,2,repeat__repeatclass,one-hot,1.0,4.0,False,dropped: too rare or constant,,False,False,False
+repeat_simple_repeat_low_complexity,regulatory_context,2,repeat__repeatclass,one-hot,1.0,1.0,False,dropped: too rare or constant,,False,False,False
+repeat_satellite,regulatory_context,2,repeat__repeatclass,one-hot,1.0,1.0,False,dropped: too rare or constant,,False,False,False
+ccre_bound,regulatory_context,1,ccre_screen__bound,present,1.0,17942.0,True,,101.0,False,True,True
+gtex_eqtl,regulatory_context,2,gtex__gtex_gene,present (variant is a GTEx eQTL),1.0,5828.0,True,,228.0,False,False,True
+chrX,regulatory_context,2,base__chrom,X-linked,1.0,13965.0,True,,229.0,False,False,True
+exon_number,regulatory_context,2,base__exonno,log1p,1.0,,True,,230.0,False,False,True
+aa_position,regulatory_context,2,base__achange,log10,1.0,,True,,231.0,False,False,True

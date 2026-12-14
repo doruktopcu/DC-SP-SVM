@@ -1,0 +1,43 @@
+data,class,so,n
+all labelled,pos,MIS,60121
+all labelled,pos,MLO,1633
+all labelled,pos,SPL,241
+all labelled,pos,STG,215
+all labelled,pos,INT,78
+all labelled,pos,none,12
+all labelled,pos,UT5,6
+all labelled,pos,STL,6
+all labelled,pos,2KU,5
+all labelled,pos,UT3,1
+all labelled,pos,SYN,1
+all labelled,pos,UNK,1
+all labelled,neg,MIS,138950
+all labelled,neg,SYN,3665
+all labelled,neg,INT,3159
+all labelled,neg,none,782
+all labelled,neg,UT3,257
+all labelled,neg,UT5,188
+all labelled,neg,2KU,109
+all labelled,neg,MLO,74
+all labelled,neg,UNK,54
+all labelled,neg,2KD,32
+all labelled,neg,STR,11
+all labelled,neg,NMD,11
+all labelled,neg,SPL,6
+all labelled,neg,STG,2
+all labelled,neg,STL,1
+subsample,pos,MIS,4819
+subsample,pos,MLO,140
+subsample,pos,STG,20
+subsample,pos,INT,11
+subsample,pos,SPL,9
+subsample,pos,STL,1
+subsample,neg,MIS,4744
+subsample,neg,SYN,116
+subsample,neg,INT,113
+subsample,neg,UT5,12
+subsample,neg,2KU,7
+subsample,neg,UT3,4
+subsample,neg,2KD,2
+subsample,neg,STR,1
+subsample,neg,UNK,1

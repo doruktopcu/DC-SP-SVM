@@ -1,0 +1,3 @@
+model,model_digest,api,endpoint,think,max_tokens,setting,n,unparsed,said_pathogenic,sensitivity,specificity,balanced_accuracy,spsvm_same_variants,seconds_per_prompt,date,git_commit,python,sklearn,numpy,pandas
+qwen3.5:9b,d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911,ollama,http://localhost:11434,False,16,evidence,200,0,149,0.99,0.5,0.745,0.94,3.683254145500541,2026-11-22 18:36,51f1bd1+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+qwen3.5:9b,d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911,ollama,http://localhost:11434,False,16,identity,200,0,85,0.68,0.83,0.755,0.94,0.6840325630037114,2026-11-22 18:36,51f1bd1+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3

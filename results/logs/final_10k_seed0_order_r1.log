@@ -1,0 +1,5 @@
+10k_seed0 order repeat 1 fold 0 random CPA greedy PAC
+10k_seed0 order repeat 1 fold 1 random PAC greedy PAC
+10k_seed0 order repeat 1 fold 2 random CPA greedy PAC
+10k_seed0 order repeat 1 fold 3 random PCA greedy PAC
+10k_seed0 order repeat 1 fold 4 random CAP greedy PAC

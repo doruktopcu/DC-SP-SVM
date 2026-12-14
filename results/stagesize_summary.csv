@@ -1,0 +1,6 @@
+variant,balanced_accuracy_mean,balanced_accuracy_std,macro_f1_mean,macro_f1_std,mcc_mean,mcc_std,roc_auc_mean,roc_auc_std,coord_correlation_mean,coord_correlation_std,diff_balanced_accuracy_vs_ref,p_holm_balanced_accuracy_vs_ref,diff_roc_auc_vs_ref,p_holm_roc_auc_vs_ref,reference
+1_stage_all_29,0.94385,0.004129,0.943363,0.004145,0.886951,0.008262,0.985586,0.002455,0.895042,0.016308,0.003162,0.008057,0.002022,0.000305,SP-SVM logistic final
+2_stages_CA_P,0.941864,0.004356,0.941397,0.004371,0.883031,0.008696,0.984314,0.002403,0.917885,0.006335,0.001176,0.095979,0.00075,0.000305,SP-SVM logistic final
+2_stages_C_AP,0.945081,0.003857,0.944625,0.003941,0.889485,0.007815,0.985726,0.00276,0.88772,0.016906,0.004393,0.00061,0.002161,0.000305,SP-SVM logistic final
+3_stages_C_A_P,0.940688,0.003424,0.940236,0.003444,0.880695,0.006838,0.983564,0.002505,0.923354,0.006113,0.0,1.0,0.0,1.0,SP-SVM logistic final
+6_stages_halves,0.938009,0.002638,0.937602,0.002829,0.875437,0.005543,0.982764,0.002487,0.944949,0.003135,-0.002679,0.008057,-0.0008,0.000305,SP-SVM logistic final

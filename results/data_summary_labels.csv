@@ -1,0 +1,58 @@
+Germline classification,Germline review status,n
+Benign,"criteria provided, multiple submitters, no conflicts",13169
+Benign,"criteria provided, single submitter",11246
+Benign,reviewed by expert panel,897
+Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",16912
+Benign/Likely benign,"criteria provided, single submitter",3
+Benign/Likely benign,reviewed by expert panel,1
+Benign/Likely benign; association,"criteria provided, multiple submitters, no conflicts",2
+Benign/Likely benign; drug response,"criteria provided, multiple submitters, no conflicts",3
+Benign/Likely benign; drug response; other,"criteria provided, multiple submitters, no conflicts",1
+Benign/Likely benign; other,"criteria provided, multiple submitters, no conflicts",11
+Benign/Likely benign; other; risk factor,"criteria provided, multiple submitters, no conflicts",1
+Benign; association,"criteria provided, multiple submitters, no conflicts",1
+Benign; drug response,"criteria provided, multiple submitters, no conflicts",1
+Benign; other,"criteria provided, multiple submitters, no conflicts",8
+Likely benign,"criteria provided, multiple submitters, no conflicts",11402
+Likely benign,"criteria provided, single submitter",92991
+Likely benign,reviewed by expert panel,642
+Likely benign; association,"criteria provided, multiple submitters, no conflicts",1
+Likely benign; drug response; other,"criteria provided, multiple submitters, no conflicts",2
+Likely benign; other,"criteria provided, multiple submitters, no conflicts",7
+Likely pathogenic,"criteria provided, multiple submitters, no conflicts",4727
+Likely pathogenic,"criteria provided, single submitter",26353
+Likely pathogenic,no assertion criteria provided,4
+Likely pathogenic,reviewed by expert panel,1863
+"Likely pathogenic, low penetrance","criteria provided, single submitter",42
+"Likely pathogenic/Likely pathogenic, low penetrance","criteria provided, multiple submitters, no conflicts",1
+Likely pathogenic/Likely risk allele,"criteria provided, multiple submitters, no conflicts",13
+"Likely pathogenic/Pathogenic, low penetrance","criteria provided, multiple submitters, no conflicts",1
+Likely pathogenic; association,"criteria provided, multiple submitters, no conflicts",1
+Likely pathogenic; drug response,reviewed by expert panel,9
+Likely risk allele,"criteria provided, single submitter",19
+Pathogenic,"criteria provided, multiple submitters, no conflicts",4578
+Pathogenic,"criteria provided, single submitter",9821
+Pathogenic,no assertion criteria provided,20
+Pathogenic,practice guideline,8
+Pathogenic,reviewed by expert panel,1618
+"Pathogenic, low penetrance","criteria provided, single submitter",4
+Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",13171
+Pathogenic/Likely pathogenic,"criteria provided, single submitter",6
+Pathogenic/Likely pathogenic,no assertion criteria provided,4
+Pathogenic/Likely pathogenic,reviewed by expert panel,3
+"Pathogenic/Likely pathogenic, low penetrance","criteria provided, multiple submitters, no conflicts",2
+Pathogenic/Likely pathogenic/Established risk allele,"criteria provided, multiple submitters, no conflicts",1
+"Pathogenic/Likely pathogenic/Likely pathogenic, low penetrance","criteria provided, multiple submitters, no conflicts",1
+Pathogenic/Likely pathogenic/Likely risk allele,"criteria provided, multiple submitters, no conflicts",4
+"Pathogenic/Likely pathogenic/Pathogenic, low penetrance","criteria provided, multiple submitters, no conflicts",5
+Pathogenic/Likely pathogenic; association,"criteria provided, multiple submitters, no conflicts",1
+Pathogenic/Likely pathogenic; drug response,reviewed by expert panel,2
+Pathogenic/Likely pathogenic; other,"criteria provided, multiple submitters, no conflicts",4
+Pathogenic/Likely pathogenic; risk factor,"criteria provided, multiple submitters, no conflicts",5
+Pathogenic/Likely risk allele,"criteria provided, multiple submitters, no conflicts",3
+"Pathogenic/Pathogenic, low penetrance; other","criteria provided, multiple submitters, no conflicts",1
+"Pathogenic/Pathogenic, low penetrance; risk factor","criteria provided, multiple submitters, no conflicts",1
+Pathogenic; drug response,reviewed by expert panel,37
+Pathogenic; other,"criteria provided, multiple submitters, no conflicts",1
+Pathogenic; other,no assertion criteria provided,4
+Pathogenic; risk factor,no assertion criteria provided,1

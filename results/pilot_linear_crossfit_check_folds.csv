@@ -1,0 +1,21 @@
+method,split,balanced_accuracy,git_commit,python,sklearn,numpy,pandas
+"linear stages, orthogonal 2nd axis, cross-fitting off",0,0.6688329646017699,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting on",0,0.5809892541087232,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting off",1,0.7178215865992414,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting on",1,0.6114096080910241,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting off",2,0.6911543931731985,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting on",2,0.59375,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting off",3,0.6775640012642226,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting on",3,0.637563211125158,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting off",4,0.6663835335018964,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting on",4,0.5536504424778761,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting off",5,0.6865715865992414,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting on",5,0.5995772756005057,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting off",6,0.675272597977244,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting on",6,0.6259284134007586,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting off",7,0.686492572692794,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting on",7,0.6062737041719343,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting off",8,0.7023151074589127,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting on",8,0.6555783817951959,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting off",9,0.6732774968394437,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+"linear stages, orthogonal 2nd axis, cross-fitting on",9,0.5885745891276866,d8de3d4+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3

@@ -1,0 +1,45 @@
+\begin{longtable}{@{}llrrrr@{}}
+\caption{The 29 model features. Missing shares (\%) and medians (of the transformed value, missing excluded) in the main subsample; P: pathogenic or likely pathogenic, B: benign or likely benign. ``Tr.'': transform before modelling.}\label{tab:features}\\
+\toprule
+OpenCRAVAT column & Tr. & Miss.\ P & Miss.\ B & Median P & Median B \\
+\midrule
+\endfirsthead
+\toprule
+OpenCRAVAT column & Tr. & Miss.\ P & Miss.\ B & Median P & Median B \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{6}{@{}l}{\emph{Conservation (stage 1)}} \\
+\scriptsize \texttt{gerp\_\_gerp\_nr} & \scriptsize none & \scriptsize 0.0 & \scriptsize 0.4 & \scriptsize 5.34 & \scriptsize 5.20 \\
+\scriptsize \texttt{gerp\_\_gerp\_rs} & \scriptsize none & \scriptsize 0.0 & \scriptsize 0.4 & \scriptsize 5.16 & \scriptsize 2.01 \\
+\scriptsize \texttt{phastcons\_\_phastcons100\_vert} & \scriptsize none & \scriptsize 0.1 & \scriptsize 0.4 & \scriptsize 1.00 & \scriptsize 0.57 \\
+\scriptsize \texttt{phastcons\_\_phastcons470\_mamm} & \scriptsize none & \scriptsize 0.1 & \scriptsize 0.4 & \scriptsize 1.00 & \scriptsize 0.78 \\
+\scriptsize \texttt{phastcons\_\_phastcons17way\_primate} & \scriptsize none & \scriptsize 0.1 & \scriptsize 0.4 & \scriptsize 0.99 & \scriptsize 0.69 \\
+\scriptsize \texttt{phylop\_\_phylop100\_vert} & \scriptsize none & \scriptsize 7.3 & \scriptsize 9.1 & \scriptsize 7.67 & \scriptsize 0.98 \\
+\scriptsize \texttt{phylop\_\_phylop470\_mamm} & \scriptsize none & \scriptsize 7.3 & \scriptsize 9.1 & \scriptsize 7.84 & \scriptsize 1.46 \\
+\scriptsize \texttt{phylop\_\_phylop17\_primate} & \scriptsize none & \scriptsize 7.3 & \scriptsize 9.1 & \scriptsize 0.66 & \scriptsize 0.37 \\
+\scriptsize \texttt{siphy\_\_logodds} & \scriptsize none & \scriptsize 0.1 & \scriptsize 0.7 & \scriptsize 15.73 & \scriptsize 8.61 \\
+\multicolumn{6}{@{}l}{\emph{Allele frequency (stage 2 of the main design)}} \\
+\scriptsize \texttt{gnomad4\_\_af} & \scriptsize log10 & \scriptsize 68.1 & \scriptsize 8.3 & \scriptsize -5.46 & \scriptsize -4.36 \\
+\scriptsize \texttt{gnomad3\_\_af} & \scriptsize log10 & \scriptsize 86.0 & \scriptsize 24.6 & \scriptsize -4.83 & \scriptsize -3.98 \\
+\scriptsize \texttt{gnomad\_\_af} & \scriptsize log10 & \scriptsize 81.3 & \scriptsize 16.3 & \scriptsize -4.89 & \scriptsize -4.06 \\
+\scriptsize \texttt{allofus250k\_\_gvs\_all\_af} & \scriptsize log10 & \scriptsize 78.6 & \scriptsize 16.8 & \scriptsize -5.15 & \scriptsize -4.19 \\
+\scriptsize \texttt{allofus250k\_\_gvs\_max\_af} & \scriptsize log10 & \scriptsize 78.6 & \scriptsize 16.8 & \scriptsize -4.59 & \scriptsize -3.37 \\
+\scriptsize \texttt{regeneron\_\_ALL\_AF} & \scriptsize log10 & \scriptsize 70.0 & \scriptsize 10.7 & \scriptsize -5.46 & \scriptsize -4.36 \\
+\scriptsize \texttt{alfa\_\_total\_freq} & \scriptsize log10 & \scriptsize 84.4 & \scriptsize 29.1 & \scriptsize -6.00 & \scriptsize -4.04 \\
+\scriptsize \texttt{thousandgenomes\_\_af} & \scriptsize log10 & \scriptsize 98.2 & \scriptsize 60.8 & \scriptsize -3.70 & \scriptsize -2.80 \\
+\scriptsize \texttt{esp6500\_\_ea\_pop\_af} & \scriptsize log10 & \scriptsize 96.8 & \scriptsize 61.8 & \scriptsize -3.93 & \scriptsize -3.63 \\
+\scriptsize \texttt{esp6500\_\_aa\_pop\_af} & \scriptsize log10 & \scriptsize 96.8 & \scriptsize 61.8 & \scriptsize -6.00 & \scriptsize -2.94 \\
+\scriptsize \texttt{uk10k\_cohort\_\_uk10k\_af} & \scriptsize log10 & \scriptsize 98.6 & \scriptsize 79.1 & \scriptsize -3.88 & \scriptsize -2.88 \\
+\scriptsize \texttt{gnomad4\_\_nhomalt} & \scriptsize log1p & \scriptsize 68.1 & \scriptsize 8.3 & \scriptsize 0.00 & \scriptsize 0.00 \\
+\multicolumn{6}{@{}l}{\emph{Protein predictors (stage 2 of the main design)}} \\
+\scriptsize \texttt{sift\_\_score} & \scriptsize none & \scriptsize 1.5 & \scriptsize 4.8 & \scriptsize 0.00 & \scriptsize 0.27 \\
+\scriptsize \texttt{provean\_\_score} & \scriptsize none & \scriptsize 1.5 & \scriptsize 4.0 & \scriptsize -5.50 & \scriptsize -0.76 \\
+\scriptsize \texttt{mutation\_assessor\_\_score} & \scriptsize none & \scriptsize 4.6 & \scriptsize 11.9 & \scriptsize 3.27 & \scriptsize 0.80 \\
+\scriptsize \texttt{lrt\_\_lrt\_score} & \scriptsize none & \scriptsize 4.2 & \scriptsize 13.7 & \scriptsize 0.00 & \scriptsize 0.02 \\
+\scriptsize \texttt{eve\_\_score} & \scriptsize none & \scriptsize 24.2 & \scriptsize 72.5 & \scriptsize 0.75 & \scriptsize 0.19 \\
+\scriptsize \texttt{esm1b\_\_score} & \scriptsize none & \scriptsize 5.7 & \scriptsize 5.6 & \scriptsize -12.48 & \scriptsize -4.20 \\
+\scriptsize \texttt{primateai\_\_primateai\_score} & \scriptsize none & \scriptsize 1.1 & \scriptsize 3.2 & \scriptsize 0.78 & \scriptsize 0.37 \\
+\scriptsize \texttt{alphamissense\_\_am\_pathogenicity} & \scriptsize none & \scriptsize 1.2 & \scriptsize 3.2 & \scriptsize 0.96 & \scriptsize 0.09 \\
+\end{longtable}

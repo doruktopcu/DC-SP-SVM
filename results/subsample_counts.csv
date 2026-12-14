@@ -1,0 +1,10 @@
+step,count
+rows in extract,209640
+labelled (y = 0 or 1),209621
+"labelled, no gene symbol (dropped)",794
+available positive (P/LP),62308
+available negative (B/LB),146519
+subsample rows,10000
+subsample positive,5000
+subsample negative,5000
+subsample genes,3975

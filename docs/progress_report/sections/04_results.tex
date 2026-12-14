@@ -1,0 +1,290 @@
+\section{Experimental results}
+\label{sec:results}
+
+All results use the 10,000-variant subsample, the three audited feature groups (29 features), gene-disjoint 5-fold cross-validation repeated three times, and default hyperparameters unless stated otherwise (Section~\ref{sec:protocol}). Numbers are mean $\pm$ standard deviation over the 15 folds. Every number is taken from a results file in the project (\texttt{results/*.csv}).
+
+\subsection{Comparison with the baselines}
+\label{sec:main}
+
+Table~\ref{tab:main} gives all methods on the same 15 folds. The full RBF-SVM is the most accurate (94.50\%). SP-SVM with a two-dimensional map reaches 94.13\% with the RBF final classifier, equal to logistic regression (94.14\%) and the linear SVM (94.13\%) and to the one-shot 2D projection (94.12\%), and 0.37 points below the full RBF-SVM (Holm-corrected $p=0.02$, Table~\ref{tab:wilcoxon}). Against representations of the same size it is clearly better: 2.7 points above PCA-2 and 1.0 point above PLS-2 (both $p<0.001$), and 0.6 points above LDA-1 ($p=0.004$). The variant with a residual second coordinate is 0.2 points lower than the original ($p=0.04$). Gaussian naive Bayes is far behind (89.4\%), as expected for strongly dependent features.
+
+The ranking is where SP-SVM differs. With the RBF final classifier its ROC-AUC (0.959) is below that of the full-feature models (0.983--0.985) and of the one-shot projection (0.965); with a logistic regression as the final classifier it is 0.984. This is the subject of Section~\ref{sec:final}.
+
+\begin{table}[!htb]
+\centering
+\caption{All methods on the same 15 gene-disjoint folds (mean $\pm$ sd). SP-SVM rows in bold. ``Dim.'' is the dimension of the representation the final classifier sees. The logistic-final SP-SVM is the setting chosen by the nested loop in all 15 folds (Section~\ref{sec:final}).}
+\label{tab:main}
+\small
+\input{tables/tab_main}
+\end{table}
+
+\paragraph{Evidence group by group} Accuracy rises with each group that is added (Figure~\ref{fig:progress}): SP-SVM reaches 82.6\%, 89.8\% and 94.1\% after one, two and three groups. An RBF-SVM and a linear SVM given all features of the same groups reach 82.5\%, 90.0\%, 94.5\% and 82.2\%, 89.9\%, 94.1\%. The 2D map therefore keeps up with full-feature models at every stage, and the largest gains come from the allele-frequency group (+7 points) and the protein predictors (+4 points).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\textwidth]{stage_progression.png}
+\caption{Balanced accuracy as feature groups are added (15 gene-disjoint folds, mean $\pm$ sd): the 2D SP-SVM map against RBF and linear SVMs given all features of the same groups.}
+\label{fig:progress}
+\end{figure}
+
+\paragraph{The maps} Figure~\ref{fig:maps} shows the map of one test fold ($n=1{,}963$ variants from genes never seen in training) after each stage. After stage 1 (conservation only) the classes overlap strongly; after stage 2 the benign variants spread to the lower left and the pathogenic ones concentrate in the upper right; after stage 3 the two classes lie at opposite ends of one diagonal and the final boundary separates them. The two coordinates of the final map correlate at 0.92, so the map is closer to a bent line than to a plane.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{spsvm_prelim3_map.png}
+\caption{SP-SVM on held-out genes (one test fold, $n=1{,}963$; RBF final classifier). The three panels show the map after each stage; the black line is the final decision boundary. Blue: benign or likely benign; orange: pathogenic or likely pathogenic.}
+\label{fig:maps}
+\end{figure}
+
+\subsection{Per-class precision, recall and F1}
+\label{sec:report}
+
+Table~\ref{tab:classreport} gives the classification report of the three main models, with every variant predicted once by a model that never saw its gene (5-fold gene-disjoint run, seed 0, pooled over the folds). All three models treat the two classes evenly: precision and recall differ by less than one point within each class (SP-SVM, pathogenic class: precision 0.9363, recall 0.9444; benign class: 0.9439 and 0.9358). Accuracy is 0.9405 for the linear SVM, 0.9448 for the RBF-SVM and 0.9401 for SP-SVM, and the F1 score of the pathogenic class is 0.9406, 0.9451 and 0.9404. The order RBF-SVM, linear SVM, SP-SVM is the same as in the 15-fold table (Table~\ref{tab:main}); the gap between SP-SVM and the RBF-SVM is 0.5 points of accuracy and between SP-SVM and the linear SVM 0.04 points. This is one 5-fold run, so these values carry the fold-to-fold spread of about 0.4 points and are not a replacement for the 15-fold averages. The pooled ROC-AUC of SP-SVM in this run is 0.983. Of the 10,000 variants, SP-SVM misclassifies 321 benign variants as pathogenic and 278 pathogenic variants as benign.
+
+\begin{table}[!htb]
+\centering
+\caption{Per-class precision, recall, F1 and support, all 29 features for the linear and RBF SVM, 2D map with a logistic final classifier for SP-SVM; one pooled 5-fold gene-disjoint run.}
+\label{tab:classreport}
+\small
+\input{tables/tab_classreport}
+\end{table}
+
+\subsection{The ranking gap and the final classifier}
+\label{sec:final}
+
+Two causes of the weaker ranking were possible: the 2D representation, or the final classifier working on it. Table~\ref{tab:ranking} changes only the final classifier. A logistic regression raises the ROC-AUC by 0.025 and changes balanced accuracy by only $-0.06$ points, while choosing the RBF's $C$ by an inner cross-validation gives only 0.004. The logistic final classifier was first tried after looking at the test folds, so it was confirmed with nested cross-validation (Figure~\ref{fig:eval}): inside every outer training fold an inner three-fold loop scored logistic regression and the RBF-SVM by ROC-AUC. \emph{It chose logistic regression in 15 of 15 outer folds}, so the nested result is identical to the fixed logistic result.
+
+\begin{table}[!htb]
+\centering
+\caption{Final classifier on the same 2D map (15 folds). $\Delta$AUC is against the RBF baseline; Holm $p$ from paired Wilcoxon tests; the family of comparisons differs between the rows, but every $p$ value is below 0.001.}
+\label{tab:ranking}
+\small
+\input{tables/tab_ranking}
+\end{table}
+
+\subsection{Design studies}
+\label{sec:design}
+
+Table~\ref{tab:design} compares each design change with its reference. None of the changes improved on its reference. \emph{Linear stages} (D1, with the second axis repeating the score; see Section~\ref{sec:remaining} for the repeat with a proper second axis) collapse the map to one dimension, since the two coordinates then correlate at 1.00, and cost 0.28 points of balanced accuracy (Holm $p=0.002$). \emph{Switching cross-fitting off} (D2) lowers the ROC-AUC by 0.003 ($p=0.027$) and the balanced accuracy by 0.18 points (not significant), so cross-fitting helps a little on this data. The \emph{residual second coordinate} (D4) does what it was designed to do: the correlation between the two axes falls from 0.92 to $-0.02$. But it costs 0.21 points of balanced accuracy ($p=0.021$) for an ROC-AUC gain of only 0.0025; together with the logistic final classifier it reaches a balanced accuracy of 93.76\% and a ROC-AUC of 0.9825, 0.30 points below the logistic final classifier alone (Holm over the three variants of this comparison). The \emph{five other group orders} (D3) stay within $-0.09$ to $+0.15$ points of balanced accuracy; two of them (C-P-A and P-C-A) lower the ROC-AUC significantly, by 0.0043 and 0.0030, and none raises it, so the order of the proposal is kept. A \emph{third or fourth coordinate} (D6) changes nothing (+0.01 and +0.00 points of balanced accuracy and an unchanged ROC-AUC with the logistic final classifier), while the mean absolute correlation between the coordinates rises from 0.92 to 0.94 and 0.95: the extra directions repeat what the stage score already carries.
+
+\begin{table}[!htb]
+\centering
+\caption{Design changes against the matching reference map (15 folds). Differences in balanced-accuracy points and in ROC-AUC, with the Holm $p$ in parentheses when below 0.05. ``Corr.'' is the correlation between the two map coordinates (mean absolute pairwise correlation for $d>2$). The families of tests differ between rows, so compare effect sizes rather than $p$ values.}
+\label{tab:design}
+\small
+\input{tables/tab_design}
+\end{table}
+
+\subsection{A second dataset}
+\label{sec:wdbc}
+
+As a quick check on different data, SP-SVM was run on the Wisconsin breast cancer dataset (569 samples, 30 features in three natural groups of 10: means, standard errors and worst values), with stratified 5-fold cross-validation repeated three times and default settings. The pattern of ClinVar repeats. SP-SVM with the RBF final classifier reaches 97.16\% balanced accuracy and ROC-AUC 0.983, against 97.46\% and 0.996 for logistic regression and 97.38\% and 0.996 for the RBF-SVM. With the logistic final classifier SP-SVM reaches 97.46\% and 0.994, so on this dataset too the ranking gap closes when the final classifier is changed. There is no gene column, so the split is not gene-disjoint, and the numbers are not comparable with the ClinVar results.
+
+\subsection{Computational cost}
+\label{sec:timing}
+
+Table~\ref{tab:timing} gives the fit and prediction time on one training fold (about 8,000 variants, single process, median of three runs). SP-SVM needs 7.6 s to fit with the RBF final classifier (7.1 s with the logistic one), against 0.05 s for the linear SVM (about 149 times) and 0.35 s for the full RBF-SVM (22 times). Predicting the 1,963 test variants takes 0.80 s, against 0.003 s and 0.20 s. Switching cross-fitting off roughly halves the fit time (3.7 s), which shows that the cross-fitting accounts for about half of the cost; the final classifier is cheap. SP-SVM therefore offers no time saving over a linear SVM or a full RBF-SVM, and the whole 209,640-variant dataset would not be practical for it without changes. The times were measured on one laptop (Apple M1 Pro, 16 GB, single process, Python 3.12.1 and scikit-learn 1.6.0) and vary by a few percent between runs.
+
+\begin{table}[!htb]
+\centering
+\caption{Fit and predict time on one gene-disjoint training fold (8,037 training and 1,963 test variants).}
+\label{tab:timing}
+\small
+\input{tables/tab_timing}
+\end{table}
+
+\subsection{Sensitivity to non-missense variants}
+\label{sec:sens}
+
+Section~\ref{sec:consequence} showed that 4.4\% of the subsample are not missense on the primary transcript, and that these variants are class-skewed. To see whether they affect the conclusions, the main methods were rerun on a new balanced subsample drawn only from variants that are missense on the primary transcript (same size, seed and protocol). The new subsample has 3,957 genes and takes 5,000 variants per class from 60,121 positive and 138,950 negative missense variants (Table~\ref{tab:sens}). The baselines hardly change (balanced accuracy $-0.08$ to $+0.03$ points). SP-SVM is 0.3 to 0.4 points lower (93.81\% with the RBF final classifier and 93.69\% with the logistic one), so its gap to the full RBF-SVM (94.42\%) widens from 0.4 to 0.6--0.7 points. The ranking result is unchanged: with the logistic final classifier SP-SVM reaches a ROC-AUC of 0.985, against 0.966 with the RBF final classifier and 0.983--0.986 for the full-feature models. A change of 0.3 points is smaller than the fold-to-fold spread (0.4 to 0.5 points), and the two subsamples contain different variants, so it is a small effect. The conclusions of the report therefore do not depend on the non-missense variants, but SP-SVM's accuracy appears slightly more sensitive to them than that of the baselines; the reason was not investigated. The main results were not recomputed on the missense-only data and are reported as they are.
+
+\begin{table}[!htb]
+\centering
+\caption{Sensitivity analysis: the main methods on the original subsample and on a missense-only subsample of the same size (15 gene-disjoint folds, default settings).}
+\label{tab:sens}
+\small
+\input{tables/tab_sensitivity}
+\end{table}
+
+\subsection{Using more of the data}
+\label{sec:more}
+
+All results above use 10,000 of the 208,827 labelled variants that have a gene symbol. Two checks use more of the data.
+
+\paragraph{All labelled variants, for the models that scale} Logistic regression, linear SVM and Gaussian naive Bayes were run on all 208,827 variants (15,203 genes, 29.8\% positive, the natural class ratio) with the same gene-disjoint $5\times3$ protocol, about 167,000 training and 42,000 test variants per fold. The RBF-SVM and SP-SVM were not run, because their cost grows roughly with the square of the number of training variants (Section~\ref{sec:cost}). Table~\ref{tab:fulldata} gives the result. Twenty-one times more training data barely changes the linear models: ROC-AUC rises from 0.985 to 0.986, and naive Bayes does not change (0.954 against 0.953). Balanced accuracy is lower than on the balanced subsample (93.77\% against 94.14\%), but this reflects the class ratio and not the amount of data: with balanced class weights the same models reach 94.45\%, at a slightly lower MCC (0.869 against 0.877), the usual trade-off when the minority class is weighted up. On these 29 features the linear models have therefore saturated.
+
+\begin{table}[!htb]
+\centering
+\caption{Models run on all labelled variants (gene-disjoint $5\times3$ folds, mean $\pm$ sd), next to the same models on the 10k balanced subsample. ``Fit'' is the mean fit time in seconds on about 167,000 training variants.}
+\label{tab:fulldata}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_fulldata}
+\end{table}
+
+\paragraph{A larger balanced subsample, for all methods} A new balanced subsample of 30,000 variants (15,000 per class, seed 0, 7,421 genes; 24,000 training and 6,000 test variants per fold) was used for every method, including the RBF-SVM and SP-SVM (Table~\ref{tab:scale30k}). Everything improves a little: the RBF-SVM from 94.50\% to 94.70\%, the linear models from 94.1\% to 94.4\%, and SP-SVM from 94.07\% to 94.25\% with the logistic final classifier and from 94.13\% to 94.35\% with the RBF one. The order of the methods does not change. SP-SVM with the logistic final classifier is 0.46 points below the RBF-SVM (Holm $p=0.002$) and 0.17 points below the linear models ($p=0.016$); the small gap to the linear models was within the noise at 10,000 variants and is detectable with more data. The ranking result holds: with the logistic final classifier the ROC-AUC is 0.985, against 0.965 with the RBF final classifier ($p<0.001$); it is slightly below the linear models (0.987, $p<0.001$) and slightly above the RBF-SVM (0.983, $p<0.001$).
+
+\begin{table}[!htb]
+\centering
+\caption{All methods on a balanced subsample of 30,000 variants (gene-disjoint $5\times3$ folds, 24,000 training variants per fold). ``Fit at 8k'' is the fit time on the 8,037 training variants of the 10k subsample (Table~\ref{tab:timing}) and ``Growth'' the ratio of the two.}
+\label{tab:scale30k}
+\small
+\input{tables/tab_scale30k}
+\end{table}
+
+Fit times grow as expected. An SP-SVM fit takes 57--59 s on 24,000 training variants, 8 times more than on 8,000 (three times as many variants), close to the factor of 9 of a quadratic law, while the linear models grow 3 to 4 times. By the same law a fit on the 167,000 training variants of a full-data fold would take roughly 45 minutes, and 15 folds about half a day; this is an extrapolation, and the run was not made.
+
+\subsection{Studies that were still open}
+\label{sec:remaining}
+
+This subsection reports the studies of the project brief that had not been done: the pilot reproduction, the leakage gap, calibration, the SVM-RFE baseline, missing groups (D5), the number of stages (D6), the greedy group order (D3), and nested tuning of hyperparameters. It also repeats the linear-stage study (D1) with a proper second axis, because the first version of it was flawed (Section~\ref{sec:design}). All use the 10k subsample and the 15 gene-disjoint folds unless stated; differences against earlier rows are paired on the same folds (same software environment).
+
+\paragraph{Pilot reproduction} The refactored estimator was run on the two pilot datasets with the pilot's protocol (10 stratified 70/30 splits, stages of 10 features, $d=2$) next to the original pilot scripts (Table~\ref{tab:pilot}). The baselines are identical to the pilot, and kernel-stage SP-SVM reproduces the pilot numbers (96.91\% on WDBC and 75.37\% on the synthetic set). Linear-stage SP-SVM agrees on WDBC (96.86\% against 96.94\%) but not on the synthetic set (60.5\% against 68.4\%). The cause is cross-fitting, which the pilot's linear model did not use: with cross-fitting off, the refactored linear stages give 68.46\% (\texttt{results/pilot\_linear\_crossfit\_check\_summary.csv}). With 150 features and 1,050 training rows, out-of-fold scores of a linear stage are much less informative than in-sample ones, and cross-fitting then hurts.
+
+\begin{table}[!htb]
+\centering
+\caption{Pilot reproduction: balanced accuracy (\%, mean $\pm$ sd over 10 splits) of the original pilot scripts and of the refactored estimator.}
+\label{tab:pilot}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_pilot}
+\end{table}
+
+\paragraph{Leakage gap} With random (non-grouped) splits, the same methods score 0.06 to 0.21 points higher than with gene-disjoint splits (Table~\ref{tab:leakage}), and the RBF-SVM gains most. The leakage from sharing genes between training and test data is therefore small here. This is plausible: gene identity is not a feature, the features are scores computed per variant, and 62\% of the genes contribute a single variant to the subsample. The random-split numbers are optimistic and are given only to show this gap.
+
+\begin{table}[!htb]
+\centering
+\caption{Leakage gap: gene-disjoint against random (non-grouped) 5-fold splits, repeated three times, 10k subsample.}
+\label{tab:leakage}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_leakage}
+\end{table}
+
+\paragraph{Calibration} Table~\ref{tab:calibration} gives the Brier score, the log loss and the expected calibration error (ECE, 10 bins) of predicted probabilities. The logistic final classifier of SP-SVM produces probabilities directly; the SVMs are calibrated with Platt scaling \cite{Platt1999} fitted inside the training fold. SP-SVM's probabilities are well calibrated (ECE 0.015, as good as logistic regression), but its Brier score (0.0465) and log loss (0.163) are somewhat worse than those of logistic regression (0.0446 and 0.156), which matches its slightly weaker ranking. Figure~\ref{fig:reliability} shows that the predicted probabilities follow the observed frequencies for all methods; most predictions are close to 0 or 1.
+
+\begin{table}[!htb]
+\centering
+\caption{Calibration of predicted probabilities (15 gene-disjoint folds, mean; Brier score also $\pm$ sd). ECE: expected calibration error with 10 equal-width bins.}
+\label{tab:calibration}
+\small
+\input{tables/tab_calibration}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.95\textwidth]{report_reliability.png}
+\caption{(a) Reliability of predicted probabilities, pooled over the 15 test folds (10 quantile bins; many predictions are near 0 or 1, so some bins coincide). (b) Distribution of the predicted probabilities of SP-SVM with the logistic final classifier.}
+\label{fig:reliability}
+\end{figure}
+
+\paragraph{SVM-RFE baseline} SVM-RFE \cite{Guyon2002} reduces dimension by \emph{removing} features: a linear SVM ranks the imputed features and their missing-value indicators, the weakest are dropped one at a time, and an RBF-SVM classifies the rest (Table~\ref{tab:rfe}). Keeping 2 or 3 features gives 89.6\% and 90.8\%, 3 to 4.5 points below the 2D SP-SVM map (94.07\%), and even 20 features reach only 93.9\%. Combining all features into two coordinates keeps far more information than keeping two of them.
+
+\begin{table}[!htb]
+\centering
+\caption{SVM-RFE followed by an RBF-SVM (15 gene-disjoint folds).}
+\label{tab:rfe}
+\small
+\input{tables/tab_rfe}
+\end{table}
+
+\paragraph{Second coordinate and linear stages, repeated} In the first version of the linear-stage study (D1), the second coordinate was the same linear direction as the stage score, so the map collapsed by construction (correlation 1.00) and the result said nothing about linear stages. With an orthogonal second direction (the first linear direction is removed and the next one fitted, as in the pilot), Table~\ref{tab:orth} gives the corrected picture. Linear stages with a real second axis reach 93.85\% with the RBF final classifier and 93.89\% with the logistic one, 0.28 and 0.18 points below RBF stages; the correlation between the axes is still 0.98. An orthogonal second axis on RBF stages lowers the correlation from 0.92 to 0.86 but costs 0.31 to 0.38 points. The conclusion of Section~\ref{sec:design} stands, with RBF stages and the original second coordinate as the better choice, but it now rests on a fair comparison.
+
+\begin{table}[!htb]
+\centering
+\caption{Orthogonal second coordinate and linear stages (15 folds), against the matching reference (RBF stages with the original second coordinate and the same final classifier). Holm $p$ in parentheses when below 0.05; ``Corr.'' is the correlation between the two axes.}
+\label{tab:orth}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_orth}
+\end{table}
+
+\paragraph{Missing values (D5)} Table~\ref{tab:indicator} shows how much the model uses missingness. Without the missing-value indicators, logistic regression loses 1.42 points of balanced accuracy, the RBF-SVM 1.21 points and SP-SVM 1.39 points (all $p<0.001$), and the ROC-AUC falls by 0.005 to 0.007. A large part of the signal of the allele-frequency group therefore sits in the fact that a value is absent (Section~\ref{sec:groups}): in the subsample, the whole group is missing for 32.5\% of the variants, but for only 0.6\% (conservation) and 0.4\% (protein predictors) in the other groups. Skipping a stage whose whole group is missing (the proposal's D5) is worse than keeping the indicators (93.38\% against 94.07\%) and better than dropping them (92.68\%): the carried point cannot say that a group was missing, while the indicator can.
+
+\begin{table}[!htb]
+\centering
+\caption{Missing-value handling (15 folds). ``Skip'' passes the previous point through a stage whose whole group is missing. Differences are against the same method with missing-value indicators and imputation (Holm $p$ in parentheses when below 0.05).}
+\label{tab:indicator}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_indicator}
+\end{table}
+
+\paragraph{Number of stages (D6)} The same 29 features were split into 1, 2, 3 and 6 stages (Table~\ref{tab:partition}). Fewer stages are better. A single stage (one 2D map from all 29 features) reaches 94.38\%, and splitting into two stages with conservation first and the allele-frequency and protein predictors together reaches 94.51\%, 0.44 points above the three-stage design and equal to the full RBF-SVM (94.50\%), with a ROC-AUC of 0.9857 against 0.9826. Six stages are worse (93.80\%). Because this partition was singled out after seeing these folds, the partition itself was chosen by nested cross-validation: inside every training fold, an inner three-fold loop chose among the five partitions by balanced accuracy. It chose conservation $|$ allele frequency + protein predictors in 14 of 15 folds (a single stage in the other). The nested result is 94.50\% $\pm$ 0.38 with a ROC-AUC of 0.9857: 0.43 points above the three-stage design and 0.36 points above logistic regression (both $p<0.001$), indistinguishable from the RBF-SVM in accuracy ($\Delta=0.00$, $p=0.60$) and higher in ROC-AUC (+0.0031, $p<0.001$). A 2D SP-SVM can therefore match the full RBF-SVM, which was the main technical goal of the proposal; the price is fewer stages, so a coarser stage-by-stage view.
+
+\paragraph{Does it hold up?} The finding was checked on data that were not used to make it (Table~\ref{tab:robust}). Three fresh balanced 10k draws were taken from the labelled variants, excluding every variant of the main subsample (about 4,000 genes each), and evaluated with the same protocol; on each draw the partition was chosen anew by nested CV, and it was conservation $|$ allele frequency + protein predictors in 8, 11 and 15 of 15 folds (a single stage in 6, 4 and 0, three stages in 1). The pre-specified two-stage design was also run on the 30k subsample. In all five data sets the two-stage design is statistically equal to the RBF-SVM in accuracy (differences $-0.06$ to $+0.19$ points, none significant), 0.29 to 0.64 points above three stages ($p\le0.005$), and higher than the RBF-SVM in ROC-AUC by 0.0023 to 0.0039 ($p<0.001$ in each). The draws come from the same ClinVar export and the same genes, so this confirms robustness to sampling, not to a different data source.
+
+\begin{table}[!htb]
+\centering
+\caption{The two-stage design on five data sets (balanced accuracy in \%; $\Delta$ in points with uncorrected paired Wilcoxon $p$ over the 15 folds of each data set). ``Nested choice'': the partition is chosen inside each training fold; ``fixed'': the partition was set beforehand.}
+\label{tab:robust}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_robust}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\caption{Splitting the 29 features into stages (C: conservation, A: allele frequency, P: protein predictors; logistic final classifier, 15 folds). Differences are against the three-stage design (Holm $p$ in parentheses when below 0.05). The last rows show the partition chosen inside each training fold and the RBF-SVM.}
+\label{tab:partition}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_partition}
+\end{table}
+
+\paragraph{Greedy group order (D3)} A greedy search chose the order inside each training fold, adding the group that gave the best inner ROC-AUC at each step. It chose protein predictors, then allele frequency, then conservation in all 15 folds. This order gives 94.13\% $\pm$ 0.50, 0.06 points above the given order (not significant, $p=0.49$) and a ROC-AUC 0.0008 higher ($p=0.08$). The order matters little, as the fixed orders had already shown (Table~\ref{tab:design}).
+
+\paragraph{Nested tuning of hyperparameters} Table~\ref{tab:tuned} tunes $C$ of logistic regression and the linear SVM, $C$ and $\gamma$ of the RBF-SVM, and the stage $C$ of SP-SVM, each by an inner three-fold gene-grouped cross-validation on balanced accuracy inside every training fold. Tuning changes nothing: the largest change is $-0.08$ points (RBF-SVM) and none is significant. The default settings were therefore not limiting, for the baselines or for SP-SVM; the stage $\gamma$ of SP-SVM was tuned later and did not help either (Section~\ref{sec:standard}).
+
+\begin{table}[!htb]
+\centering
+\caption{Nested tuning of hyperparameters (15 folds). Differences are against the same method with default settings.}
+\label{tab:tuned}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_tuned}
+\end{table}
+
+\subsection{Standard benchmark on the clean data}
+\label{sec:standard}
+
+After the cleaning standard of Section~\ref{sec:clean}, all methods were run again on a balanced subsample of 5,000 variants per class drawn from the 199,011 clean variants (\texttt{clean\_10k\_seed0}, 3,968 genes), with gene-disjoint 5-fold splits repeated three times, Python 3.12.1 and scikit-learn 1.6.0 (script \texttt{run\_standard.py}; results in \texttt{results/std\_10k\_seed0\_*.csv}). These variants differ from those of the earlier tables, so the numbers are not paired with them. The 29 annotation features are used alone and together with the 19 substitution features (48 features). Table~\ref{tab:standard} gives the result. The baselines lie within 0.2 points of each other. The two-stage SP-SVM (conservation, then allele frequency with the protein predictors) is the best method at 94.62\%, 0.21 points above the RBF-SVM (Holm $p=0.024$) and 0.1 above the linear baselines (not significant), with ROC-AUC 0.988 against 0.984 for the RBF-SVM; the three-stage and four-stage designs are again not better than the RBF-SVM, as in Table~\ref{tab:partition}.
+
+\begin{table}[!htb]
+\centering
+\caption{Standard benchmark on the clean 10k subsample (15 gene-disjoint folds): balanced accuracy (\%) and ROC-AUC. $\Delta$ is against the RBF-SVM on 29 features (paired Wilcoxon, Holm correction over all rows; n.s. = not significant). C: conservation, A: allele frequency, P: protein predictors, S: substitution features.}
+\label{tab:standard}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_standard}
+\end{table}
+
+\paragraph{Substitution features} The group adds nothing. The two-stage SP-SVM scores 94.62\% without and 94.61\% with it, the RBF-SVM 94.40\% and 94.47\%, and permuting the group on the test fold lowers the balanced accuracy of the four-stage model by $-0.0004$ (Table~\ref{tab:interp}). The protein predictors in P (for example AlphaMissense, ESM1b and SIFT) already encode the effect of the amino-acid change, so the explicit substitution distances are redundant here.
+
+\paragraph{Stage $\gamma$} The width of the RBF kernel of the stage SVMs was varied as a multiple of scikit-learn's \texttt{scale} value for the two-stage design C $|$ A+P+S (Table~\ref{tab:gamma}). The balanced accuracy is flat, from 94.54 to 94.61\%. Choosing the multiplier by a nested inner 3-fold gene-grouped cross-validation gives 94.61\% (multiplier 4 chosen in 7 folds, 2 in 6, 1 in one fold and 0.25 in one fold), the same as the default, so tuning $\gamma$ does not improve the model.
+
+\begin{table}[!htb]
+\centering
+\caption{Stage $\gamma$ as a multiple of the default (two stages C $|$ A+P+S, 15 folds, balanced accuracy).}
+\label{tab:gamma}
+\small
+\input{tables/tab_gamma}
+\end{table}
+
+\paragraph{Interpretability} To see what each stage adds, the four-stage model (C, A, P, S) was fitted on the first gene-disjoint fold of the first repeat (script \texttt{run\_interpret.py}; one fold, so the result is descriptive). Table~\ref{tab:interp} gives, for each stage, the ROC-AUC and balanced accuracy of the stage score on the test genes, the correlation of the two map coordinates and the permutation importance of the group in the final model. The stage score rises from AUC 0.893 with conservation alone to 0.949 with allele frequency, 0.979 with the protein predictors and 0.983 with the substitution features; the protein predictors carry most of the signal (permutation importance 0.202), allele frequency adds 0.091 and conservation 0.032. Between stages, 274 test variants change predicted class when allele frequency is added (215 corrected, 59 made wrong), 153 when the protein predictors are added (110 and 43) and 28 when the substitution group is added (18 and 10). Figure~\ref{fig:interp} shows the final map and the stage-by-stage trajectories of eight variants. The two coordinates are strongly correlated (0.83 to 0.96), so the map is close to a ridge from benign to pathogenic with little independent second axis.
+
+\begin{table}[!htb]
+\centering
+\caption{Stage-by-stage evidence of the four-stage model on one test fold (unseen genes). Permutation importance: drop in balanced accuracy when the group is shuffled in the test fold (20 shuffles).}
+\label{tab:interp}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_interp}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{interp_overview.png}
+\caption{(a) Final two-dimensional map of the test fold, coloured by the ClinVar label. (b) Probability of ``pathogenic'' implied by the stage score as each group is added, for eight test variants (red: pathogenic, blue: benign). (c) Permutation importance of each feature group.}
+\label{fig:interp}
+\end{figure}

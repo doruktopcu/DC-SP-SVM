@@ -1,0 +1,6 @@
+variant,d,balanced_accuracy_mean,balanced_accuracy_std,macro_f1_mean,macro_f1_std,mcc_mean,mcc_std,roc_auc_mean,roc_auc_std,mean_abs_coord_corr_mean,mean_abs_coord_corr_std,diff_roc_auc_vs_d2,p_holm_roc_auc_vs_d2,diff_balanced_accuracy_vs_d2,p_holm_balanced_accuracy_vs_d2,d2_counterpart
+control,2,0.941336,0.003428,0.940872,0.003442,0.882012,0.006816,0.95877,0.003033,0.923354,0.006113,,,,,
+d3_logreg,3,0.940804,0.0033,0.940333,0.003357,0.880905,0.006639,0.98358,0.002538,0.942323,0.004245,1.6e-05,0.415527,0.000115,0.354228,step1_final_logreg
+d3_rbf,3,0.941825,0.003285,0.941363,0.003365,0.883004,0.006637,0.95817,0.004259,0.942323,0.004245,-0.0006,0.415527,0.000489,0.218994,control
+d4_logreg,4,0.940718,0.003615,0.940241,0.003662,0.880717,0.007254,0.983633,0.002545,0.945606,0.004399,6.9e-05,0.106018,3e-05,0.916512,step1_final_logreg
+step1_final_logreg,2,0.940688,0.003424,0.940236,0.003444,0.880695,0.006838,0.983564,0.002505,0.923354,0.006113,,,,,

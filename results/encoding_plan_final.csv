@@ -1,0 +1,672 @@
+column,encoding,note,frac_nonnull,distinct,top_values
+base__uid,"numeric: impute median + missing indicator, standardise",,1.0,>300,
+base__chrom,one-hot (rare levels grouped),,1.0,25,chr1 (20062); chr2 (17712); chrX (14427)
+base__pos,"numeric: impute median + missing indicator, standardise",,1.0,>300,
+base__ref_base,one-hot (rare levels grouped),,1.0,4,C (70752); G (69970); A (34764)
+base__alt_base,one-hot (rare levels grouped),,1.0,4,T (63000); A (62401); G (42135)
+base__coding,one-hot (rare levels grouped),,0.9764,1,Y (204702)
+base__hugo,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9962,>300,
+base__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9962,>300,
+base__so,one-hot (rare levels grouped),,0.9962,14,MIS (199090); SYN (3666); INT (3237)
+base__exonno,"numeric: impute median + missing indicator, standardise",,0.98,>300,
+base__cchange,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.996,>300,
+base__achange,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9764,>300,
+base__all_mappings,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",1.0,>300,
+base__gposend,"numeric: impute median + missing indicator, standardise",,1.0,>300,
+abraom__allele_freq,"numeric: impute median + missing indicator, standardise",,0.0016,144,0.000821 (54); 0.001642 (26); 0.003284 (23)
+alfa__total_alt,"numeric: impute median + missing indicator, standardise",,0.5404,>300,
+alfa__total_freq,"numeric: impute median + missing indicator, standardise",,0.5404,>300,
+alfa_european__european_alt,"numeric: impute median + missing indicator, standardise",,0.3336,>300,
+alfa_european__european_freq,"numeric: impute median + missing indicator, standardise",,0.3336,>300,
+alfa_latin_american__latin1_alt,"numeric: impute median + missing indicator, standardise",,0.511,>300,
+alfa_latin_american__latin1_freq,"numeric: impute median + missing indicator, standardise",,0.511,>300,
+alfa_latin_american__latin2_alt,"numeric: impute median + missing indicator, standardise",,0.511,>300,
+alfa_latin_american__latin2_freq,"numeric: impute median + missing indicator, standardise",,0.511,>300,
+alfa_other__other_alt,"numeric: impute median + missing indicator, standardise",,0.3276,>300,
+alfa_other__other_freq,"numeric: impute median + missing indicator, standardise",,0.3276,>300,
+allofus250k__gvs_all_ac,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_all_an,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_all_af,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_max_ac,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_max_an,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_max_af,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_max_subpop,one-hot (rare levels grouped),,0.6479,7,afr (35336); eur (33355); amr (17928)
+allofus250k__gvs_afr_ac,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_afr_an,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_afr_af,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_amr_ac,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_amr_an,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_amr_af,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_eas_ac,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_eas_an,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_eas_af,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_eur_ac,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_eur_an,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_eur_af,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_mid_ac,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_mid_an,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_mid_af,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_oth_ac,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_oth_an,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_oth_af,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_sas_ac,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_sas_an,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+allofus250k__gvs_sas_af,"numeric: impute median + missing indicator, standardise",,0.6479,>300,
+aloft__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0009,121,ENST00000234420 (10); ENST00000325103 (8); ENST00000471181 (7)
+aloft__affect,review: many levels,,0.0009,57,3/3 (20); 1/3 (12); 2/2 (11)
+aloft__tolerant,"numeric: impute median + missing indicator, standardise",,0.0009,179,0.1892 (2); 0.00815 (2); 0.00935 (2)
+aloft__recessive,"numeric: impute median + missing indicator, standardise",,0.0009,184,0.50985 (2); 0.42305 (2); 0.90475 (2)
+aloft__dominant,"numeric: impute median + missing indicator, standardise",,0.0009,183,0.04445 (3); 0.38775 (2); 0.0859 (2)
+aloft__pred,one-hot (rare levels grouped),,0.0009,3,Recessive (150); Dominant (39); Tolerant (3)
+aloft__conf,one-hot (rare levels grouped),,0.0009,2,High (191); Low (1)
+aloft__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0009,186,"[[""ENST00000234420"", ""4/5"", ""0 (2); [[""ENST00000264808"", ""1/4"", ""0 (2); [[""ENST00000358664"", ""11/14"",  (2)"
+alphamissense__am_pathogenicity,"numeric: impute median + missing indicator, standardise",,0.9338,>300,
+alphamissense__am_class,one-hot (rare levels grouped),,0.9338,3,likely_benign (127685); likely_pathogenic (57464); ambiguous (10621)
+alphamissense__transcript_id,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9338,>300,
+alphamissense__uniprot_id,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9338,>300,
+alphamissense__protein_variant,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9338,>300,
+alphamissense__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.5251,2,Moderate (82810); Supporting (27269)
+alphamissense__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2262,3,Strong (20297); Moderate (18811); Supporting (8315)
+arrvars__lqt,"numeric: impute median + missing indicator, standardise",,0.0009,26,0.0 (92); 2.0 (21); 1.0 (19)
+arrvars__unaff,"numeric: impute median + missing indicator, standardise",,0.0006,15,0.0 (60); 1.0 (24); 2.0 (8)
+arrvars__brs_penetrance,"numeric: impute median + missing indicator, standardise",,0.0007,136,0.125534072 (2); 0.106172744 (2); 0.057804475999999994 (1)
+arrvars__lqt_penetrance,"numeric: impute median + missing indicator, standardise",,0.0016,>300,
+arrvars__function,one-hot (rare levels grouped),,0.0005,7,Normal (29); LOF (24); GOF (20)
+arrvars__brs_structure,one-hot (rare levels grouped),,0.0007,3,Non_Hotspot (56); Mild_Hotspot (43); Hotspot (39)
+arrvars__lqt_structure,one-hot (rare levels grouped),,0.0016,3,Hotspot (212); Non_Hotspot (77); Mild_Hotspot (42)
+arrvars__link,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0013,274,https://oates.app.vumc.org/van (3); https://oates.app.vumc.org/van (2); https://oates.app.vumc.org/van (2)
+bayesdel__bayesdel_addAF_score,"numeric: impute median + missing indicator, standardise",,0.9855,>300,
+bayesdel__bayesdel_addAF_rankscore,"numeric: impute median + missing indicator, standardise",,0.9855,>300,
+bayesdel__bayesdel_addAF_pred,one-hot (rare levels grouped),,0.9855,2,Tolerated (139326); Deleterious (67275)
+bayesdel__bayesdel_noAF_score,"numeric: impute median + missing indicator, standardise",,0.9855,>300,
+bayesdel__bayesdel_noAF_rankscore,"numeric: impute median + missing indicator, standardise",,0.9855,>300,
+bayesdel__bayesdel_noAF_pred,one-hot (rare levels grouped),,0.9855,2,Tolerated (135324); Deleterious (71277)
+bayesdel__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.5893,2,Moderate (99924); Supporting (23627)
+bayesdel__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.27,3,Strong (23798); Moderate (22150); Supporting (10663)
+brca1_func_assay__score,"numeric: impute median + missing indicator, standardise",,0.0017,>300,
+brca1_func_assay__class,one-hot (rare levels grouped),,0.0017,3,LOF (206); FUNC (132); INT (9)
+cadd__score,"numeric: impute median + missing indicator, standardise",,1.0,>300,
+cadd__phred,"numeric: impute median + missing indicator, standardise",,1.0,>300,
+cadd__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.5727,3,Moderate (73319); Supporting (27255); Strong (19492)
+cadd__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2693,2,Supporting (30588); Moderate (25871)
+cadd_exome__score,"numeric: impute median + missing indicator, standardise",,0.9972,>300,
+cadd_exome__phred,"numeric: impute median + missing indicator, standardise",,0.9972,>300,
+cadd_exome__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.5704,3,Moderate (72920); Supporting (27203); Strong (19459)
+cadd_exome__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2689,2,Supporting (30583); Moderate (25786)
+cancer_genome_interpreter__resistant,"numeric: impute median + missing indicator, standardise",,0.0003,4,0.0 (46); 1.0 (12); 2.0 (5)
+cancer_genome_interpreter__responsive,"numeric: impute median + missing indicator, standardise",,0.0003,7,1.0 (27); 0.0 (17); 2.0 (10)
+cancer_genome_interpreter__other,"numeric: impute median + missing indicator, standardise",,0.0003,3,0.0 (60); 3.0 (2); 1.0 (2)
+cancer_genome_interpreter__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0003,49,"[[""Responsive"", ""ALK (R1275Q,G (4); [[""Resistant"", ""ABL1 (I242T,M2 (4); [[""Responsive"", ""MTOR (L1460P, (2)"
+cancer_hotspots__samples,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0033,>300,
+cardioboost__cardiomyopathy,"numeric: impute median + missing indicator, standardise",,0.0087,>300,
+cardioboost__cardiomyopathy1,one-hot (rare levels grouped),,0.0087,3,Pathogenic/Likely Pathogenic (1147); VUS (493); Benign/Likely Benign (181)
+cardioboost__arrhythmias,"numeric: impute median + missing indicator, standardise",,0.0035,>300,
+cardioboost__arrhythmias1,one-hot (rare levels grouped),,0.0035,3,Pathogenic/Likely Pathogenic (575); Benign/Likely Benign (106); VUS (45)
+ccr__pct,"numeric: impute median + missing indicator, standardise",,0.0786,>300,
+ccr__syn_density,"numeric: impute median + missing indicator, standardise",,0.0786,205,0.0 (866); 0.062 (301); 0.027 (296)
+ccr__cpg,"numeric: impute median + missing indicator, standardise",,0.0786,40,0.0 (5610); 0.06 (1215); 0.05 (1211)
+ccr__cov_score,"numeric: impute median + missing indicator, standardise",,0.0786,>300,
+ccr__resid,"numeric: impute median + missing indicator, standardise",,0.0786,>300,
+ccr__resid_pct,"numeric: impute median + missing indicator, standardise",,0.0786,>300,
+ccre_screen__acc_d,exclude: identifier or free text,,0.1727,>300,
+ccre_screen__acc_e,exclude: identifier or free text,,0.1727,>300,
+ccre_screen___group,one-hot (rare levels grouped),,0.1727,5,dELS (20351); pELS (9839); PLS (4202)
+ccre_screen__bound,one-hot (rare levels grouped),,0.0957,1,Yes (20062)
+cedar__epi_id,"numeric: impute median + missing indicator, standardise",,0.0005,103,1854206 (3); 1853761 (2); 1346760 (1)
+cedar__pubmed_id,"numeric: impute median + missing indicator, standardise",,0.0005,47,34244308 (10); 31511069 (9); 33086698 (7)
+cedar__epi_ref,review: many levels,,0.0005,94,EYKLVVVGAGGVGKSALTI (3); TEYKLVVVGAGGVGKSALTIQ (3); NYMCNSSCM (3)
+cedar__epi_alt,review: many levels,,0.0005,103,NYICNSSCM (3); LLGRNSFELRVCACPGR (2); LLDILDTAGPEEYSAMRDQ (1)
+chasmplus__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_ACC__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,284,0.571 (5142); 0.509 (5017); 0.645 (5008)
+chasmplus_ACC__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_ACC__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_ACC__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_BLCA__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_BLCA__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_BLCA__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_BLCA__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_BRCA__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_BRCA__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_BRCA__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_BRCA__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_CESC__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_CESC__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_CESC__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_CESC__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_CHOL__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,206,0.551 (4869); 0.563 (4826); 0.595 (4801)
+chasmplus_CHOL__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_CHOL__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_CHOL__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_COAD__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_COAD__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_COAD__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_COAD__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_DLBC__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,266,0.561 (5335); 0.611 (5224); 0.501 (4970)
+chasmplus_DLBC__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_DLBC__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_DLBC__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_ESCA__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_ESCA__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_ESCA__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_ESCA__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_GBM__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_GBM__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_GBM__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_GBM__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_HNSC__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_HNSC__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_HNSC__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_HNSC__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_KICH__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,232,0.54 (5810); 0.586 (5753); 0.644 (5477)
+chasmplus_KICH__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_KICH__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_KICH__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_KIRC__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_KIRC__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_KIRC__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_KIRC__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_KIRP__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_KIRP__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_KIRP__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_KIRP__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_LAML__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,271,0.545 (4462); 0.573 (4446); 0.62 (4444)
+chasmplus_LAML__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_LAML__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_LAML__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_LGG__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_LGG__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_LGG__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_LGG__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_LIHC__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_LIHC__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_LIHC__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_LIHC__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_LUAD__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_LUAD__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_LUAD__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_LUAD__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_LUSC__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_LUSC__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_LUSC__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_LUSC__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_MESO__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,253,0.579 (5534); 0.516 (5430); 0.65 (5281)
+chasmplus_MESO__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_MESO__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_MESO__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_OV__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_OV__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_OV__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_OV__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_PAAD__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_PAAD__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_PAAD__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_PAAD__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_PCPG__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,237,0.589 (5582); 0.526 (5490); 0.661 (5425)
+chasmplus_PCPG__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_PCPG__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_PCPG__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_PRAD__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_PRAD__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_PRAD__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_PRAD__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_READ__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_READ__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_READ__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_READ__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_SARC__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_SARC__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_SARC__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_SARC__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_SKCM__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_SKCM__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_SKCM__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_SKCM__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_STAD__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_STAD__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_STAD__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_STAD__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_TGCT__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,225,0.583 (4607); 0.525 (4581); 0.553 (4545)
+chasmplus_TGCT__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_TGCT__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_TGCT__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_THCA__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_THCA__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_THCA__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_THCA__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_THYM__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,283,0.607 (5730); 0.548 (5614); 0.68 (5427)
+chasmplus_THYM__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_THYM__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_THYM__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_UCEC__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_UCEC__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_UCEC__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_UCEC__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_UCS__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,>300,
+chasmplus_UCS__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_UCS__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_UCS__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_UVM__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9862,235,0.607 (5970); 0.543 (5796); 0.674 (5549)
+chasmplus_UVM__score,"numeric: impute median + missing indicator, standardise",,0.9862,>300,
+chasmplus_UVM__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+chasmplus_UVM__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9862,>300,
+civic__diseases,review: many levels,,0.0008,55,Von Hippel-Lindau Disease (74); Colorectal Cancer (11); Cancer (5)
+civic__id,"numeric: impute median + missing indicator, standardise",,0.0008,171,609 (1); 542 (1); 544 (1)
+civic__molecular_profile_score,"numeric: impute median + missing indicator, standardise",,0.0008,50,7.5 (22); 10.0 (15); 5.0 (14)
+civic__description,one-hot (rare levels grouped),,0.0001,13,This is a pilot variant of the (12); IDH1 R132 mutations have been  (2); NRAS Q61 mutations have been f (1)
+clinpred__score,"numeric: impute median + missing indicator, standardise",,0.9772,>300,
+clinpred__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9772,>300,
+cma__variant_count,"numeric: impute median + missing indicator, standardise",,0.1971,284,1.0 (24785); 2.0 (6474); 3.0 (2836)
+cma__variant_count_tissue,exclude: identifier or free text,,0.1971,>300,
+cma__match,one-hot (rare levels grouped),,0.1971,3,Exact Match (22234); Genomic Location (17459); Protein Change (1620)
+cma__direct_counts,exclude: identifier or free text,,0.1971,>300,
+cscape__score,"numeric: impute median + missing indicator, standardise",,0.9006,>300,
+cscape_coding__score,"numeric: impute median + missing indicator, standardise",,0.9099,>300,
+cscape_coding__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9099,>300,
+dann__score,"numeric: impute median + missing indicator, standardise",,0.7375,>300,
+dann__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.7075,3,Moderate (129142); Strong (14995); Supporting (4174)
+dann__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.0154,1,Supporting (3228)
+dann_coding__dann_coding_score,"numeric: impute median + missing indicator, standardise",,0.9879,>300,
+dann_coding__dann_rankscore,"numeric: impute median + missing indicator, standardise",,0.9879,>300,
+dann_coding__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.4152,3,Moderate (58860); Strong (16606); Supporting (11585)
+dann_coding__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.4053,1,Supporting (84971)
+dbscsnv__ada_score,"numeric: impute median + missing indicator, standardise",,0.0281,>300,
+dbscsnv__rf_score,"numeric: impute median + missing indicator, standardise",,0.0277,>300,
+dbsnp__rsid,exclude: identifier or free text,,0.8599,>300,
+dbsnp_common__rsid,exclude: identifier or free text,,0.0283,>300,
+denovo__PubmedId,one-hot (rare levels grouped),,0.0,5,"28135719 (5); 28959963 (1); 28135719,28135719 (1)"
+denovo__PrimaryPhenotype,one-hot (rare levels grouped),,0.0,5,"developmentalDisorder (5); mixed (1); developmentalDisorder,developm (1)"
+denovo__Validation,one-hot (rare levels grouped),,0.0,3,"unknown (4); yes (4); unknown,yes (1)"
+ditto__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.7992,>300,
+ditto__score,"numeric: impute median + missing indicator, standardise",,1.0,>300,
+ditto__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",1.0,>300,
+encode_tfbs__factor,exclude: identifier or free text,,0.2772,>300,
+encode_tfbs__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.2772,>300,
+ensembl_regulatory_build__region,one-hot (rare levels grouped),,0.2679,6,promoter (20313); promoter_flanking_region (15709); CTCF_binding_site (11237)
+ensembl_regulatory_build__ensr,exclude: identifier or free text,,0.2679,>300,
+esm1b__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9295,>300,
+esm1b__score,"numeric: impute median + missing indicator, standardise",,0.9295,>300,
+esm1b__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9295,>300,
+esm1b__prediction,one-hot (rare levels grouped),,0.9295,2,Tolerated (122429); Deleterious (72440)
+esm1b__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.5268,2,Supporting (74978); Moderate (35454)
+esm1b__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2202,2,Moderate (33202); Supporting (12951)
+esm1b__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9295,>300,
+esp6500__ea_pop_af,"numeric: impute median + missing indicator, standardise",,0.2702,>300,
+esp6500__aa_pop_af,"numeric: impute median + missing indicator, standardise",,0.2702,>300,
+eve__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.4034,>300,
+eve__score,"numeric: impute median + missing indicator, standardise",,0.4034,>300,
+eve__rank_score,"numeric: impute median + missing indicator, standardise",,0.4034,>300,
+eve__all_annotations,exclude: identifier or free text,,0.4034,>300,
+fathmm_mkl__fathmm_mkl_coding_score,"numeric: impute median + missing indicator, standardise",,0.9879,>300,
+fathmm_mkl__fathmm_mkl_coding_rankscore,"numeric: impute median + missing indicator, standardise",,0.9879,>300,
+fathmm_mkl__fathmm_mkl_coding_pred,one-hot (rare levels grouped),,0.9879,2,Damaging (120992); Neutral (86104)
+fathmm_mkl__fathmm_mkl_group,review: many levels,,0.9879,134,AEFBI (55321); AEFDBI (29924); AEFDBCI (14685)
+fathmm_mkl__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.4505,2,Moderate (74387); Supporting (20056)
+fathmm_mkl__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2267,1,Supporting (47521)
+fathmm_xf__score,"numeric: impute median + missing indicator, standardise",,0.9188,>300,
+fathmm_xf_coding__fathmm_xf_coding_score,"numeric: impute median + missing indicator, standardise",,0.9046,>300,
+fathmm_xf_coding__fathmm_xf_coding_rankscore,"numeric: impute median + missing indicator, standardise",,0.9046,>300,
+fathmm_xf_coding__fathmm_xf_coding_pred,one-hot (rare levels grouped),,0.9046,2,Neutral (110603); Damaging (79030)
+fathmm_xf_coding__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2155,2,Supporting (33304); Moderate (11882)
+fitcons__fitcons_coding_score,"numeric: impute median + missing indicator, standardise",,0.9194,>300,
+fitcons__fitcons_coding_rankscore,"numeric: impute median + missing indicator, standardise",,0.9194,>300,
+fitcons__fitcons_coding_pred,"numeric: impute median + missing indicator, standardise",,0.9194,4,0.0 (190501); 1.0 (1417); 3.0 (436)
+flank_seq__ref_seq,exclude: identifier or free text,,1.0,>300,
+flank_seq__alt_seq,exclude: identifier or free text,,1.0,>300,
+funseq2__hot,multi-hot (split on | or ;),,0.0005,17,H1hesc (18); Helas3;K562 (17); Gm12878;Helas3;Hepg2;K562 (17)
+funseq2__motif,one-hot (rare levels grouped),,0.0002,3,Motif-Breaking (24); Motif-Gaining (15); Motif-Breaking;Motif-Gaining (2)
+funseq2__score,"numeric: impute median + missing indicator, standardise",,0.4197,268,3.0 (30981); 2.0 (28725); 1.0 (14562)
+funseq2__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.4197,294,"[["""", """", """", """", """", """", ""3""] (30981); [["""", """", """", """", """", """", ""2""] (28725); [["""", """", """", """", """", """", ""1""] (14531)"
+genehancer__feature_name,one-hot (rare levels grouped),,0.2574,3,Enhancer (32265); Promoter/Enhancer (21580); Promoter (119)
+genehancer__score,"numeric: impute median + missing indicator, standardise",,0.2574,270,0.2 (3081); 0.31 (2288); 0.38 (2192)
+genehancer__ident,exclude: identifier or free text,,0.2574,>300,
+genehancer__target_genes,exclude: identifier or free text,,0.2574,>300,
+genocanyon__score,"numeric: impute median + missing indicator, standardise",,0.9879,>300,
+genocanyon__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9879,>300,
+gerp__gerp_nr,"numeric: impute median + missing indicator, standardise",,0.9865,>300,
+gerp__gerp_rs,"numeric: impute median + missing indicator, standardise",,0.9865,>300,
+gerp__gerp_rs_rank,"numeric: impute median + missing indicator, standardise",,0.9865,>300,
+gerp__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.1265,2,Moderate (20013); Supporting (6510)
+geuvadis__gene,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0059,>300,
+gmvp__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9381,>300,
+gmvp__score,"numeric: impute median + missing indicator, standardise",,0.9381,>300,
+gmvp__rank_score,"numeric: impute median + missing indicator, standardise",,0.9381,>300,
+gmvp__all_annotations,exclude: identifier or free text,,0.9381,>300,
+gnomad__af,"numeric: impute median + missing indicator, standardise",,0.6388,>300,
+gnomad__af_afr,"numeric: impute median + missing indicator, standardise",,0.3277,>300,
+gnomad__af_amr,"numeric: impute median + missing indicator, standardise",,0.3383,>300,
+gnomad__af_asj,"numeric: impute median + missing indicator, standardise",,0.1269,>300,
+gnomad__af_eas,"numeric: impute median + missing indicator, standardise",,0.1909,>300,
+gnomad__af_fin,"numeric: impute median + missing indicator, standardise",,0.1387,>300,
+gnomad__af_nfe,"numeric: impute median + missing indicator, standardise",,0.4638,>300,
+gnomad__af_oth,"numeric: impute median + missing indicator, standardise",,0.2798,>300,
+gnomad__af_sas,"numeric: impute median + missing indicator, standardise",,0.2939,>300,
+gnomad3__af,"numeric: impute median + missing indicator, standardise",,0.5621,>300,
+gnomad3__af_afr,"numeric: impute median + missing indicator, standardise",,0.5621,>300,
+gnomad3__af_asj,"numeric: impute median + missing indicator, standardise",,0.562,>300,
+gnomad3__af_eas,"numeric: impute median + missing indicator, standardise",,0.562,>300,
+gnomad3__af_fin,"numeric: impute median + missing indicator, standardise",,0.562,>300,
+gnomad3__af_lat,"numeric: impute median + missing indicator, standardise",,0.5621,>300,
+gnomad3__af_nfe,"numeric: impute median + missing indicator, standardise",,0.5621,>300,
+gnomad3__af_oth,"numeric: impute median + missing indicator, standardise",,0.5621,>300,
+gnomad3__af_sas,"numeric: impute median + missing indicator, standardise",,0.562,>300,
+gnomad4__af,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__an,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__ac,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__nhomalt,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__af_afr,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__an_afr,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__ac_afr,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__nhomalt_afr,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__af_ami,"numeric: impute median + missing indicator, standardise",,0.7375,>300,
+gnomad4__an_ami,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__ac_ami,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__nhomalt_ami,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__af_amr,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__an_amr,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__ac_amr,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__nhomalt_amr,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__af_asj,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__an_asj,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__ac_asj,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__nhomalt_asj,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__af_eas,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__an_eas,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__ac_eas,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__nhomalt_eas,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__af_fin,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__an_fin,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__ac_fin,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__nhomalt_fin,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__af_mid,"numeric: impute median + missing indicator, standardise",,0.7377,>300,
+gnomad4__an_mid,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__ac_mid,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__nhomalt_mid,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__af_nfe,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__an_nfe,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__ac_nfe,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__nhomalt_nfe,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__af_sas,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__an_sas,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__ac_sas,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__nhomalt_sas,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__af_rem,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__an_rem,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__ac_rem,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+gnomad4__nhomalt_rem,"numeric: impute median + missing indicator, standardise",,0.7378,>300,
+grasp__phenotype,multi-hot (split on | or ;),,0.0216,>300,
+grasp__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0216,>300,
+gtex__gtex_gene,multi-hot (split on | or ;),,0.0289,>300,
+gtex__gtex_tissue,multi-hot (split on | or ;),,0.0289,>300,
+gwas_catalog__disease,exclude: identifier or free text,,0.0186,>300,
+gwas_catalog__or_beta,"numeric: impute median + missing indicator, standardise",,0.017,>300,
+gwas_catalog__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.0186,>300,
+gwas_catalog__pmid,"numeric: impute median + missing indicator, standardise",,0.0186,>300,
+gwas_catalog__init_samp,exclude: identifier or free text,,0.0186,>300,
+gwas_catalog__rep_samp,review: many levels,,0.0024,227,"338 Greater Middle Eastern (Mi (24); 11,863 British Bangladeshi or  (21); Up to 319,677 individuals (19)"
+gwas_catalog__risk_allele,one-hot (rare levels grouped),,0.0186,6,? (1781); A (669); T (635)
+gwas_catalog__ci,exclude: identifier or free text,,0.0168,>300,
+gwas_catalog__risk_allele_match,one-hot (rare levels grouped),,0.0186,2,True (2491); False (1399)
+gwas_catalog__all_annots,exclude: identifier or free text,,0.0186,>300,
+haploreg_afr__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0884,>300,
+haploreg_amr__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0831,>300,
+haploreg_asn__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0399,>300,
+haploreg_eur__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0589,>300,
+hg19__chrom,one-hot (rare levels grouped),,0.9998,24,chr1 (20062); chr2 (17712); chrX (14420)
+hg19__pos,"numeric: impute median + missing indicator, standardise",,0.9998,>300,
+hgdp__african_allele_freq,"numeric: impute median + missing indicator, standardise",,0.0001,11,0.813953488372093 (1); 0.972549019607843 (1); 0.0426356589147287 (1)
+hgdp__cs_asian_allele_freq,"numeric: impute median + missing indicator, standardise",,0.0001,11,0.8125 (1); 0.919597989949749 (1); 0.0875 (1)
+hgdp__east_asian_allele_freq,"numeric: impute median + missing indicator, standardise",,0.0001,11,0.897379912663755 (1); 0.934210526315789 (1); 0.0502183406113537 (1)
+hgdp__european_allele_freq,"numeric: impute median + missing indicator, standardise",,0.0001,11,0.573717948717949 (1); 0.909967845659164 (1); 0.169871794871795 (1)
+hgdp__middle_eastern_allele_freq,"numeric: impute median + missing indicator, standardise",,0.0001,11,0.616541353383459 (1); 0.912878787878788 (1); 0.142857142857143 (1)
+hgdp__native_american_allele_freq,"numeric: impute median + missing indicator, standardise",,0.0001,11,0.936507936507937 (1); 0.833333333333333 (1); 0.0158730158730159 (1)
+hgdp__oceanian_allele_freq,"numeric: impute median + missing indicator, standardise",,0.0001,9,1.0 (3); 0.571428571428571 (1); 0.982142857142857 (1)
+interpro__domain,multi-hot (split on | or ;),,0.0174,>300,
+interpro__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0174,>300,
+javierre_promoters__regions,multi-hot (split on | or ;),,0.0208,>300,
+linsight__value,"numeric: impute median + missing indicator, standardise",,0.0079,>300,
+litvar__rsid,exclude: identifier or free text,,0.8599,>300,
+litvar_full__rsid,review: many levels,,0.0014,285,rs758432471 (3); rs752746786 (3); rs760280006 (2)
+litvar_full__reference_count,"numeric: impute median + missing indicator, standardise",,0.0014,15,1.0 (122); 2.0 (63); 3.0 (38)
+litvar_full__pmids,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0014,236,"26740555,28719003 (13); 27467583 (5); 27397505 (5)"
+lrt__lrt_score,"numeric: impute median + missing indicator, standardise",,0.8671,>300,
+lrt__lrt_converted_rankscore,"numeric: impute median + missing indicator, standardise",,0.8671,>300,
+lrt__lrt_pred,one-hot (rare levels grouped),,0.8671,3,Neutral (93099); Damaging (79795); Unknown (8878)
+lrt__lrt_omega,"numeric: impute median + missing indicator, standardise",,0.8671,>300,
+metalr__score,"numeric: impute median + missing indicator, standardise",,0.9773,>300,
+metalr__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9773,>300,
+metalr__pred,one-hot (rare levels grouped),,0.9773,2,Tolerated (137319); Damaging (67559)
+metalr__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.4856,2,Moderate (67701); Supporting (34095)
+metalr__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.1992,2,Moderate (32032); Supporting (9730)
+metarnn__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9887,>300,
+metarnn__score,"numeric: impute median + missing indicator, standardise",,0.9887,>300,
+metarnn__pred,one-hot (rare levels grouped),,0.9887,2,Tolerated (139569); Damaging (67701)
+metarnn__rank_score,"numeric: impute median + missing indicator, standardise",,0.9887,>300,
+metarnn__all_annotations,exclude: identifier or free text,,0.9887,>300,
+metarnn__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.6258,3,Strong (90462); Moderate (32526); Supporting (8199)
+metarnn__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2993,3,Strong (38317); Moderate (18845); Supporting (5586)
+metasvm__score,"numeric: impute median + missing indicator, standardise",,0.9773,>300,
+metasvm__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9773,>300,
+metasvm__pred,one-hot (rare levels grouped),,0.9773,2,Tolerated (141123); Damaging (63759)
+metasvm__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2169,2,Moderate (37233); Supporting (8236)
+mirbase__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0001,1,miRNA_primary_transcript (24)
+mirbase__id,one-hot (rare levels grouped),,0.0001,11,MI0030983 (5); MI0022213 (4); MI0016415 (3)
+mirbase__name,one-hot (rare levels grouped),,0.0001,11,hsa-mir-9718 (5); hsa-mir-6501 (4); hsa-mir-3911 (3)
+mistic__score,"numeric: impute median + missing indicator, standardise",,0.9491,>300,
+mistic__pred,one-hot (rare levels grouped),,0.9491,2,Benign (132846); Deleterious (66121)
+mistic__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.6173,4,Moderate (81647); Supporting (36966); Strong (10645)
+mistic__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2495,3,Strong (27295); Moderate (16518); Supporting (8496)
+mitomap__disease,one-hot (rare levels grouped),,0.0,2,Recurrent pregnancy loss (1); Leigh Disease (1)
+mitomap__status,one-hot (rare levels grouped),,0.0,2,Reported (1); Cfrm [LP] (1)
+mitomap__pubmed,one-hot (rare levels grouped),,0.0,2,"28696810 (1); 11938446, 15972314, 18402672,  (1)"
+mupit__link,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.3977,>300,
+mupit__hugo,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.3965,>300,
+mutation_assessor__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.8657,>300,
+mutation_assessor__score,"numeric: impute median + missing indicator, standardise",,0.8657,>300,
+mutation_assessor__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.8657,>300,
+mutation_assessor__impact,one-hot (rare levels grouped),,0.8657,4,neutral (64293); medium (50152); low (41380)
+mutation_assessor__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.3458,2,Supporting (45654); Moderate (26849)
+mutation_assessor__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.1955,2,Moderate (22993); Supporting (17993)
+mutation_assessor__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.8657,>300,
+mutationtaster__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9806,>300,
+mutationtaster__score,"numeric: impute median + missing indicator, standardise",,0.9806,>300,
+mutationtaster__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9806,>300,
+mutationtaster__prediction,one-hot (rare levels grouped),,0.9806,4,Damaging (101810); Polymorphism (93711); Automatic Polymorphism (5920)
+mutationtaster__model,one-hot (rare levels grouped),,0.9806,3,simple_aae (191626); without_aae (12111); complex_aae (1842)
+mutationtaster__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2104,1,Supporting (44103)
+mutationtaster__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9806,>300,
+mutpred1__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.5966,>300,
+mutpred1__external_protein_id,exclude: identifier or free text,,0.5966,>300,
+mutpred1__amino_acid_substitution,exclude: identifier or free text,,0.5966,>300,
+mutpred1__mutpred_general_score,"numeric: impute median + missing indicator, standardise",,0.5966,>300,
+mutpred1__mutpred_rankscore,"numeric: impute median + missing indicator, standardise",,0.5966,>300,
+mutpred1__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2118,2,Supporting (26826); Moderate (17586)
+mutpred1__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2035,2,Moderate (29867); Supporting (12801)
+mutpred1__mutpred_top5_mechanisms,exclude: identifier or free text,,0.5966,>300,
+mutpred2__score,"numeric: impute median + missing indicator, standardise",,0.9603,>300,
+mutpred2__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9603,>300,
+mutpred2__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.5739,3,Moderate (52036); Strong (46324); Supporting (21960)
+mutpred2__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2519,3,Moderate (25643); Strong (20096); Supporting (7069)
+mutpred2__top5_mechanisms,multi-hot (split on | or ;),,0.9603,>300,
+mutpred2__all_annotations,multi-hot (split on | or ;),,0.9603,>300,
+ncer__score,"numeric: impute median + missing indicator, standardise",,0.9944,>300,
+ncrna__ncrnaclass,one-hot (rare levels grouped),,0.0012,7,"lincRNA (153); lincRNA,lincRNA (54); lincRNA,lincRNA,lincRNA (17)"
+ncrna__ncrnaname,review: many levels,,0.0012,135,"TCONS_l2_00008613:10,TCONS_l2_ (25); hsa-mir-220b (6); TCONS_l2_00011953:3 (6)"
+omim__omim_id,multi-hot (split on | or ;),,0.1623,>300,
+original_input__chrom,one-hot (rare levels grouped),,1.0,25,chr1 (20062); chr2 (17712); chrX (14427)
+original_input__pos,"numeric: impute median + missing indicator, standardise",,1.0,>300,
+original_input__ref_base,one-hot (rare levels grouped),,1.0,4,C (70752); G (69970); A (34764)
+original_input__alt_base,one-hot (rare levels grouped),,1.0,4,T (63000); A (62401); G (42135)
+pharmgkb__id,review: many levels,,0.0008,158,PA166157519 (3); PA166159611 (2); PA166157316 (2)
+pharmgkb__chemicals,multi-hot (split on | or ;),,0.0008,120,ivacaftor (18); methylphenidate (4); fluorouracil Platinum compound (4)
+pharmgkb__pheno_cat,multi-hot (split on | or ;),,0.0008,30,Efficacy (97); Metabolism/PK (14); Dosage (5)
+pharmgkb__drug_assoc,multi-hot (split on | or ;),,0.0008,157,"[[[[""ivacaftor"", ""https://www. (3); [[[[""methylphenidate"", ""https: (2); [[[[""glibenclamide"", ""https:// (2)"
+pharmgkb__has_sig,one-hot (rare levels grouped),,0.0008,2,no (97); yes (69)
+phastcons__phastcons100_vert,"numeric: impute median + missing indicator, standardise",,0.9885,>300,
+phastcons__phastcons100_vert_r,"numeric: impute median + missing indicator, standardise",,0.9885,>300,
+phastcons__phastcons470_mamm,"numeric: impute median + missing indicator, standardise",,0.9885,>300,
+phastcons__phastcons470_mamm_r,"numeric: impute median + missing indicator, standardise",,0.9885,>300,
+phastcons__phastcons17way_primate,"numeric: impute median + missing indicator, standardise",,0.9885,>300,
+phastcons__phastcons17way_primate_r,"numeric: impute median + missing indicator, standardise",,0.9885,>300,
+phdsnpg__prediction,one-hot (rare levels grouped),,0.9872,2,Pathogenic (115485); Benign (91477)
+phdsnpg__score,"numeric: impute median + missing indicator, standardise",,0.9872,>300,
+phdsnpg__fdr,"numeric: impute median + missing indicator, standardise",,0.9872,128,0.023 (15359); 0.026 (12773); 0.022 (9109)
+phdsnpg__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.494,2,Moderate (75907); Supporting (27647)
+phdsnpg__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2327,2,Moderate (26430); Supporting (22357)
+phylop__phylop100_vert,"numeric: impute median + missing indicator, standardise",,0.9057,>300,
+phylop__phylop100_vert_r,"numeric: impute median + missing indicator, standardise",,0.9057,>300,
+phylop__phylop470_mamm,"numeric: impute median + missing indicator, standardise",,0.9057,>300,
+phylop__phylop470_mamm_r,"numeric: impute median + missing indicator, standardise",,0.9057,>300,
+phylop__phylop17_primate,"numeric: impute median + missing indicator, standardise",,0.9057,>300,
+phylop__phylop17_primate_r,"numeric: impute median + missing indicator, standardise",,0.9057,>300,
+phylop__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.4199,2,Supporting (47956); Moderate (40079)
+phylop__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2043,2,Supporting (36682); Moderate (6153)
+polyphen2__hdiv_pred,one-hot (rare levels grouped),,0.894,3,B (95742); D (71819); P (19851)
+polyphen2__hvar_pred,one-hot (rare levels grouped),,0.894,3,B (107808); D (60012); P (19592)
+polyphen2__hdiv_rank,"numeric: impute median + missing indicator, standardise",,0.894,>300,
+polyphen2__hvar_rank,"numeric: impute median + missing indicator, standardise",,0.894,>300,
+polyphen2__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.894,>300,
+primateai__primateai_score,"numeric: impute median + missing indicator, standardise",,0.9392,>300,
+primateai__primateai_rankscore,"numeric: impute median + missing indicator, standardise",,0.9392,>300,
+primateai__primateai_pred,one-hot (rare levels grouped),,0.9392,2,T (162285); D (34605)
+primateai__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.458,2,Moderate (67379); Supporting (28643)
+primateai__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.1036,2,Supporting (19160); Moderate (2551)
+provean__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9586,>300,
+provean__uniprot,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9586,>300,
+provean__score,"numeric: impute median + missing indicator, standardise",,0.9586,>300,
+provean__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9586,>300,
+provean__prediction,one-hot (rare levels grouped),,0.9586,2,Neutral (124440); Damaging (76530)
+provean__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9586,>300,
+pseudogene__hugo,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0001,13,ENSG00000227766 (8); SLCO1B7 (5); CYCSP38 (3)
+pseudogene__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0001,13,ENST00000429656.1 (8); ENST00000648739.1 (5); ENST00000559840.1 (3)
+regeneron__ALL_AC,"numeric: impute median + missing indicator, standardise",,0.714,>300,
+regeneron__ALL_AN,"numeric: impute median + missing indicator, standardise",,0.714,>300,
+regeneron__ALL_AF,"numeric: impute median + missing indicator, standardise",,0.714,>300,
+regulomedb__ra,one-hot (rare levels grouped),,0.0048,13,5 (367); 4 (359); 3a (79)
+regulomedb__tf_binding,one-hot (rare levels grouped),,0.0048,2,True (569); False (446)
+regulomedb__dnase_peak,one-hot (rare levels grouped),,0.0048,2,True (871); False (144)
+regulomedb__motif,one-hot (rare levels grouped),,0.0048,2,False (698); True (317)
+regulomedb__dnase_footprint,one-hot (rare levels grouped),,0.0048,2,False (889); True (126)
+regulomedb__eqtl,one-hot (rare levels grouped),,0.0048,2,False (988); True (27)
+regulomedb__matched_tf_motif,one-hot (rare levels grouped),,0.0048,2,False (993); True (22)
+regulomedb__matched_dnase_footprint,one-hot (rare levels grouped),,0.0048,2,False (1002); True (13)
+repeat__repeatclass,one-hot (rare levels grouped),,0.0134,8,Simple_repeat (1905); Low_complexity (342); LINE (257)
+repeat__repeatfamily,one-hot (rare levels grouped),,0.0134,22,Simple_repeat (1905); Low_complexity (342); Alu (127)
+repeat__repeatname,exclude: identifier or free text,,0.0134,>300,
+revel__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9613,>300,
+revel__score,"numeric: impute median + missing indicator, standardise",,0.9613,>300,
+revel__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9613,>300,
+revel__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.5594,4,Moderate (85182); Supporting (21159); Strong (10187)
+revel__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2512,3,Moderate (23857); Strong (19969); Supporting (8846)
+revel__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9613,>300,
+segway__sum_score,"numeric: impute median + missing indicator, standardise",,0.1674,>300,
+segway__mean_score,"numeric: impute median + missing indicator, standardise",,0.1674,>300,
+sift__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9617,>300,
+sift__prediction,one-hot (rare levels grouped),,0.9617,2,Tolerated (114004); Damaging (87611)
+sift__confidence,one-hot (rare levels grouped),,0.9617,2,High (151442); Low (50173)
+sift__score,"numeric: impute median + missing indicator, standardise",,0.9617,>300,
+sift__rankscore,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9617,>300,
+sift__med,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9617,236,4.32 (8378); 2.62 (4349); 2.63 (4226)
+sift__seqs,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9617,>300,
+sift__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.5045,2,Moderate (64845); Supporting (40928)
+sift__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2061,2,Moderate (32561); Supporting (10645)
+sift__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9617,>300,
+sift__multsite,one-hot (rare levels grouped),,0.7056,1,True (147924)
+siphy__pi,multi-hot (split on | or ;),,0.984,>300,
+siphy__logodds,"numeric: impute median + missing indicator, standardise",,0.984,>300,
+siphy__logodds_rank,"numeric: impute median + missing indicator, standardise",,0.984,>300,
+spliceai__ds_ag,"numeric: impute median + missing indicator, standardise",,0.0513,>300,
+spliceai__ds_al,"numeric: impute median + missing indicator, standardise",,0.0513,>300,
+spliceai__ds_dg,"numeric: impute median + missing indicator, standardise",,0.0513,>300,
+spliceai__ds_dl,"numeric: impute median + missing indicator, standardise",,0.0513,>300,
+spliceai__dp_ag,"numeric: impute median + missing indicator, standardise",,0.0513,101,-2.0 (820); 2.0 (819); 0.0 (615)
+spliceai__dp_al,"numeric: impute median + missing indicator, standardise",,0.0513,101,0.0 (642); -1.0 (377); 1.0 (341)
+spliceai__dp_dg,"numeric: impute median + missing indicator, standardise",,0.0513,101,2.0 (786); -2.0 (749); 1.0 (590)
+spliceai__dp_dl,"numeric: impute median + missing indicator, standardise",,0.0513,101,0.0 (1503); 1.0 (522); -1.0 (454)
+swissprot_binding__uniprotkb,multi-hot (split on | or ;),,0.0303,>300,
+swissprot_binding__act,review: many levels,,0.0008,31,Proton acceptor (42); Nucleophile (25); Charge relay system (24)
+swissprot_binding__ca,multi-hot (split on | or ;),,0.0007,40,2 (18); 4;calcium-binding region_21-32 (15); calcium-binding region_99-208 (15)
+swissprot_binding__dna,review: many levels,,0.0096,46,Homeobox (456); Fork-head (270); DNA-binding region_102-292 (267)
+swissprot_binding__metal,multi-hot (split on | or ;),,0.002,57,Zinc (79); Calcium (54); Iron (heme axial ligand) (28)
+swissprot_binding__np,review: many levels,,0.0052,32,ATP (387); GTP (290); FAD (88)
+swissprot_binding__zn,review: many levels,,0.0116,150,UBR-type (169); RING-type (161); C2H2-type 2 (153)
+swissprot_binding__pubmed,multi-hot (split on | or ;),,0.0031,170,29276034 (41); 1474585;27564677 (37); 22431598;22566140 (27)
+swissprot_binding__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0303,>300,
+swissprot_domains__uniprotkb,multi-hot (split on | or ;),,0.4645,>300,
+swissprot_domains__domain,multi-hot (split on | or ;),,0.3122,>300,
+swissprot_domains__intramem,one-hot (rare levels grouped),,0.0031,26,Pore-forming (404); Helical (111); Discontinuously helical (52)
+swissprot_domains__motif,review: many levels,,0.0032,136,Selectivity filter (93); Nuclear localization signal (80); Nuclear export signal (48)
+swissprot_domains__peptide,multi-hot (split on | or ;),,0.0008,87,Insulin B chain (14); Insulin A chain (11); Short peptide from AAT (9)
+swissprot_domains__repeat,multi-hot (split on | or ;),,0.0466,>300,
+swissprot_domains__topo,one-hot (rare levels grouped),,0.1554,16,Extracellular (14599); Cytoplasmic (14533); Lumenal (2290)
+swissprot_domains__transmem,one-hot (rare levels grouped),,0.0474,4,Helical (9911); Discontinuously helical (11); Beta stranded (9)
+swissprot_domains__pubmed,multi-hot (split on | or ;),,0.0206,>300,
+swissprot_domains__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.4645,>300,
+swissprot_ptm__uniprotkb,multi-hot (split on | or ;),,0.0336,>300,
+swissprot_ptm__crosslnk,multi-hot (split on | or ;),,0.0003,7,Glycyl lysine isopeptide (Lys- (53); Glycyl lysine isopeptide (Lys- (7); Glycyl lysine isopeptide (Lys- (3)
+swissprot_ptm__disulfid,multi-hot (split on | or ;),,0.0118,>300,
+swissprot_ptm__carbohyd,one-hot (rare levels grouped),,0.0012,20,N-linked (GlcNAc...) asparagin (203); O-linked (GalNAc...) threonine (16); O-linked (GalNAc...) serine (7)
+swissprot_ptm__init,one-hot (rare levels grouped),,0.0012,1,Removed (259)
+swissprot_ptm__lipid,one-hot (rare levels grouped),,0.0001,4,S-palmitoyl cysteine (7); N-myristoyl glycine (4); GPI-anchor amidated serine (2)
+swissprot_ptm__propep,one-hot (rare levels grouped),,0.0025,24,Removed in mature form (154); C-terminal propeptide (136); Activation peptide (75)
+swissprot_ptm__signal,multi-hot (split on | or ;),,0.0104,149,signal peptide_1-22 (170); signal peptide_1-23 (168); signal peptide_1-21 (141)
+swissprot_ptm__transit,one-hot (rare levels grouped),,0.0033,2,Mitochondrion (698); Peroxisome (4)
+swissprot_ptm__pubmed,multi-hot (split on | or ;),,0.0093,>300,
+swissprot_ptm__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.0336,>300,
+thousandgenomes__af,"numeric: impute median + missing indicator, standardise",,0.2747,>300,
+thousandgenomes__afr_af,"numeric: impute median + missing indicator, standardise",,0.2747,>300,
+thousandgenomes__amr_af,"numeric: impute median + missing indicator, standardise",,0.2747,>300,
+thousandgenomes__eas_af,"numeric: impute median + missing indicator, standardise",,0.2747,>300,
+thousandgenomes__eur_af,"numeric: impute median + missing indicator, standardise",,0.2747,>300,
+thousandgenomes__sas_af,"numeric: impute median + missing indicator, standardise",,0.2747,>300,
+thousandgenomes_ad_mixed_american__clm_af,"numeric: impute median + missing indicator, standardise",,0.2747,242,0.0 (40025); 0.005319148936170213 (6133); 0.010638297872340424 (2488)
+thousandgenomes_ad_mixed_american__mxl_af,"numeric: impute median + missing indicator, standardise",,0.2747,160,0.0 (43882); 0.0078125 (5188); 0.015625 (1472)
+thousandgenomes_ad_mixed_american__pel_af,"numeric: impute median + missing indicator, standardise",,0.2747,221,0.0 (45051); 0.0058823529411764705 (4695); 0.01176470588235294 (1123)
+thousandgenomes_ad_mixed_american__pur_af,"numeric: impute median + missing indicator, standardise",,0.2747,269,0.0 (37942); 0.004807692307692308 (6275); 0.009615384615384616 (2896)
+thousandgenomes_african__asw_af,"numeric: impute median + missing indicator, standardise",,0.2747,173,0.0 (37055); 0.00819672131147541 (5589); 0.01639344262295082 (2849)
+thousandgenomes_african__acb_af,"numeric: impute median + missing indicator, standardise",,0.2747,255,0.0 (35203); 0.005208333333333333 (5033); 0.010416666666666666 (2425)
+thousandgenomes_african__esn_af,"numeric: impute median + missing indicator, standardise",,0.2747,264,0.0 (37834); 0.005050505050505051 (3035); 0.010101010101010102 (1908)
+thousandgenomes_african__gwd_af,"numeric: impute median + missing indicator, standardise",,0.2747,297,0.0 (37883); 0.004424778761061947 (3284); 0.008849557522123894 (1744)
+thousandgenomes_african__lwk_af,"numeric: impute median + missing indicator, standardise",,0.2747,256,0.0 (37629); 0.005050505050505051 (3640); 0.010101010101010102 (2053)
+thousandgenomes_african__msl_af,"numeric: impute median + missing indicator, standardise",,0.2747,228,0.0 (38258); 0.0058823529411764705 (3184); 0.01176470588235294 (2131)
+thousandgenomes_african__yri_af,"numeric: impute median + missing indicator, standardise",,0.2747,280,0.0 (37378); 0.004629629629629629 (3101); 0.00925925925925926 (1863)
+thousandgenomes_east_asian__cdx_af,"numeric: impute median + missing indicator, standardise",,0.2747,240,0.0 (48249); 0.005376344086021506 (1776); 0.010752688172043012 (865)
+thousandgenomes_east_asian__chb_af,"numeric: impute median + missing indicator, standardise",,0.2747,260,0.0 (47187); 0.0048543689320388345 (2537); 0.009708737864077667 (910)
+thousandgenomes_east_asian__jpt_af,"numeric: impute median + missing indicator, standardise",,0.2747,256,0.0 (48142); 0.004807692307692308 (1761); 0.009615384615384616 (744)
+thousandgenomes_east_asian__khv_af,"numeric: impute median + missing indicator, standardise",,0.2747,257,0.0 (47437); 0.005050505050505051 (2377); 0.010101010101010102 (853)
+thousandgenomes_east_asian__chs_af,"numeric: impute median + missing indicator, standardise",,0.2747,261,0.0 (47412); 0.004761904761904762 (2352); 0.009523809523809525 (810)
+thousandgenomes_european__gbr_af,"numeric: impute median + missing indicator, standardise",,0.2747,233,0.0 (44527); 0.005494505494505495 (3467); 0.01098901098901099 (1654)
+thousandgenomes_european__ibs_af,"numeric: impute median + missing indicator, standardise",,0.2747,270,0.0 (42628); 0.004672897196261682 (4690); 0.009345794392523364 (1842)
+thousandgenomes_european__fin_af,"numeric: impute median + missing indicator, standardise",,0.2747,252,0.0 (44724); 0.005050505050505051 (3010); 0.010101010101010102 (1369)
+thousandgenomes_european__tsi_af,"numeric: impute median + missing indicator, standardise",,0.2747,269,0.0 (43280); 0.004672897196261682 (4303); 0.009345794392523364 (1716)
+thousandgenomes_european__ceu_af,"numeric: impute median + missing indicator, standardise",,0.2747,251,0.0 (43804); 0.005050505050505051 (3823); 0.010101010101010102 (1744)
+thousandgenomes_south_asian__beb_af,"numeric: impute median + missing indicator, standardise",,0.2747,219,0.0 (44702); 0.005813953488372093 (3925); 0.011627906976744186 (1390)
+thousandgenomes_south_asian__gih_af,"numeric: impute median + missing indicator, standardise",,0.2747,255,0.0 (45025); 0.0048543689320388345 (3128); 0.009708737864077667 (1355)
+thousandgenomes_south_asian__itu_af,"numeric: impute median + missing indicator, standardise",,0.2747,257,0.0 (45157); 0.004901960784313725 (3207); 0.00980392156862745 (1298)
+thousandgenomes_south_asian__pjl_af,"numeric: impute median + missing indicator, standardise",,0.2747,232,0.0 (44228); 0.005208333333333333 (3881); 0.010416666666666666 (1460)
+thousandgenomes_south_asian__stu_af,"numeric: impute median + missing indicator, standardise",,0.2747,256,0.0 (45193); 0.004901960784313725 (3070); 0.00980392156862745 (1328)
+ucscgenomebrowser__link,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",1.0,>300,
+uk10k_cohort__uk10k_twins_ac,"numeric: impute median + missing indicator, standardise",,0.1403,>300,
+uk10k_cohort__uk10k_twins_af,"numeric: impute median + missing indicator, standardise",,0.1403,>300,
+uk10k_cohort__uk10k_alspac_ac,"numeric: impute median + missing indicator, standardise",,0.1403,>300,
+uk10k_cohort__uk10k_alspac_af,"numeric: impute median + missing indicator, standardise",,0.1403,>300,
+uk10k_cohort__uk10k_ac,"numeric: impute median + missing indicator, standardise",,0.1403,>300,
+uk10k_cohort__uk10k_af,"numeric: impute median + missing indicator, standardise",,0.1403,>300,
+uniprot_domain__domain,multi-hot (split on | or ;),,0.3278,>300,
+varity_r__varity_r,"numeric: impute median + missing indicator, standardise",,0.892,>300,
+varity_r__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.5143,3,Moderate  (47279); Strong (37757); Supporting (22775)
+varity_r__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.252,3,Moderate (24663); Strong (15585); Supporting (12586)
+varity_r__varity_er,"numeric: impute median + missing indicator, standardise",,0.892,>300,
+varity_r__varity_r_loo,"numeric: impute median + missing indicator, standardise",,0.892,>300,
+varity_r__varity_er_loo,"numeric: impute median + missing indicator, standardise",,0.892,>300,
+varity_r__p_vid,exclude: identifier or free text,,0.892,>300,
+vest__transcript,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9601,>300,
+vest__score,"numeric: impute median + missing indicator, standardise",,0.9601,>300,
+vest__pval,review: candidate drop,"rank, p-value or derived copy of a score; redundant if the score is kept",0.9601,>300,
+vest__bp4_benign,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.5501,2,Moderate (98952); Supporting (16365)
+vest__pp3_pathogenic,review: candidate drop,ACMG-style threshold on the same annotator's score; redundant with the score,0.2751,3,Moderate (27880); Strong (16685); Supporting (13104)
+vest__all,exclude: identifier or free text,"kept in table for grouping and tracing, not a feature",0.9601,>300,
+vista_enhancer__element,one-hot (rare levels grouped),,0.0002,14,element 2268 (11); element 2123 (7); element 1948 (7)
+vista_enhancer__features,multi-hot (split on | or ;),,0.0002,14,dorsal root ganglion[4/5] | tr (11); heart[3/4] (7); heart[7/10] (7)

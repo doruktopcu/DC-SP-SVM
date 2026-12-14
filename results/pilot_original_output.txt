@@ -1,0 +1,31 @@
+== spsvm_pilot.py
+
+== WDBC (30 feats)
+Linear SVM, all features                96.61 ± 1.32
+RBF SVM, all features                   97.00 ± 1.01
+PCA-2 + RBF SVM                         91.96 ± 2.44
+PLS-2 + RBF SVM                         95.88 ± 1.56
+One-shot SVM dirs (2D) + RBF            96.69 ± 1.49
+Sequential SVM, 2D, 1 feat/stage        96.14 ± 1.72
+Sequential SVM, 2D, 10 feats/stage      96.94 ± 0.92
+Sequential SVM, 3D, 10 feats/stage      96.95 ± 0.99
+
+== Synthetic (150 feats)
+Linear SVM, all features                68.15 ± 1.75
+RBF SVM, all features                   79.28 ± 1.29
+PCA-2 + RBF SVM                         61.09 ± 1.24
+PLS-2 + RBF SVM                         69.53 ± 1.93
+One-shot SVM dirs (2D) + RBF            68.86 ± 1.57
+Sequential SVM, 2D, 1 feat/stage        68.59 ± 1.48
+Sequential SVM, 2D, 10 feats/stage      68.35 ± 1.93
+Sequential SVM, 3D, 10 feats/stage      68.48 ± 1.80
+
+== spsvm_pilot_kernel.py
+== WDBC
+  RBF SVM, all features         97.00 ± 1.01
+  Linear sequential, 2D         96.94 ± 0.92
+  Kernel sequential, 2D         96.91 ± 1.10
+== Synthetic-150
+  RBF SVM, all features         79.28 ± 1.29
+  Linear sequential, 2D         68.35 ± 1.93
+  Kernel sequential, 2D         75.37 ± 1.33

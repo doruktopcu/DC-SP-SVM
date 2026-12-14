@@ -1,0 +1,18 @@
+\begin{tabular}{@{}lcccr@{}}
+\toprule
+Method & Bal.\ acc.\ (\%) & MCC & ROC-AUC & Fit (s) \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{No class weights (default threshold)}} \\
+\quad Logistic regression & 93.91 $\pm$ 0.71 & 0.880 & 0.9870 & 0.8 \\
+\quad Linear SVM & 93.85 $\pm$ 0.69 & 0.879 & 0.9869 & 2.1 \\
+\quad RBF-SVM & 94.27 $\pm$ 0.67 & 0.885 & 0.9803 & 418 \\
+\quad SP-SVM, main (2D map) & 94.14 $\pm$ 0.67 & 0.885 & 0.9875 & 6,852 \\
+\quad Gaussian naive Bayes & 90.18 $\pm$ 0.99 & 0.765 & 0.9582 & 0.6 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Balanced class weights}} \\
+\quad Logistic regression & 94.60 $\pm$ 0.66 & 0.874 & 0.9870 & 0.8 \\
+\quad Linear SVM & 94.61 $\pm$ 0.66 & 0.874 & 0.9870 & 1.8 \\
+\quad RBF-SVM & 94.79 $\pm$ 0.65 & 0.877 & 0.9800 & 527 \\
+\quad SP-SVM, main (2D map) & 94.84 $\pm$ 0.60 & 0.878 & 0.9877 & 9,146 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,63 @@
+\section{The 29 model features}
+\label{app:features}
+
+Table~\ref{tab:features} lists every feature with the transform applied before modelling, the share of missing values by class, and the class medians. Several features are strongly informative on their own: the medians of the conservation scores and of the AlphaMissense score differ sharply between the classes, and for the allele frequencies the missingness itself separates the classes. The module versions are in Table~\ref{tab:modules}.
+
+\input{tables/tab_features}
+
+\section{Statistical comparison with SP-SVM}
+\label{app:wilcoxon}
+
+Table~\ref{tab:wilcoxon} gives, for every method of the main comparison, the mean paired difference to SP-SVM with the RBF final classifier over the same 15 gene-disjoint folds (positive: the method is better than SP-SVM), with Holm-corrected $p$ values from paired Wilcoxon signed-rank tests over the family of all these comparisons.
+
+\begin{table}[!htb]
+\centering
+\caption{Paired comparison of each method with SP-SVM (3 stages, 2D map, RBF final classifier), 15 folds. Holm correction over the family of comparisons in the table.}
+\label{tab:wilcoxon}
+\small
+\input{tables/tab_wilcoxon}
+\end{table}
+
+\section{Scripts and outputs}
+\label{app:scripts}
+
+Table~\ref{tab:scripts} lists the scripts that produce the data files, results and figures of this report, in the order in which they are run. Every script reads its inputs from the project folders, fixes its seeds, and writes its result to a new file.
+
+\begin{table}[!htb]
+\centering
+\caption{Scripts (in \texttt{scripts/} unless stated) and what they produce.}
+\label{tab:scripts}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{7.3cm}@{}}
+\toprule
+Script & Output \\
+\midrule
+\texttt{link\_\allowbreak{}opencravat\_\allowbreak{}labels.py} & annotations linked to the ClinVar download \\
+\texttt{eda\_\allowbreak{}columns.py} & profile of all 781 columns (\texttt{results/eda\_\allowbreak{}columns.csv}) \\
+\texttt{preprocess\_\allowbreak{}features.py} & column decisions, processed table (671 columns) \\
+\texttt{survey\_\allowbreak{}encoding.py}, \texttt{propose\_\allowbreak{}encoding.py} & encoding plan (\texttt{results/encoding\_\allowbreak{}plan\_\allowbreak{}final.csv}) \\
+\texttt{apply\_\allowbreak{}candidate\_\allowbreak{}drops.py} & processed table version 2 (575 columns) \\
+\texttt{extract\_\allowbreak{}groups.py} & ID, label and feature-group extract (52 columns) \\
+\texttt{draw\_\allowbreak{}subsample.py} & balanced subsample (10,000 variants) and counts \\
+\texttt{eda\_\allowbreak{}figures.py}, \texttt{data\_\allowbreak{}summary.py}, \texttt{data\_\allowbreak{}manifest.py} & EDA figures, descriptive tables, file checksums \\
+\texttt{run\_\allowbreak{}baselines\_\allowbreak{}prelim.py}, \texttt{run\_\allowbreak{}baselines\_\allowbreak{}lowdim\_\allowbreak{}prelim.py} & baseline results on 15 folds \\
+\texttt{run\_\allowbreak{}spsvm\_\allowbreak{}prelim.py} & SP-SVM main results and maps \\
+\texttt{run\_\allowbreak{}spsvm\_\allowbreak{}variants.py} & final classifier, cross-fitting, linear stages, group orders \\
+\texttt{run\_\allowbreak{}step5\_\allowbreak{}residual.py}, \texttt{run\_\allowbreak{}step6\_\allowbreak{}d3.py} & residual coordinate; $d=3,4$ \\
+\texttt{run\_\allowbreak{}nested\_\allowbreak{}final.py} & nested choice of the final classifier \\
+\texttt{classification\_\allowbreak{}report.py}, \texttt{classification\_\allowbreak{}report\_\allowbreak{}compare.py} & per-class precision, recall, F1 \\
+\texttt{time\_\allowbreak{}benchmark.py} & fit and predict times \\
+\texttt{run\_\allowbreak{}missense\_\allowbreak{}only\_\allowbreak{}sensitivity.py} & missense-only subsample and results \\
+\texttt{run\_\allowbreak{}full\_\allowbreak{}data.py} & all-variants run (linear models) and 30k run (all methods) \\
+\texttt{run\_\allowbreak{}robustness.py} & the two-stage design on three fresh 10k draws and on 30k variants \\
+\texttt{build\_\allowbreak{}clean\_\allowbreak{}dataset.py}, \texttt{export\_\allowbreak{}blosum62.py} & clean dataset, funnel, substitution features \\
+\texttt{run\_\allowbreak{}standard.py}, \texttt{summarise\_\allowbreak{}standard.py}, \texttt{run\_\allowbreak{}interpret.py} & standard benchmark, stage $\gamma$, interpretability \\
+\texttt{run\_\allowbreak{}remaining.py} (modes pilot, pilotcheck, leakage, calibration, rfe, orth, indicator, stagesize, partition, greedy, tuned) & the remaining studies of Section~\ref{sec:remaining} \\
+\texttt{pilot/spsvm\_\allowbreak{}pilot.py}, \texttt{pilot/spsvm\_\allowbreak{}pilot\_\allowbreak{}kernel.py} & the original pilot scripts \\
+\texttt{check\_\allowbreak{}env\_\allowbreak{}consistency.py} & comparison of two scikit-learn versions \\
+\texttt{quick\_\allowbreak{}try\_\allowbreak{}wdbc.py} & second dataset (breast cancer) \\
+\texttt{make\_\allowbreak{}report\_\allowbreak{}tables.py}, \texttt{figures\_\allowbreak{}report.py} & tables and flow charts of this report \\
+\texttt{src/spsvm/} (\texttt{estimator.py}, \texttt{baselines.py}, \texttt{feature\_\allowbreak{}groups.py}) and \texttt{tests/} & the estimator, the baselines, the group configuration and 29 unit tests \\
+\bottomrule
+\end{tabular}
+\end{table}

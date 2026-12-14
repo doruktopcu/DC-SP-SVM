@@ -1,0 +1,5 @@
+draw,n,overlap_with_earlier,genes,pathogenic,benign
+clean_10k_seed0,10000,0,,,
+clean_10k_seed21_disjoint,10000,0,3932.0,5000.0,5000.0
+clean_10k_seed22_disjoint,10000,0,4016.0,5000.0,5000.0
+clean_10k_seed23_disjoint,10000,0,4000.0,5000.0,5000.0

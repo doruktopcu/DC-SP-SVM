@@ -1,0 +1,11 @@
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Variant (against the same method with indicators) & Bal.\ acc.\ (\%) & $\Delta$ Bal.\ acc.\ (pts) & $\Delta$ ROC-AUC \\
+\midrule
+SP-SVM, logistic final, no missing indicators & 92.68 & $-1.39$ ($<0.001$) & $-0.0059$ ($<0.001$) \\
+SP-SVM, logistic final, skip a stage if its whole group is missing & 93.38 & $-0.69$ ($<0.001$) & $-0.0052$ ($<0.001$) \\
+SP-SVM, skip, and no missing indicators & 92.40 & $-1.67$ ($<0.001$) & $-0.0087$ ($<0.001$) \\
+Logistic regression, no missing indicators & 92.72 & $-1.42$ ($<0.001$) & $-0.0074$ ($<0.001$) \\
+RBF-SVM, no missing indicators & 93.29 & $-1.21$ ($<0.001$) & $-0.0053$ ($<0.001$) \\
+\bottomrule
+\end{tabular}

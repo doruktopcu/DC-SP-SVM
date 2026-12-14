@@ -1,0 +1,6 @@
+metric,mean,std,n_folds,git_commit,python,sklearn,numpy,pandas
+balanced_accuracy,0.8978,0.0083,15,5377dbe+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+macro_f1,0.8969,0.0094,15,5377dbe+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+mcc,0.7949,0.0175,15,5377dbe+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+roc_auc,0.9276,0.0114,15,5377dbe+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3
+coord_correlation,0.858,0.0195,15,5377dbe+uncommitted,3.12.1,1.6.0,1.26.4,2.2.3

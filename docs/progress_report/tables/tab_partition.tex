@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Stage partition (logistic final) & Bal.\ acc.\ (\%) & ROC-AUC & $\Delta$ Bal.\ acc.\ (pts) & $\Delta$ ROC-AUC \\
+\midrule
+1 stage (C+A+P) & 94.38 & 0.9856 & $+0.32$ (0.008) & $+0.0020$ ($<0.001$) \\
+2 stages (C+A | P) & 94.19 & 0.9843 & $+0.12$ & $+0.0008$ ($<0.001$) \\
+2 stages (C | A+P) & 94.51 & 0.9857 & $+0.44$ ($<0.001$) & $+0.0022$ ($<0.001$) \\
+3 stages (C | A | P), reference & 94.07 & 0.9836 & --- & --- \\
+6 stages (each group halved) & 93.80 & 0.9828 & $-0.27$ (0.008) & $-0.0008$ ($<0.001$) \\
+\midrule
+\textbf{Partition chosen in each fold (nested CV)} & \textbf{94.50} & \textbf{0.9857} & $+0.43$ ($<0.001$) & $+0.0022$ ($<0.001$) \\
+RBF-SVM, all 29 features (comparison) & 94.50 & 0.9826 & & \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,4 @@
+variant,balanced_accuracy_mean,balanced_accuracy_std,macro_f1_mean,macro_f1_std,mcc_mean,mcc_std,roc_auc_mean,roc_auc_std,diff_roc_auc_vs_fixed_rbf,p_holm_roc_auc_vs_fixed_rbf,diff_balanced_accuracy_vs_fixed_rbf,p_holm_balanced_accuracy_vs_fixed_rbf
+fixed_logreg_final,0.940688,0.003424,0.940236,0.003444,0.880695,0.006838,0.983564,0.002505,0.024795,0.000122,-0.000648,0.110718
+fixed_rbf_final,0.941336,0.003428,0.940872,0.003442,0.882012,0.006816,0.95877,0.003033,,,,
+nested_final,0.940688,0.003424,0.940236,0.003444,0.880695,0.006838,0.983564,0.002505,0.024795,0.000122,-0.000648,0.110718

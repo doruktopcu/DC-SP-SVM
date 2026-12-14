@@ -1,0 +1,2 @@
+variant,balanced_accuracy_mean,balanced_accuracy_std,macro_f1_mean,macro_f1_std,mcc_mean,mcc_std,roc_auc_mean,roc_auc_std,coord_correlation_mean,coord_correlation_std,diff_balanced_accuracy_vs_ref,p_holm_balanced_accuracy_vs_ref,diff_roc_auc_vs_ref,p_holm_roc_auc_vs_ref,reference
+greedy_order_logistic_final,0.941268,0.005034,0.940834,0.00529,0.881869,0.010468,0.984344,0.002638,0.956356,0.010131,0.000579,0.488708,0.00078,0.083252,SP-SVM logistic final

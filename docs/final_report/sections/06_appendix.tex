@@ -1,0 +1,137 @@
+\section{Data details}
+\label{app:data}
+
+\paragraph{Module versions} Annotation depends on the version of each resource. Table~\ref{tab:modules} lists the OpenCRAVAT modules behind the features, the predictors excluded by the audit, and the ClinVar module; all versions are read from the result database.
+
+\begin{table}[!htb]
+\centering
+\caption{OpenCRAVAT module versions.}
+\label{tab:modules}
+\small
+\input{tables/tab_modules}
+\end{table}
+
+\paragraph{Labels, review status and consequence before cleaning} Tables~\ref{tab:labels}--\ref{tab:so} describe the 209,640 annotated variants before the cleaning standard: the classification strings and the label each receives, the review status, and the consequence on the primary transcript. Rule R5 of Section~\ref{sec:clean} removes every row of Table~\ref{tab:so} other than missense.
+
+\begin{table}[!htb]
+\centering
+\caption{ClinVar germline classifications of the 209,640 annotated variants and the label assigned. $^a$Combined or qualified strings such as ``Pathogenic; drug response''.}
+\label{tab:labels}
+\small
+\input{tables/tab_labels}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\caption{Review status of the 209,640 annotated variants.}
+\label{tab:review}
+\small
+\input{tables/tab_review}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\caption{Consequence on the OpenCRAVAT primary transcript of the labelled variants before cleaning. MIS: missense; SYN: synonymous; INT: intron; MLO: start lost; STG: stop gained; SPL: splice site; UT3, UT5: untranslated regions; none: no gene symbol.}
+\label{tab:so}
+\small
+\input{tables/tab_consequence}
+\end{table}
+
+\paragraph{The 29 features} Table~\ref{tab:features} lists every feature with its transform, its missing share by class and its class medians in the main subsample. Several features separate the classes on their own (the conservation scores and AlphaMissense), and for the allele frequencies the missingness itself separates them.
+
+\input{tables/tab_features}
+
+\paragraph{Files} Table~\ref{tab:manifest} identifies every data file by its SHA-256 checksum. The data folder is not in the version-controlled repository (size, third-party database); the processing log (\texttt{data\_preprocess.md}, Steps 1--13), the extraction record (\texttt{EXTRACTION.md}) and the table of column decisions are kept next to the data.
+
+\begin{table}[!htb]
+\centering
+\caption{Data files behind the report (read-only after creation).}
+\label{tab:manifest}
+\input{tables/tab_manifest}
+\end{table}
+
+\section{Pilot reproduction}
+\label{app:pilot}
+
+The proposal's pilot compared SP-SVM with baselines on the Wisconsin breast cancer data (WDBC, 30 features) and a synthetic set (150 features, \texttt{make\_classification} with 20 informative and 30 redundant features, three clusters per class), over ten stratified 70/30 splits with stages of ten features. Table~\ref{tab:pilot} compares the pilot's numbers with the refactored estimator. Kernel-stage SP-SVM and all baselines reproduce exactly. Linear stages differ on the synthetic data (60.5\% against 68.4\%) because the estimator cross-fits the stage scores and the pilot did not; with cross-fitting switched off the estimator gives 68.5\%. Cross-fitting therefore costs accuracy for linear stages on these data; why was not studied further, since linear stages are not the main design.
+
+\begin{table}[!htb]
+\centering
+\caption{Pilot reproduction: balanced accuracy (\%), mean over ten splits. ``Pilot'': numbers of the proposal; ``estimator'': the refactored estimator of this report.}
+\label{tab:pilot}
+\small
+\input{tables/tab_pilot}
+\end{table}
+
+\section{Reproducibility}
+\label{app:repro}
+
+\begin{sloppypar}
+Table~\ref{tab:scripts} lists the scripts in the order they are run. Every script fixes its seeds, writes a new file, and records the Python and package versions and the git commit in its results. The final benchmark is run as \texttt{python scripts/run\_final.py <mode> <repeat> <subsample>} for the modes \texttt{core}, \texttt{order}, \texttt{tuned}, \texttt{calib}, \texttt{leak} (main subsample), \texttt{robust} (disjoint and 30k subsamples) and \texttt{full} (all clean variants), each for repeats 0, 1 and 2, then \texttt{timing} alone; \texttt{summarise\_final.py}, \texttt{make\_final\_tables.py} and \texttt{figures\_final.py} then build the tables and figures.
+\end{sloppypar}
+
+\begin{sloppypar}
+\paragraph{Code availability} The code, the unit tests, every results file behind the tables and figures, a lab notebook that cites the file behind each number, and the sources of this report and of the slides are in the project's git repository (\texttt{github.com/doruktopcu/SPSVM-ClinVar}, private; access on request), at the tag \texttt{v1.0} for this version of the report. Its \texttt{README.md} gives the environment and the order of the commands. Rerunning \texttt{make\_final\_tables.py} on the committed results files rebuilds every table of this report and the numbers of the slides unchanged. The data files of Table~\ref{tab:manifest} are not in the repository; they can be rebuilt from the ClinVar download and OpenCRAVAT with the scripts of Table~\ref{tab:scripts}, and checked against the checksums.
+\end{sloppypar}
+
+\begin{table}[!htb]
+\centering
+\caption{Scripts (in \texttt{scripts/} unless stated) and what they produce.}
+\label{tab:scripts}
+\footnotesize
+\begin{tabular}{@{}p{4.6cm}p{8.4cm}@{}}
+\toprule
+Script & Output \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Data}} \\
+\texttt{link\_opencravat\_labels.py} & OpenCRAVAT rows joined to the ClinVar labels by input line \\
+\texttt{eda\_columns.py}, \texttt{preprocess\_features.py}, \texttt{apply\_candidate\_drops.py} & column profile; 110 and then 96 columns dropped \\
+\texttt{extract\_groups.py} & identifier, label and feature-group columns \\
+\texttt{export\_blosum62.py}, \texttt{build\_clean\_dataset.py} & substitution features; the cleaning standard (\texttt{clean\_v2.csv.gz}, \texttt{results/clean\_funnel.csv}) \\
+\texttt{draw\_clean\_disjoint.py} & three disjoint 10k subsamples \\
+\texttt{data\_summary\_clean.py}, \texttt{data\_manifest.py} & data set statistics; checksums \\
+\texttt{build\_wide\_features.py} & the wide feature set without predictor scores (\texttt{wide\_v1.csv.gz}, \texttt{results/wide\_feature\_catalogue.csv}, \texttt{results/wide\_feature\_audit.md}) \\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\emph{Model}} \\
+\texttt{src/spsvm/estimator.py} & \texttt{SequentialProjectionSVM} \\
+\texttt{src/spsvm/auto\_groups.py} & automatic groups (similarity, spectral or tree clustering, stage order) \\
+\texttt{src/spsvm/dc\_groups.py} & groups by dynamic clustering with adaptive distances (after Sabri et al.) \\
+\texttt{src/spsvm/baselines.py}, \texttt{feature\_groups.py}, \texttt{substitution.py} & baselines; group definitions; substitution features \\
+\texttt{tests/test\_estimator.py}, \texttt{test\_auto\_groups.py}, \texttt{test\_dc\_groups.py}, \texttt{test\_features\_and\_baselines.py}, \texttt{test\_thresholds.py} & 111 unit tests (32, 25, 17, 27, 10) \\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\emph{Experiments}} \\
+\texttt{run\_final.py}, \texttt{summarise\_final.py} & the final benchmark (\texttt{results/final\_*}) \\
+\texttt{run\_standard.py}, \texttt{summarise\_standard.py} & substitution group, stage $\gamma$, nested partition (\texttt{results/std\_10k\_seed0\_*}) \\
+\texttt{run\_interpret.py} & stage evidence, flips, group permutation (\texttt{results/interp\_*}) \\
+\texttt{run\_remaining.py pilot} & pilot reproduction \\
+\texttt{run\_wide.py}, \texttt{summarise\_wide.py} & the wide-feature study (\texttt{results/wide\_*}) \\
+\texttt{run\_full\_kernel.py}, \texttt{summarise\_full\_kernel.py} & RBF-SVM and SP-SVM on all 199,011 variants (\texttt{results/fullk\_*}) \\
+\texttt{make\_colab\_bundle.py}, \texttt{colab/fullk\_worker.py}, \texttt{colab/colab\_runner.py} & the same jobs as a Google Colab bundle (feature matrix, folds, notebook; the worker and runner are copied from \texttt{scripts/colab/}) \\
+\texttt{run\_grouping.py}, \texttt{summarise\_grouping.py} & training-only rules for splitting the features into stages (\texttt{results/grouping\_*}); with \texttt{--dc}, groups by dynamic clustering (\texttt{results/grouping\_*\_dc\_*}) \\
+\texttt{run\_thresholds\_linear.py}, \texttt{summarise\_thresholds.py} & thresholds without class weights (\texttt{results/thr\_*}; kernel scores from the Colab bundle) \\
+\texttt{run\_llm\_explore.py} & optional local language model (\texttt{results/llm\_explore\_*}, \ref{app:llm}) \\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\emph{Report}} \\
+\texttt{make\_final\_tables.py}, \texttt{figures\_final.py}, \texttt{figures\_wide.py}, \texttt{figures\_report.py}, \texttt{figure\_dc.py} & tables and figures of this report \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exploratory: a local language model (optional, not part of the method)}
+\label{app:llm}
+
+The project brief allows, as a last and clearly separated step, a small experiment with a local language model. It is not part of SP-SVM, nothing in the main text depends on it, and no model was trained or fine-tuned. The question is only how a general-purpose language model, asked without examples, compares with a classifier trained on the labelled variants.
+
+\paragraph{Setup} The model is Qwen~3.5 with 9 billion parameters, Apache~2.0 licence, taken from the Ollama library on 22 November 2026 as \texttt{qwen3.5:9b} (digest \texttt{d63f830f28d5}), and run on the author's laptop (Apple M1 Pro, 16\,GB) through Ollama 0.40.16, with its thinking mode switched off, temperature 0 and at most 16 output tokens. A system prompt asks for one word, \emph{pathogenic} or \emph{benign}; the first of the two words in the answer is taken as the prediction, and an answer with neither would count as wrong. The 200 variants, 100 per class, are drawn with seed 0 from the test part of repeat 0, fold 0 of the main subsample, so their genes are not in the training part of that fold. Each variant is asked in two settings: (a) \emph{identity}, the gene symbol and protein change only, which measures what the model may have memorised (ClinVar is likely part of its training text, so this setting is circular by design and not a fair test); (b) \emph{evidence}, the 29 annotation values only, named and rounded, with ``missing'' where a value is absent and a one-line note on the direction of each score, without any identifier, which asks whether the model can read the evidence. Two example prompts of each setting are in the file \texttt{llm\_explore\_prompts\_example.txt} of the results folder. For comparison the main SP-SVM is fitted on the training part of the same fold and scored on the same 200 variants. The median time per prompt was 0.7\,s in setting (a) and 3.7\,s in setting (b).
+
+\begin{table}[h]
+\centering
+\caption{A local language model (\texttt{qwen3.5:9b}, no examples, thinking off) and the main SP-SVM on the same 200 held-out variants (100 per class). Input (a): gene and protein change; (b): the 29 annotation values without identifiers. ``Said P'': number of variants called pathogenic. Intervals: 2,000 bootstrap resamples of the 200 variants. Source: \texttt{results/llm\_explore\_summary.csv}, \texttt{results/llm\_explore\_qwen3.5\_9b.csv}, \texttt{results/llm\_explore\_spsvm\_reference.csv}.}
+\label{tab:llm}
+\small
+\input{tables/tab_llm}
+\end{table}
+
+\paragraph{Result} Every answer was one of the two words (Table~\ref{tab:llm}). From the gene and protein change alone the model reaches 75.5\% balanced accuracy, from the 29 annotation values 74.5\%; SP-SVM reaches 94.0\% on the same variants, and its interval does not overlap either of the model's. The two settings fail in different ways: from the identity the model misses about a third of the pathogenic variants, and from the evidence it calls three quarters of all variants pathogenic, so it finds 99 of the 100 pathogenic variants but only half of the benign ones. Without training, the model does not weigh the 29 values the way a classifier fitted to labelled variants does.
+
+\paragraph{Limits} One model, one prompt wording, no examples in the prompt, thinking switched off, and 200 variants, so each balanced accuracy is uncertain by about $\pm 5$ points. A larger model, examples in the prompt or its thinking mode might do better; the experiment says nothing about language models in general, only that this small model, asked in this way, is far from a trained classifier on these data.

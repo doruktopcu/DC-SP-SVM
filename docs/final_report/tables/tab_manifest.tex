@@ -1,0 +1,24 @@
+\begin{tabular}{@{}lrll@{}}
+\toprule
+File & MB & SHA-256 (first 16 hex) & Role \\
+\midrule
+\scriptsize \texttt{clinvar\_download\_20261022\_180912.tsv} & \scriptsize 66.0 & \scriptsize \texttt{cf3d490ae92948ec} & \scriptsize raw ClinVar export (original) \\
+\scriptsize \texttt{opencravat\_input.txt} & \scriptsize 5.0 & \scriptsize \texttt{ad23ea317186dd36} & \scriptsize OpenCRAVAT input (coordinates) \\
+\scriptsize \texttt{opencravat\_input\_hgvs.txt} & \scriptsize 5.3 & \scriptsize \texttt{0044e494d29fdfdc} & \scriptsize HGVS input (failed in OpenCRAVAT) \\
+\scriptsize \texttt{opencravat\_input.txt.sqlite} & \scriptsize 3,518.6 & \scriptsize \texttt{ebf885997c715bf8} & \scriptsize OpenCRAVAT result database (original) \\
+\scriptsize \texttt{annotated\_with\_clinvar\_labels.csv} & \scriptsize 37.4 & \scriptsize \texttt{488476ebe7af78fa} & \scriptsize annotations linked to ClinVar labels \\
+\scriptsize \texttt{processed\_features.csv.gz} & \scriptsize 425.0 & \scriptsize \texttt{810f7a0134ab78ef} & \scriptsize after dropping 110 columns \\
+\scriptsize \texttt{processed\_features\_v2.csv.gz} & \scriptsize 389.7 & \scriptsize \texttt{87b2aed6b7f6e35f} & \scriptsize after dropping 96 more columns \\
+\scriptsize \texttt{extract\_groups.csv.gz} & \scriptsize 24.2 & \scriptsize \texttt{9d04c27dc11d56d2} & \scriptsize identifier, label and feature-group columns \\
+\scriptsize \texttt{subsample\_10k\_seed0.csv.gz} & \scriptsize 1.3 & \scriptsize \texttt{82b38882c1295783} & \scriptsize earlier 10k subsample (progress report) \\
+\scriptsize \texttt{subsample\_10k\_mis\_only\_seed0.csv.gz} & \scriptsize 1.3 & \scriptsize \texttt{01ac52e1ea3a6492} & \scriptsize earlier missense-only 10k (progress report) \\
+\scriptsize \texttt{subsample\_30k\_seed0.csv.gz} & \scriptsize 3.8 & \scriptsize \texttt{7a5a6cd76bb2cb8b} & \scriptsize earlier 30k subsample (progress report) \\
+\scriptsize \texttt{clean\_v2.csv.gz} & \scriptsize 32.8 & \scriptsize \texttt{24dd79c99a48b0f5} & \scriptsize clean set, 199,011 variants (R1--R6) \\
+\scriptsize \texttt{clean\_10k\_seed0.csv.gz} & \scriptsize 1.9 & \scriptsize \texttt{041954412c5cf12d} & \scriptsize main subsample (final benchmark) \\
+\scriptsize \texttt{clean\_30k\_seed0.csv.gz} & \scriptsize 5.8 & \scriptsize \texttt{fd5ea646b97ac197} & \scriptsize 30k subsample (final benchmark) \\
+\scriptsize \texttt{clean\_10k\_seed21\_disjoint.csv.gz} & \scriptsize 1.9 & \scriptsize \texttt{3552e81f36e84d17} & \scriptsize disjoint 10k \#1 \\
+\scriptsize \texttt{clean\_10k\_seed22\_disjoint.csv.gz} & \scriptsize 1.9 & \scriptsize \texttt{b80e50c9a1e8ad0a} & \scriptsize disjoint 10k \#2 \\
+\scriptsize \texttt{clean\_10k\_seed23\_disjoint.csv.gz} & \scriptsize 1.9 & \scriptsize \texttt{fd03ca05ce07405d} & \scriptsize disjoint 10k \#3 \\
+\scriptsize \texttt{wide\_v1.csv.gz} & \scriptsize 76.4 & \scriptsize \texttt{f44eb1db7cb057d2} & \scriptsize  \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,18 @@
+\begin{tabular}{@{}llcccr@{}}
+\toprule
+Model & Class & Precision & Recall & F1 & Support \\
+\midrule
+\textbf{Linear SVM} & benign / likely benign & 0.9424 & 0.9384 & 0.9404 & 5,000 \\
+ & pathogenic / likely pathogenic & 0.9387 & 0.9426 & 0.9406 & 5,000 \\
+ & accuracy & & & 0.9405 & 10,000 \\
+\addlinespace[2pt]
+\textbf{RBF-SVM} & benign / likely benign & 0.9495 & 0.9396 & 0.9445 & 5,000 \\
+ & pathogenic / likely pathogenic & 0.9402 & 0.9500 & 0.9451 & 5,000 \\
+ & accuracy & & & 0.9448 & 10,000 \\
+\addlinespace[2pt]
+\textbf{SP-SVM (2D map)} & benign / likely benign & 0.9439 & 0.9358 & 0.9398 & 5,000 \\
+ & pathogenic / likely pathogenic & 0.9363 & 0.9444 & 0.9404 & 5,000 \\
+ & accuracy & & & 0.9401 & 10,000 \\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}

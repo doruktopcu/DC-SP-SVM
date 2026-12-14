@@ -1,0 +1,8 @@
+step,count
+labelled,209621
+labelled with gene,208827
+"labelled with gene, missense on primary transcript",199071
+available positive,60121
+available negative,138950
+subsample rows,10000
+subsample genes,3957

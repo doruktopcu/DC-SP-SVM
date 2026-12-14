@@ -1,0 +1,6 @@
+variant,balanced_accuracy_mean,balanced_accuracy_std,macro_f1_mean,macro_f1_std,mcc_mean,mcc_std,roc_auc_mean,roc_auc_std,coord_correlation_mean,coord_correlation_std,diff_balanced_accuracy_vs_ref,p_holm_balanced_accuracy_vs_ref,diff_roc_auc_vs_ref,p_holm_roc_auc_vs_ref,reference
+logistic_regression_no_indicator,0.927233,0.007072,0.926601,0.007363,0.853602,0.014487,0.977617,0.00315,,,-0.014199,0.000305,-0.007404,0.000305,logistic_regression
+rbf_svm_no_indicator,0.932872,0.005089,0.932278,0.005469,0.864922,0.010688,0.977271,0.003567,,,-0.012129,0.000305,-0.005349,0.000305,rbf_svm
+sp_logistic_no_indicator,0.926757,0.005526,0.926184,0.005966,0.852744,0.011611,0.977657,0.003196,0.910417,0.004522,-0.013931,0.000305,-0.005908,0.000305,SP-SVM logistic final
+sp_logistic_skip_missing_group,0.9338,0.004422,0.933303,0.004606,0.86686,0.00911,0.978372,0.003715,0.927877,0.002727,-0.006888,0.000305,-0.005192,0.000305,SP-SVM logistic final
+sp_logistic_skip_no_indicator,0.924008,0.004685,0.923388,0.005088,0.847145,0.009911,0.974874,0.003381,0.919169,0.002552,-0.01668,0.000305,-0.008691,0.000305,SP-SVM logistic final

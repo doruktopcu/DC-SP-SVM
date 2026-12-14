@@ -1,0 +1,143 @@
+\section{Data}
+\label{sec:data}
+
+This section describes where the data come from, every rule that removed variants or columns and why, how the labels and features are defined, and what is known to be biased. Every step was logged when it was done (script, input, output, counts) in a processing log kept with the data; the numbers below are read from that log and from the result files. Original files are never overwritten: each step writes a new file. Figure~\ref{fig:pipeline} gives the whole path, and \ref{app:data} adds the details that do not fit here.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.74\textwidth]{final_data_pipeline.png}
+\caption{From the ClinVar website to the model input. Each box gives the operation and the count that results; the right column names the script or file. Imputation and scaling happen later, inside each training fold (Section~\ref{sec:method}).}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Source and version}
+\label{sec:source}
+
+\paragraph{ClinVar export} The variants were fetched from the ClinVar website \cite{Landrum2018} with its search filters and its download function, which writes one row per variant with the GRCh38 position, the canonical SPDI representation \cite{Holmes2020}, the germline classification and its review status. Filters: germline classification benign, likely benign, likely pathogenic or pathogenic (conflicting classifications and variants of uncertain significance not requested); molecular consequence missense; variation type single nucleotide; review status at least one star. The site reported 209,792 matching variants. \textbf{The dataset is identified by its download date, 23 October 2026} (Istanbul time; the file name carries the server stamp 2026-10-22 18:09:12). The ClinVar release shown on the website was not recorded at download time; by the author's recollection it was most likely the release of 19 October 2026. OpenCRAVAT's own ClinVar module, which is not used as a feature, is version 2026.10.01.
+
+\paragraph{Annotation} The export was converted to OpenCRAVAT's coordinate input (chromosome, position, strand, reference and alternate allele, taken from the GRCh38 position and the SPDI; 140 rows without a single-allele SPDI were skipped) and annotated with OpenCRAVAT 3.2.3 \cite{Pagel2020} on hg38, with the MANE transcript set \cite{Morales2022} as the primary transcript and all 184 installed annotators. OpenCRAVAT looks every variant up in each resource (conservation tracks, population databases, predictors, clinical databases); nothing in this project re-scores variants. The run took 76 minutes and produced a 3.5 GB result database with 781 columns for 209,640 unique variants. Module versions are listed in Table~\ref{tab:modules} (\ref{app:data}).
+
+\paragraph{Labels} The labels are taken from the download, not from OpenCRAVAT, so that the label source is fixed. OpenCRAVAT records for each variant the line of the input file it came from, and the input was written row by row from the download, so the join is by line number; all 209,640 annotated variants were matched, and OpenCRAVAT's own ClinVar label agrees with the download on all 208,201 rows where both state pathogenic or benign. The label rule is: a classification text containing ``pathogenic'' and not ``benign'' gives $y=1$; ``benign'' and not ``pathogenic'' gives $y=0$; anything else is unlabelled. Qualified strings such as ``Likely pathogenic, low penetrance'' follow the same rule. The ClinVar columns of the annotation carry the label and are never used as features.
+
+\subsection{Cleaning standard}
+\label{sec:clean}
+
+One set of ordered rules (Table~\ref{tab:cleanfunnel}) defines the clean dataset that every experiment of this report uses. R1 drops the 152 export rows that OpenCRAVAT did not annotate (the 140 skipped input rows and 12 merged by OpenCRAVAT). R2 drops 28 exact repeats of a variant that share an input line. R3 drops 19 variants whose only term is ``Likely risk allele''. R4 drops 33 variants with ``no assertion criteria provided'' (zero stars), which the website filter let through. R5 keeps variants that are missense on the primary transcript and have a gene symbol: ClinVar's missense filter matches a variant if \emph{any} transcript is missense, and on the primary transcript 5\% of the export are not. This rule matters because those variants are strongly class-skewed (3,665 of 3,666 synonymous variants are benign; 1,633 of 1,707 start-lost variants are pathogenic), so a model could score well on them without learning anything about missense effects. R6 requires a parseable amino-acid change and removes nothing.
+
+\begin{table}[!htb]
+\centering
+\caption{The cleaning standard: ordered rules from the ClinVar export to the clean dataset.}
+\label{tab:cleanfunnel}
+\small
+\input{tables/tab_clean_funnel}
+\end{table}
+
+The clean set has \textbf{199,011 variants (60,072 pathogenic, 138,939 benign) in 15,052 genes}. Two thirds of the labels (66.6\%) come from a single submitter (one star), 30.9\% from several concordant submitters, 2.5\% from an expert panel and 8 variants from a practice guideline. Single-submitter labels are kept on purpose: they are two thirds of ClinVar's missense variants, and removing them would leave a much smaller, differently selected set.
+
+\subsection{Columns and feature groups}
+\label{sec:groups}
+
+\paragraph{Column triage} All 781 columns were first profiled (type, share missing, distinct values): 76 are entirely empty and 15 constant. Only columns that cannot contribute were dropped, never because of model performance: the 76 empty columns, 31 ClinVar-derived columns (leakage), 3 constant sample tags, 46 ACMG-style threshold flags that are thresholds of another column's score, and 50 rank, p-value and other copies of a score. Of the remaining columns, this report uses 29 curated numeric features in three groups, defined once in a configuration module that every script reads.
+
+\paragraph{The three groups} They are ordered by the kind of evidence they carry:
+\begin{enumerate}
+\item \textbf{Conservation (C, 9 features):} GERP++ (neutral rate and rejected-substitution score); PhastCons and PhyloP, each over 100 vertebrates, 470 mammals and 17 primates; SiPhy log-odds.
+\item \textbf{Allele frequency (A, 12):} one overall frequency per population source (gnomAD v2, v3 and v4; All of Us, two columns; Regeneron; ALFA; 1000 Genomes; ESP6500, two columns; UK10K) and the number of gnomAD v4 homozygotes. Frequencies enter as $\log_{10}(\mathrm{AF}+10^{-6})$ and the homozygote count as $\log(1+x)$; both transforms act on each value and need no fitting.
+\item \textbf{Protein predictors (P, 8):} SIFT, PROVEAN, MutationAssessor, LRT, EVE, ESM1b \cite{Brandes2023}, PrimateAI and AlphaMissense \cite{Cheng2023}: the predictors that passed the circularity audit below.
+\end{enumerate}
+
+\paragraph{Missing values carry signal} Conservation and the protein predictors are almost complete (fewer than 0.2\% of variants miss a whole group), but the whole allele-frequency group is missing for 59.7\% of pathogenic and 5.3\% of benign variants of the main subsample (Table~\ref{tab:gmiss}): a variant that appears in no population database is much more likely to be pathogenic. This reflects how variants enter the databases as much as biology. Missing values are therefore median-imputed \emph{with} an indicator column per feature, inside each training fold, and the effect of the indicators is measured (D5).
+
+\begin{table}[!htb]
+\centering
+\caption{Share (\%) of variants for which every feature of a group is missing, by class. P: pathogenic or likely pathogenic; B: benign or likely benign.}
+\label{tab:gmiss}
+\small
+\input{tables/tab_group_missing}
+\end{table}
+
+\subsection{Circularity audit}
+\label{sec:audit}
+
+A predictor trained on ClinVar or HGMD labels cannot be tested fairly on ClinVar: its training labels overlap the test labels \cite{Grimm2015}. Every protein-level predictor in the annotation was therefore checked against its original paper (seventeen papers read at least as abstracts, ten also in their methods). Table~\ref{tab:audit} gives the outcome. Six predictors trained on ClinVar or HGMD labels were removed (tier C), among them REVEL \cite{Ioannidis2016}; four with other disease-label supervision or with removed predictors among their inputs were held out as a conservative choice (tier B); eight with no disease-label training found were kept (tier A). The audit has limits: for six of the eight kept tools only the abstract was read, OpenCRAVAT may ship newer versions than the papers describe, and ClinVar submitters use some tier-A tools as evidence, a dependence no feature filter can remove.
+
+\begin{table}[!htb]
+\centering
+\caption{Circularity audit of 18 protein-level predictors. Evidence: A = abstract read, M = methods also read.}
+\label{tab:audit}
+\scriptsize
+\begin{tabular}{@{}llp{8.4cm}c@{}}
+\toprule
+Tier & Predictor & Training labels found & Evid. \\
+\midrule
+C & REVEL & HGMD disease missense variants against rare neutral exome variants & M \\
+C & VEST & about 45,000 HGMD disease mutations against common ESP variants & A \\
+C & BayesDel & positives include ClinVar pathogenic and likely pathogenic variants & M \\
+C & ClinPred & ClinVar pathogenic against ClinVar benign & M \\
+C & MetaRNN & ClinVar pathogenic against ClinVar benign; inputs include VEST and REVEL & M \\
+C & VARITY & core set from ClinVar; add-on positives include HGMD & M \\
+\addlinespace[2pt]
+B & MetaSVM, MetaLR & UniProt deleterious against neutral variants & M \\
+B & PolyPhen-2 & UniProt damaging alleles against assumed non-damaging differences & M \\
+B & CADD & human-derived against simulated alleles; inputs include PolyPhen and SIFT & M \\
+\addlinespace[2pt]
+A & SIFT, PROVEAN, MutationAssessor, LRT & sequence-homology or alignment-based scores; disease variants used for evaluation only & A \\
+A & EVE & unsupervised generative model of sequence variation & A \\
+A & ESM1b & pretrained protein language model; benchmarks informed model choice & M \\
+A & PrimateAI & common human and primate variants against unlabelled variants & M \\
+A & AlphaMissense & fine-tuned on population frequency data; thresholds unverified & A \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Amino-acid substitution features} The protein change is available (for example \texttt{p.Glu36Gly}), so a fourth group of 19 substitution features was built from it and from the reference and alternate base: the BLOSUM62 score \cite{Henikoff1992}, the Grantham distance \cite{Grantham1974} (the implementation reproduces 11 published pairs to within one unit), hydropathy, side-chain volume and polarity of the wild-type and mutant residue and their differences, charges, flags for proline, glycine and cysteine changes, and transition versus transversion. Nothing is fitted. This group was tested before the final benchmark and added nothing (Section~\ref{sec:negative}); the final benchmark uses the 29 features.
+
+\subsection{Subsamples and gene structure}
+\label{sec:subsample}
+
+RBF-SVM training grows roughly quadratically with the number of variants, and one SP-SVM fit trains six RBF-SVMs per stage (one on all training rows, five for cross-fitting), so the experiments use balanced subsamples of the clean set (Table~\ref{tab:datasets}). The \textbf{main subsample} has 5,000 variants per class drawn with seed 0. Three further 10k subsamples share no variant with it or with each other; a 30k subsample and the whole clean set (for the linear models) check the effect of size.
+
+\begin{table}[!htb]
+\centering
+\caption{Data sets of the final benchmark, all from the clean set. Genes ``1 var.'': genes with a single variant; ``B only'', ``P only'', ``both'': genes by the classes of their variants.}
+\label{tab:datasets}
+\small
+\input{tables/tab_datasets}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.9\textwidth]{report_gene_structure.png}
+\caption{Gene structure of the earlier 10k subsample (the clean main subsample is very close: Table~\ref{tab:datasets}): (a) variants per gene; (b) genes by the classes of their variants.}
+\label{fig:genes}
+\end{figure}
+
+The main subsample spreads over 3,968 genes; 2,466 contribute a single variant, the largest (\emph{FBN1}) 130 variants, and the ten largest genes 6.3\% of the rows. The class mix of genes is uneven: 2,579 genes have only benign variants, 845 only pathogenic ones and 544 both. In a random split, the gene alone would therefore predict much of the label, which is the leakage that gene-disjoint evaluation prevents.
+
+\subsection{A wide feature set without predictor scores}
+\label{sec:wide}
+
+Eight of the 29 features are outputs of other predictors, and the three groups were chosen by hand. A second feature set asks what happens without either: many features, none of them a predictor's output. Its rule concerns what a column \emph{is}, not how well it predicts, and no label was used to choose a feature.
+\begin{itemize}
+\item \textbf{Kept:} measurements (allele frequencies, allele counts, numbers of alleles and homozygotes of the population cohorts); per-site conservation statistics of multiple alignments that are not trained on labels and are not pathogenicity predictors (phyloP, phastCons, GERP, SiPhy, including SiPhy's stationary frequency of the reference and the alternative base); curated annotations (UniProt and Swiss-Prot protein features such as domains, transmembrane segments, binding and active sites, disulfide bonds, signal peptides and topology; ENCODE, Ensembl and GeneHancer regulatory element types; RepeatMasker class; GTEx eQTL status); and deterministic properties of the change (wild-type and mutant amino acid, reference and alternative base, the 19 substitution features, codon position, exon number, amino-acid position, chromosome X).
+\item \textbf{Excluded:} every score, rank, class or prediction of another predictor of pathogenicity, deleteriousness, function or splicing (45 annotator families, from SIFT to CHASMplus with its 33 cancer-type scores, including regression- or model-based scores such as CCR and Segway, and the GeneHancer confidence score); every knowledge base of variant interpretations or literature (ClinVar, OMIM, CIViC, LitVar, GWAS catalog and others: label leakage); identifiers and free text; and columns that are too rare (coverage below 1\%, or a binary column with fewer than 50 positive variants among the 199,011).
+\end{itemize}
+Frequencies and counts are transformed as before ($\log_{10}(\mathrm{AF}+10^{-6})$, $\log(1+x)$), and each population source contributes one indicator for ``absent from this source''. This leaves 322 features in five families (Table~\ref{tab:widefam}). They are put in one priority order: tier 1 summarises every family (the overall frequency per source, conservation, the substitution properties, the protein-annotation flags, the regulatory element types), tier 2 adds detail (frequency per population, amino-acid and base identity, the 30 most frequent domain names), and tier 3 adds raw counts and the finest population splits. The sets of 100, 200 and 300 features are the first 100, 200 and 300 features of this order, so they are nested. A per-column record (source, transform, coverage, tier) and the reasons for every excluded family are in \texttt{results/wide\_feature\_catalogue.csv} and \texttt{results/wide\_feature\_audit.md}. One caveat no rule removes: ClinVar submitters use population frequency and conservation as ACMG evidence (criteria BA1, BS1, PM2, PP3), so these features are part of how many labels were made, as in the 29-feature set.
+
+\begin{table}[!htb]
+\centering
+\caption{The wide feature set: 322 features without predictor scores, by family and priority tier, and how many of each family the nested sets of 100, 200 and 300 features contain. Source: \texttt{results/wide\_feature\_catalogue.csv}.}
+\label{tab:widefam}
+\small
+\input{tables/tab_wide_families}
+\end{table}
+
+\subsection{Known biases of the data}
+\label{sec:datalimits}
+
+\begin{itemize}
+\item \textbf{Label noise and circularity.} ClinVar labels are submitters' interpretations, two thirds from a single submitter, and submitters use computational predictors as evidence. Absolute accuracies are therefore likely optimistic; comparisons between methods on the same features and folds stay fair.
+\item \textbf{Ascertainment.} Well-studied disease genes dominate the pathogenic class, and absence from population databases is strongly associated with pathogenic labels. Models use this signal; it would change with another source of benign variants.
+\item \textbf{No variants of uncertain significance.} The export has none. The map of uncertain variants planned in the proposal was dropped, because they have no ground truth to evaluate against.
+\item \textbf{No raw sequence.} Sequence enters only through scores computed by other tools, the substitution features and, in the wide set, the amino-acid and base identity and the conservation statistics.
+\end{itemize}

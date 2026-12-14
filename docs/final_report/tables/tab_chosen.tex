@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lp{9.6cm}@{}}
+\toprule
+Selection (inner CV) & Chosen in the 15 outer folds \\
+\midrule
+SP-SVM stage partition & \footnotesize 3\_stages\_C\_AP\_S x9; 2\_stages\_C\_AP x5; 2\_stages\_C\_APS x1 \\
+SP-SVM stage $C$, $\gamma$ multiplier & \footnotesize C=3.0,gamma\_mult=1.0 x6; C=3.0,gamma\_mult=0.5 x5; C=3.0,gamma\_mult=2.0 x2; C=0.3,gamma\_mult=2.0 x1; C=1.0,gamma\_mult=2.0 x1 \\
+RBF-SVM $C$, $\gamma$ & \footnotesize svc\_\_C: 1, svc\_\_gamma: 0.01 x7; svc\_\_C: 3, svc\_\_gamma: 0.01 x5; svc\_\_C: 0.3, svc\_\_gamma: scale x1; svc\_\_C: 0.3, svc\_\_gamma: 0.01 x1; svc\_\_C: 10, svc\_\_gamma: 0.01 x1 \\
+Logistic regression $C$ & \footnotesize logisticregression\_\_C: 10 x7; logisticregression\_\_C: 1 x4; logisticregression\_\_C: 0.1 x3; logisticregression\_\_C: 0.01 x1 \\
+Linear SVM $C$ & \footnotesize linearsvc\_\_C: 1 x6; linearsvc\_\_C: 0.1 x5; linearsvc\_\_C: 10 x3; linearsvc\_\_C: 0.01 x1 \\
+Greedy group order (3 stages) & \footnotesize PAC x15 \\
+\bottomrule
+\end{tabular}

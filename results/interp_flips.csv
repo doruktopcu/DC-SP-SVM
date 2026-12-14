@@ -1,0 +1,4 @@
+from,to,changed,wrong_to_right,right_to_wrong
+conservation,allele frequency,274,215,59
+allele frequency,protein predictors,153,110,43
+protein predictors,substitution,28,18,10
