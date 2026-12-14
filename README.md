@@ -46,13 +46,12 @@ chosen inside the training folds, paired Wilcoxon tests with Holm correction
 | Deliverable | File |
 |---|---|
 | Proposal (submitted 22 Oct) | `docs/proposal_submitted/` |
-| Progress presentation (19 Nov) | `docs/SPSVM_mid_report_6slides.pptx` at commit `35dd44a` (later commits updated it) |
+| Progress presentation (19 Nov) | `docs/SPSVM_mid_report_6slides.pptx` (updated after the presentation) |
 | Progress report (submitted 26 Nov, version 5) | `docs/progress_report/SPSVM_progress_report_v5.pdf` (source `progress_report_v5.tex`) |
 | **Final report** (elsarticle, 41 pages) | `docs/final_report/final_report.pdf` (source `final_report.tex`, `sections/`, `tables/`) |
 | **Final presentation** (17 Dec, 21 slides) | `docs/SPSVM_final_presentation.pptx`, speaker notes `docs/final_presentation_notes.md` |
 
-Earlier report and deck versions are kept beside them and in the git history. The tag `v1.0` marks the version of the
-final report; `v1.1` adds the presentation date to the deck and is the version handed in.
+Earlier report and deck versions are kept beside them.
 
 ## Repository layout
 
