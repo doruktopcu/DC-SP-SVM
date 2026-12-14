@@ -46,12 +46,18 @@ chosen inside the training folds, paired Wilcoxon tests with Holm correction
 | Deliverable | File |
 |---|---|
 | Proposal (submitted 22 Oct) | `docs/proposal_submitted/` |
-| Progress presentation (19 Nov) | `docs/SPSVM_mid_report_6slides.pptx` (updated after the presentation) |
+| Progress presentation (19 Nov) | `docs/progress_presentation/SPSVM_progress_presentation_19Nov.pptx` (as presented) |
 | Progress report (submitted 26 Nov, version 5) | `docs/progress_report/SPSVM_progress_report_v5.pdf` (source `progress_report_v5.tex`) |
 | **Final report** (elsarticle, 41 pages) | `docs/final_report/final_report.pdf` (source `final_report.tex`, `sections/`, `tables/`) |
 | **Final presentation** (17 Dec, 21 slides) | `docs/SPSVM_final_presentation.pptx`, speaker notes `docs/final_presentation_notes.md` |
 
-Earlier report and deck versions are kept beside them.
+Earlier report and deck versions are kept beside them; `docs/SPSVM_mid_report_6slides.pptx` is the progress deck as
+updated after the presentation (later numbers). The tag `v1.2` marks this version of the final report and presentation.
+`scripts/make_submission.py` collects all deliverables of a tag into one folder and a zip (default: the newest tag):
+
+```bash
+python scripts/make_submission.py               # -> ../DC-SP-SVM_final_submission/ and its .zip
+```
 
 ## Repository layout
 
@@ -63,7 +69,7 @@ scripts/          data preparation, experiment runners (run_*.py), summaries (su
 scripts/colab/    worker and runner for the Google Colab bundle (all-variant kernel fits)
 results/          one CSV row per (method, repeat, fold), plus *_summary.csv and *_tests.csv; feature audits
 figures/          every figure of the reports and slides
-docs/             proposal, progress reports, final report, slide decks and their builders
+docs/             proposal, progress reports, final report, slide decks and their builders (deck_tools/: theme helper)
 pilot/            the proposal's prototypes (WDBC and synthetic data)
 data/             local data, not in the repository (see data/README.md)
 CLAUDE.md         project brief, data facts and decisions, step by step
@@ -107,7 +113,11 @@ python scripts/build_wide_features.py      # 322 features without predictor scor
 ```
 
 **Experiments.** Each runner writes one CSV per job into `results/`, with the package versions and git commit
-in every row.
+in every row. The commit IDs in the committed results files (e.g. `c52c94b+uncommitted`) are those of the
+project's development repository, where the runs were made; this repository is a clean copy of its final state
+and does not include that history. The code under `src/`, `tests/` and the experiment scripts is unchanged from
+there; the changes made here touch only documentation, the report's code-availability note, the submission script
+and the deck builders.
 
 ```bash
 python scripts/run_final.py <mode> <repeat> [subsample]   # modes core order tuned calib leak robust full, repeats 0 1 2; then timing
@@ -132,13 +142,18 @@ python scripts/figures_final.py && python scripts/figures_wide.py && python scri
 cd docs/final_report && tectonic final_report.tex   # or pdflatex + bibtex; T1 fontenc gives Times in both
 ```
 
-The deck builder needs Node with pptxgenjs 4.0.1, react 18.3.1, react-dom 18.3.1, react-icons 5.3.0 and
-sharp 0.33.5. It also needs the theme helper `scripts/apply_theme.js` of the pptx skill, whose directory is
-passed as the argument:
+The deck builders need Node (tested with 24.15) and the packages pinned in `docs/package.json` (pptxgenjs 4.0.1,
+react 18.3.1, react-dom 18.3.1, react-icons 5.3.0, sharp 0.33.5). The theme helper `docs/deck_tools/apply_theme.js`
+is included (Apache License 2.0, `docs/deck_tools/LICENSE-apply_theme.txt`; taken unchanged from Anthropic's pptx
+skill). From the project root:
 
 ```bash
-NODE_PATH=<node_modules with these packages> node docs/final_deck/build_final_deck.js <pptx skill directory>
+npm install --prefix docs
+node docs/final_deck/build_final_deck.js          # final deck + speaker notes
+node docs/mid_report_deck/build_decks.js          # 6- and 16-slide progress decks + notes
 ```
+
+A rebuilt deck differs from the committed file only in timestamps and random section IDs.
 
 Rerunning `make_final_tables.py` on the committed results files reproduces every table and `numbers.json`
 byte for byte (checked 13 Dec 2026).

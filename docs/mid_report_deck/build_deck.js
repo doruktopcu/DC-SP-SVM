@@ -1,5 +1,5 @@
 // Builds docs/SPSVM_mid_report.pptx from docs/mid_report_slides.md content and figures/.
-// Run: NODE_PATH=<dir with pptxgenjs, react-icons, react, react-dom, sharp> node docs/mid_report_deck/build_deck.js <path to pptx skill>
+// Run: node docs/mid_report_deck/build_deck.js   (after `npm install --prefix docs`)
 const path = require("path");
 const pptxgen = require("pptxgenjs");
 const React = require("react");
@@ -7,8 +7,7 @@ const ReactDOMServer = require("react-dom/server");
 const sharp = require("sharp");
 const { FaBalanceScale, FaEyeSlash, FaSyncAlt } = require("react-icons/fa");
 
-const SKILL = process.argv[2];
-const { applyTheme } = require(path.join(SKILL, "scripts", "apply_theme.js"));
+const { applyTheme } = require(path.join(__dirname, "..", "deck_tools", "apply_theme.js"));
 const ROOT = path.resolve(__dirname, "..", "..");
 const FIG = (f) => path.join(ROOT, "figures", f);
 const ASSET = (f) => path.join(__dirname, "assets", f);

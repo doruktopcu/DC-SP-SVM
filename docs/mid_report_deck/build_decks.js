@@ -2,7 +2,7 @@
 //   docs/SPSVM_mid_report_6slides.pptx   (5-minute talk, cover included)
 //   docs/SPSVM_mid_report_16slides.pptx  (extended version, cover included)
 // and the matching speaker notes: docs/mid_report_slides_6.md, docs/mid_report_slides_16.md.
-// Run: NODE_PATH=<pptxgenjs dir>:<dir with react-icons, react, react-dom, sharp> node docs/mid_report_deck/build_decks.js <path to pptx skill>
+// Run: node docs/mid_report_deck/build_decks.js   (after `npm install --prefix docs`)
 // Numbers come from results/*.csv (see REPORT.md); they are typed here from those files, not computed.
 const fs = require("fs");
 const path = require("path");
@@ -12,8 +12,7 @@ const ReactDOMServer = require("react-dom/server");
 const sharp = require("sharp");
 const { FaBalanceScale, FaEyeSlash, FaSyncAlt, FaDna, FaCogs, FaChartLine, FaCheckCircle, FaExclamationTriangle } = require("react-icons/fa");
 
-const SKILL = process.argv[2];
-const { applyTheme } = require(path.join(SKILL, "scripts", "apply_theme.js"));
+const { applyTheme } = require(path.join(__dirname, "..", "deck_tools", "apply_theme.js"));
 const ROOT = path.resolve(__dirname, "..", "..");
 const FIG = (f) => path.join(ROOT, "figures", f);
 const ASSET = (f) => path.join(__dirname, "assets", f);

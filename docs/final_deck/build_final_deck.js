@@ -1,7 +1,7 @@
 // Final presentation deck (full version, 21 slides): docs/SPSVM_final_presentation.pptx and its speaker notes docs/final_presentation_notes.md.
 // Every number comes from docs/final_deck/numbers.json, written by scripts/make_final_tables.py (deck_numbers) from results/final_*, fullk_*, thr_*, wide_* and grouping_* (incl. grouping_*_dc_*).
 // Run from the project root:
-//   NODE_PATH=<dir with pptxgenjs>:<dir with react, react-dom, react-icons, sharp> node docs/final_deck/build_final_deck.js <path to pptx skill>
+//   node docs/final_deck/build_final_deck.js   (after `npm install --prefix docs`)
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -10,8 +10,7 @@ const ReactDOMServer = require("react-dom/server");
 const sharp = require("sharp");
 const { FaBalanceScale, FaEyeSlash, FaSyncAlt, FaCheckCircle, FaExclamationTriangle } = require("react-icons/fa");
 
-const SKILL = process.argv[2];
-const { applyTheme } = require(path.join(SKILL, "scripts", "apply_theme.js"));
+const { applyTheme } = require(path.join(__dirname, "..", "deck_tools", "apply_theme.js"));
 const ROOT = path.resolve(__dirname, "..", "..");
 const FIG = (f) => path.join(ROOT, "figures", f);
 const N = JSON.parse(fs.readFileSync(path.join(__dirname, "numbers.json"), "utf8"));

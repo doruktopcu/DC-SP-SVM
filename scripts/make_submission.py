@@ -1,12 +1,12 @@
 """Collect the course deliverables of one tagged version into a single folder (and a zip of it).
 
-  python scripts/make_submission.py [out_dir] [--tag v1.0]
+  python scripts/make_submission.py [out_dir] [--tag TAG]
 
-Default out_dir: ../SPSVM-ClinVar_final_submission (next to the repository). Everything is taken from the git tag,
-not from the working tree, so the folder matches the tagged commit exactly:
+Default out_dir: ../DC-SP-SVM_final_submission (next to the repository). Default tag: the newest tag of the repository.
+Everything is taken from the git tag, not from the working tree, so the folder matches the tagged commit exactly:
 
   1_proposal/             the submitted proposal (PDF)
-  2_progress/             the progress presentation of 19 Nov (6-slide deck, commit 35dd44a) and the submitted
+  2_progress/             the progress presentation of 19 Nov (6-slide deck as presented) and the submitted
                           progress report (version 5)
   3_final_report/         the final report (PDF) and its LaTeX source as a self-contained zip (figures included;
                           compiles with tectonic or pdflatex + bibtex)
@@ -26,10 +26,11 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROGRESS_DECK = ("35dd44a", "docs/SPSVM_mid_report_6slides.pptx")  # the deck presented on 19 Nov
+NAME = "DC-SP-SVM"
 FILES = {
     "1_proposal": [("docs/proposal_submitted/{pdf}", None)],
-    "2_progress": [("docs/progress_report/SPSVM_progress_report_v5.pdf", "SPSVM_progress_report.pdf")],
+    "2_progress": [("docs/progress_report/SPSVM_progress_report_v5.pdf", "SPSVM_progress_report.pdf"),
+                   ("docs/progress_presentation/SPSVM_progress_presentation_19Nov.pptx", None)],  # the deck presented on 19 Nov
     "3_final_report": [("docs/final_report/final_report.pdf", "SPSVM_final_report.pdf")],
     "4_final_presentation": [("docs/SPSVM_final_presentation.pptx", None),
                              ("docs/final_presentation_notes.md", "SPSVM_final_presentation_notes.md")],
@@ -61,11 +62,19 @@ def report_source_zip(tag):
     return buf.getvalue(), figs
 
 
+def newest_tag():
+    tags = git("tag", "--sort=-creatordate").split()
+    if not tags:
+        raise SystemExit("the repository has no tag: tag the version to submit, or pass --tag")
+    return tags[0]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("out", nargs="?", default=str(ROOT.parent / "SPSVM-ClinVar_final_submission"))
-    ap.add_argument("--tag", default="v1.0")
+    ap.add_argument("out", nargs="?", default=str(ROOT.parent / f"{NAME}_final_submission"))
+    ap.add_argument("--tag", default=None, help="git tag (or commit) to build from; default: the newest tag")
     a = ap.parse_args()
+    a.tag = a.tag or newest_tag()
     out = Path(a.out)
     if out.exists():
         shutil.rmtree(out)
@@ -77,11 +86,10 @@ def main():
         for src, name in items:
             src = src.format(pdf=Path(pdf[0]).name)
             (out / folder / (name or Path(src).name)).write_bytes(show(a.tag, src))
-    (out / "2_progress" / "SPSVM_progress_presentation_19Nov.pptx").write_bytes(show(*PROGRESS_DECK))
     data, figs = report_source_zip(a.tag)
     (out / "3_final_report" / "SPSVM_final_report_source.zip").write_bytes(data)
     (out / "5_code").mkdir()
-    git("archive", "--format=zip", f"--prefix=SPSVM-ClinVar-{a.tag}/", "-o", str(out / "5_code" / f"SPSVM-ClinVar-{a.tag}.zip"), a.tag)
+    git("archive", "--format=zip", f"--prefix={NAME}-{a.tag}/", "-o", str(out / "5_code" / f"{NAME}-{a.tag}.zip"), a.tag)
 
     files = sorted(p for p in out.rglob("*") if p.is_file())
     lines = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out)}" for p in files]
@@ -90,7 +98,7 @@ def main():
     (out / "README.md").write_text(
         f"# SP-SVM for ClinVar missense variants: course deliverables\n\n"
         f"CMP730 Pattern Classification, Hacettepe University, Fall 2026. Doruk Topcu.\n\n"
-        f"Built by `scripts/make_submission.py` from git tag `{a.tag}` (commit `{commit[:7]}`) of the project repository.\n"
+        f"Built by `scripts/make_submission.py` from git tag `{a.tag}` (commit `{commit[:7]}`) of the project repository (github.com/doruktopcu/{NAME}).\n"
         f"The code archive in `5_code/` holds the code, tests, results files, figures and document sources of that commit;\n"
         f"its `README.md` explains how to reproduce every number. The data files are not included "
         f"(see `data/README.md` and `results/data_manifest.csv` inside the archive).\n\n"

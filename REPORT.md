@@ -1,5 +1,7 @@
 # Lab notebook
 
+This repository (github.com/doruktopcu/DC-SP-SVM, public) is a clean copy, made on 14 Dec 2026, of the project's development repository. It does not carry that repository's history: commit IDs (e.g. `35dd44a`, `6923165`, `2896a19`) and the tags `v1.0` and `v1.1` named in dated entries below, and the `git_commit` column of the results files, refer to the development history. They are kept as a record of what was run.
+
 Every number below is copied from the file named next to it. Data steps are logged in `data/clinvar_base_data_s/data_preprocess.md` (local, git-ignored).
 
 ## 2026-10-23: pilot reproduced
@@ -551,7 +553,7 @@ Asked by the author: 100, 200 and 300 meaningful features that are not another m
 
 ## 12-13 Dec 2026: Step 19: feature groups by dynamic clustering (after Sabri et al. 2024, DC-KNN)
 
-- **Question** (asked by Doruk, who presented the paper): Sabri, Verde, Balzanella, Maturo, Tairi, Yahyaouy & Riffi (2024, J. Classif. 41:264-288, doi 10.1007/s00357-024-09471-5; PDF on the Desktop, `DC-KNN (Sabri 2024)`) find hidden subgroups inside every class with dynamic clustering (Diday 1971, *nuées dynamiques*) and adaptive distances (Diday & Govaert 1977) before a k-NN vote. Can the same machinery reveal hidden *feature* groups for the stages, instead of hand-made families or random splits? Run as an extra study: the Step 18 rows and files are unchanged, and the new rows are added beside them.
+- **Question** (asked by Doruk, who presented the paper): Sabri, Verde, Balzanella, Maturo, Tairi, Yahyaouy & Riffi (2024, J. Classif. 41:264-288, doi 10.1007/s00357-024-09471-5) find hidden subgroups inside every class with dynamic clustering (Diday 1971, *nuées dynamiques*) and adaptive distances (Diday & Govaert 1977) before a k-NN vote. Can the same machinery reveal hidden *feature* groups for the stages, instead of hand-made families or random splits? Run as an extra study: the Step 18 rows and files are unchanged, and the new rows are added beside them.
 - **Adaptation** (`src/spsvm/dc_groups.py`; estimator option `auto_group={"method": "dc", ...}`, fitted inside `fit` on the training rows only). Objects = features. Profile of feature j: v_j = [|rank corr| with all p features, |missingness-indicator corr| with all p features] in [0,1]^{2p}: the two parts of the Step 15/18 similarity kept apart, so the weights show which part holds a group together. Modes:
   - *free*: all features into k groups or groups of at most s features; adaptive weights w_kd ∝ D_kd^{-1/(β-1)} per cluster (paper Eq. 18; W-k-means, Huang et al. 2005), prototypes = means;
   - *within families, separation*: the paper's own objective (Eq. 7) with the hand-made families as the a priori classes: compact subgroups far from the other families' centre z_gG; Eq. 12 prototypes, Eqs. 18-20; n_sub = 2 or chosen by silhouette (c = 2-5; the family stays whole if the best silhouette < 0.25, Kaufman & Rousseeuw 1990, as the paper suggests silhouette or elbow);
@@ -580,3 +582,12 @@ Asked by the author: 100, 200 and 300 meaningful features that are not another m
 - **Submission folder.** `scripts/make_submission.py` collects the deliverables of a tag into `../SPSVM-ClinVar_final_submission/` and a zip of it: proposal, the progress deck of 19 Nov (`35dd44a`) and progress report version 5, final report with a self-contained LaTeX source zip, final deck and notes, `git archive` of the tag, `SHA256SUMS`.
 - **Open for the author.** Read-through of the final report; rehearsal; giving the instructor access to the private repository if it is to be read.
 - **Presentation date (v1.1).** The author presents on 17 Dec 2026: set on the deck cover (`DATE`), deck rebuilt and validated (21 slides; only the cover changed). Tag `v1.1`; the submission folder is rebuilt from it. The final report is the same as at `v1.0`.
+
+## 14 Dec 2026: standalone public repository
+
+- **Repository.** This copy (github.com/doruktopcu/DC-SP-SVM, public) replaces the private development repository as the one to read. Every tracked file matched the development repository's final state (`v1.1`) before the changes below; the local data, the Colab bundle and the threshold score files were copied too and match `results/data_manifest.csv` (18/18) and `results/thr_scores_manifest.csv` (60/60).
+- **Progress deck of 19 Nov.** Only in the development history before (commit `35dd44a`); now a file: `docs/progress_presentation/SPSVM_progress_presentation_19Nov.pptx` (SHA-256 `8412cfbd…`). `docs/SPSVM_mid_report_6slides.pptx` stays the later, updated version.
+- **Submission folder.** `scripts/make_submission.py` takes every deliverable, the 19 Nov deck included, from one tag of this repository (default: the newest tag) into `../DC-SP-SVM_final_submission/` and its zip; the code archive is `DC-SP-SVM-<tag>.zip`.
+- **Deck builders.** The theme helper is vendored as `docs/deck_tools/apply_theme.js` (unchanged, Apache License 2.0, license beside it) and the Node packages are pinned in `docs/package.json`; the builders no longer take an outside path. Rebuilt decks differ from the committed ones only in timestamps and random section IDs (final deck, 6- and 16-slide decks checked; the committed files were kept).
+- **Final report.** The code-availability note names this public repository and the tag `v1.2`; PDF rebuilt (41 pages; the text differs only in that paragraph and the build date on page 1).
+- **Open for the author.** Commit and tag `v1.2`; read-through of the final report; rehearsal.

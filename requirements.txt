@@ -6,6 +6,7 @@ pandas==2.2.3
 scikit-learn==1.6.0
 joblib==1.4.2
 matplotlib==3.9.3
+pillow==11.2.1         # slide assets in docs/mid_report_deck/prep_assets.py (also a matplotlib dependency)
 statsmodels==0.14.4   # Holm correction in scripts/summarise_standard.py
 biopython==1.86       # BLOSUM62 export in scripts/export_blosum62.py (the table is committed in src/spsvm/blosum62.csv)
 pytest==8.3.4

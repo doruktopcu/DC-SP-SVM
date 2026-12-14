@@ -7,3 +7,5 @@ __pycache__/
 .DS_Store
 /colab/
 /results/scores/
+/docs/node_modules/
+/docs/package-lock.json
